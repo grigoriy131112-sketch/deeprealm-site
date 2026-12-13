@@ -62,3 +62,16 @@
 - Файлы наружу: `GET <conversation_url>/api/conversations/<id>/file/download?path=<abs-inside-workspace>`
   (путь только внутри воркспейса) с заголовком `X-Session-API-Key`.
 
+
+## Архив всех чатов (2026-12-13)
+
+- 33 беседы OpenHands выгружены в `.openhands/memory/all-chats-2026-12-13/`.
+- Главный файл — `CHATS_HISTORY.md` (все диалоги). Полные транскрипты —
+  `transcripts/`, диалоги по чатам — `dialogues/`, оглавление — `INDEX.md`,
+  манифест с числом событий и sha256 — `manifest.json`.
+- Из копии для репозитория **вырезаны секреты** (GitHub-токены, токен
+  Telegram-бота, webhook-secret, session keys, Bearer, OpenAI-ключ и т.п.).
+  Сырой `raw/` (398 МБ) и полная нередактированная версия остались только в
+  песочнице чата `6f7e76fe7e9d49ca84a4e507e4cf065c`.
+- Остальные 32 беседы удалены из списка OpenHands 2026-12-13.
+
