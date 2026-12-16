@@ -202,8 +202,9 @@ a:hover { color: var(--lilac); }
   margin: 0;
   font-size: clamp(16px, 1.6vw, 19px);
   line-height: 1.65;
-  color: var(--muted);
+  color: #b9b3d2;
   text-wrap: pretty;
+  text-shadow: 0 1px 22px rgba(5, 4, 9, .85);
 }
 
 .lead em { color: var(--text); font-style: normal; }
@@ -222,9 +223,10 @@ a:hover { color: var(--lilac); }
   padding: 9px 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .025);
+  background: rgba(8, 6, 18, .55);
+  backdrop-filter: blur(8px);
   font-size: 13px;
-  color: var(--muted);
+  color: #cdc7e2;
 }
 
 .hero__meta b { color: var(--text); font-weight: 600; }
