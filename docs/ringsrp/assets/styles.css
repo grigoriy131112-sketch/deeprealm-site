@@ -50,7 +50,7 @@ a:hover { color: var(--lilac); }
 
 .topbar.is-scrolled {
   background: rgba(5, 4, 9, .72);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
   border-bottom-color: var(--line);
 }
 
@@ -119,8 +119,7 @@ a:hover { color: var(--lilac); }
   border-color: var(--line);
   color: var(--text);
   box-shadow: none;
-  backdrop-filter: blur(10px);
-}
+  }
 
 .btn--ghost:hover {
   background: rgba(255, 255, 255, .08);
@@ -171,7 +170,6 @@ a:hover { color: var(--lilac); }
   letter-spacing: .14em;
   text-transform: uppercase;
   color: var(--muted);
-  backdrop-filter: blur(8px);
 }
 
 .eyebrow i {
@@ -235,8 +233,7 @@ a:hover { color: var(--lilac); }
   padding: 9px 16px;
   border-radius: 999px;
   border: 1px solid var(--line);
-  background: rgba(8, 6, 18, .55);
-  backdrop-filter: blur(8px);
+  background: rgba(8, 6, 18, .72);
   font-size: 13px;
   color: #cdc7e2;
 }
@@ -296,7 +293,6 @@ h2 em {
   border: 1px solid var(--line);
   background: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(255, 255, 255, .015));
   transition: .28s;
-  backdrop-filter: blur(6px);
 }
 
 .card:hover {

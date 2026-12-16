@@ -142,7 +142,7 @@
   /* embers */
 
   const embers = document.getElementById("embers");
-  if (embers && !reduce) {
+  if (embers && !reduce && !document.querySelector(".eye-bg")) {
     const ectx = embers.getContext("2d");
     let ew = 0, eh = 0, parts = [], era = 0;
 
@@ -207,11 +207,11 @@
 
   const eye = document.getElementById("eye");
   if (eye) {
-    const ctx = eye.getContext("2d");
-    const bloom = document.createElement("canvas");
-    const bctx = bloom.getContext("2d");
+    let ctx = eye.getContext("2d");
+    const layer = document.createElement("canvas");
+    const lctx = layer.getContext("2d");
     if (ctx) {
-      let W = 0, H = 0, raf = 0;
+      let W = 0, H = 0, DPR = 1, raf = 0, visible = true;
       const px = { x: 0, y: 0 };
 
   const emberSprite = (function () {
@@ -258,7 +258,7 @@
     p.wob = Math.random() * Math.PI * 2;
     p.wobSpeed = 0.7 + Math.random() * 1.8;
   }
-  for (let i = 0; i < 170; i++) {
+  for (let i = 0; i < 30; i++) {
     const p = {};
     resetParticle(p, true);
     particles.push(p);
@@ -290,14 +290,9 @@
     const wob = Math.sin(t * 2.2 + ph) * r * 0.3;
     const bx = x + nx * r * 0.35 - ny * wob;
     const by = y + ny * r * 0.35 + nx * wob;
-    const g = ctx.createRadialGradient(bx, by, 0, bx, by, r);
-    g.addColorStop(0, "rgba(255, 245, 205, " + alpha + ")");
-    g.addColorStop(0.4, "rgba(255, 160, 60, " + (alpha * 0.55).toFixed(3) + ")");
-    g.addColorStop(1, "rgba(255, 60, 0, 0)");
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(bx, by, r, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.globalAlpha = Math.min(0.85, alpha * 2.6);
+    ctx.drawImage(emberSprite, bx - r, by - r, r * 2, r * 2);
+    ctx.globalAlpha = 1;
   }
 
   function flame(x, y, nx, ny, len, wid, t, ph, hot) {
@@ -359,7 +354,7 @@
     ctx.beginPath();
     ctx.arc(cx, cy, ER, 0, Math.PI * 2);
     ctx.clip();
-    for (let i = 0; i < 22; i++) {
+    for (let i = 0; i < 12; i++) {
       const a = hash(i + 101) * Math.PI * 2;
       const r0 = IR * (0.92 + hash(i + 111) * 0.2);
       const r1 = ER * (0.98 + hash(i + 121) * 0.12);
@@ -497,7 +492,7 @@
 
     ctx.save();
     ctx.globalCompositeOperation = "lighter";
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 0; i++) {
       const a = -Math.PI / 2 + (hash(i + 801) - 0.5) * 2.0;
       const bx = cx + Math.cos(a) * IR * 0.2;
       const by = cy + Math.sin(a) * IR * 0.2;
@@ -654,8 +649,8 @@
     ctx.fillStyle = halo;
     ctx.fillRect(cx - ER * 2.2, cy - ER * 2.2, ER * 4.4, ER * 4.4);
 
-    for (let i = 0; i < 124; i++) {
-      const s = (i + 0.5) / 124;
+    for (let i = 0; i < 26; i++) {
+      const s = (i + 0.5) / 26;
       const pt = upperPoint(cx, cy, aw, ahT, s);
       const ph = hash(i + 301) * Math.PI * 2;
       const flick = 0.55 + 0.45 * Math.sin(t * 2.7 + ph) * Math.sin(t * 1.1 + ph * 0.6);
@@ -663,8 +658,8 @@
       fireBlob(pt.x, pt.y, pt.nx, pt.ny, r, t, ph, 0.10 + 0.08 * hash(i + 321));
     }
 
-    for (let i = 0; i < 46; i++) {
-      const s = (i + 0.5) / 46;
+    for (let i = 0; i < 12; i++) {
+      const s = (i + 0.5) / 12;
       const pt = upperPoint(cx, cy, aw, ahT, s);
       const edge = 0.3 + 0.7 * Math.sin(s * Math.PI);
       const ph = hash(i + 331) * Math.PI * 2;
@@ -674,8 +669,8 @@
       flame(pt.x, pt.y, pt.nx, pt.ny, len, wid, t, ph, hash(i + 361) > 0.45);
     }
 
-    for (let i = 0; i < 26; i++) {
-      const s = (i + 0.5) / 26;
+    for (let i = 0; i < 6; i++) {
+      const s = (i + 0.5) / 6;
       const u = 1 - s;
       const p0x = -aw, p0y = 0;
       const p1x = -aw * 0.55, p1y = ahB * 1.18;
@@ -720,74 +715,109 @@
   }
 
 
+      function buildStatic() {
+        const ER = Math.min(W * 0.36, H * 0.30);
+        lctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        lctx.clearRect(0, 0, W, H);
+        const real = ctx;
+        ctx = lctx;
+        drawEye(0.6, W / 2, H * 0.46, ER);
+        drawLids(0.6, W / 2, H * 0.46, ER);
+        ctx = real;
+      }
+
       function esizeEye() {
         const rect = eye.parentElement.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        DPR = 0.4;
         W = Math.max(320, rect.width);
         H = Math.max(320, rect.height);
-        eye.width = Math.round(W * dpr);
-        eye.height = Math.round(H * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        bloom.width = Math.max(320, Math.floor(W * 0.5));
-        bloom.height = Math.max(200, Math.floor(H * 0.5));
+        eye.width = Math.round(W * DPR);
+        eye.height = Math.round(H * DPR);
+        ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+        layer.width = eye.width;
+        layer.height = eye.height;
+        buildStatic();
       }
 
       function drawScene(t, dt) {
         px.x += (((pointer.tx / Math.max(1, window.innerWidth)) - 0.5) * 18 - px.x) * 0.05;
         px.y += (((pointer.ty / Math.max(1, window.innerHeight)) - 0.5) * 12 - px.y) * 0.05;
         const ER = Math.min(W * 0.36, H * 0.30);
+        const bob = Math.sin(t * 0.7) * 4;
         const cx = W / 2 + px.x;
-        const cy = H * 0.46 + px.y + Math.sin(t * 0.7) * 4;
+        const cy = H * 0.46 + px.y + bob;
 
         ctx.clearRect(0, 0, W, H);
-        drawEye(t, cx, cy, ER);
-        drawLids(t, cx, cy, ER);
+        ctx.drawImage(layer, px.x, px.y + bob, W, H);
         drawFlames(t, cx, cy, ER);
         drawEmbers(t, dt, cx, cy, ER);
-
-        bctx.clearRect(0, 0, bloom.width, bloom.height);
-        bctx.filter = "blur(7px)";
-        bctx.drawImage(eye, 0, 0, bloom.width, bloom.height);
-        bctx.filter = "none";
-
-        ctx.save();
-        ctx.globalCompositeOperation = "lighter";
-        ctx.globalAlpha = 0.26;
-        ctx.drawImage(bloom, 0, 0, W, H);
-        ctx.restore();
-
-        drawPupil(cx, cy, ER * 0.70);
       }
 
       let last = performance.now();
       let start = last;
+      let lastDraw = 0;
+      let fpsEl = null, fpsAcc = 0, fpsCnt = 0;
+      const lite = location.search.indexOf("lite") !== -1;
+      if (location.search.indexOf("fps") !== -1) {
+        fpsEl = document.createElement("div");
+        fpsEl.style.cssText = "position:fixed;left:12px;bottom:12px;z-index:9999;font:600 14px monospace;color:#7dffa0;background:#000a;padding:6px 10px;border-radius:6px";
+        document.body.appendChild(fpsEl);
+      }
 
       function loop(now) {
+        raf = 0;
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
-        drawScene((now - start) / 1000, dt);
+        if (!lite && now - lastDraw >= 32) {
+          const drawDt = Math.min(0.12, (now - lastDraw) / 1000);
+          lastDraw = now;
+          drawScene((now - start) / 1000, drawDt);
+        }
+        if (fpsEl) {
+          fpsAcc += dt;
+          fpsCnt++;
+          if (fpsCnt >= 20) {
+            fpsEl.textContent = Math.round(fpsCnt / fpsAcc) + " fps / " + (fpsAcc * 1000 / fpsCnt).toFixed(1) + " ms";
+            fpsAcc = 0;
+            fpsCnt = 0;
+          }
+        }
+        if (visible && !reduce) raf = requestAnimationFrame(loop);
+      }
+
+      function play() {
+        if (reduce || raf) return;
+        last = performance.now();
         raf = requestAnimationFrame(loop);
       }
 
       esizeEye();
-      if (reduce) {
-        drawScene(0.6, 0);
-      } else {
-        raf = requestAnimationFrame(loop);
-      }
+      if (reduce) drawScene(0.6, 0);
+      else play();
 
       window.addEventListener("resize", () => {
         clearTimeout(eye._t);
         eye._t = setTimeout(() => {
           esizeEye();
           if (reduce) drawScene(0.6, 0);
-        }, 180);
+        }, 200);
       });
 
+      const hero = eye.closest(".hero");
+      if (hero && "IntersectionObserver" in window) {
+        new IntersectionObserver((entries) => {
+          visible = entries[0].isIntersecting;
+          if (visible) play();
+          else if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        }, { threshold: 0 }).observe(hero);
+      }
+
       document.addEventListener("visibilitychange", () => {
-        if (reduce) return;
-        if (document.hidden) cancelAnimationFrame(raf);
-        else { last = performance.now(); raf = requestAnimationFrame(loop); }
+        if (document.hidden) {
+          if (raf) { cancelAnimationFrame(raf); raf = 0; }
+        } else if (visible) {
+          play();
+        }
       });
     }
   }
