@@ -9,12 +9,14 @@
 <meta property="og:description" content="Средиземье, 1595 год Второй эпохи. История пошла иным путём, и её пишешь ты.">
 <meta property="og:image" content="assets/map.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#050409">
+<meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c6a8ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23ffc9a3' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+
+<div class="spotlight" aria-hidden="true"></div>
 
 <noscript>
   <p class="noscript">Реестр ролей и анимации включаются скриптами. Если они отключены, открой чат проекта и напиши администрации, роли подберут вручную.</p>
@@ -24,8 +26,9 @@
   <div class="wrap topbar__in">
     <a class="brand" href="#top">
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="21" fill="none" stroke="#c6a8ff" stroke-width="4"/>
-        <circle cx="32" cy="32" r="8" fill="none" stroke="#ffc9a3" stroke-width="2"/>
+        <ellipse cx="32" cy="32" rx="25" ry="14" fill="none" stroke="#ffb27a" stroke-width="3"/>
+        <ellipse cx="32" cy="32" rx="4.5" ry="10.5" fill="#ff7a3d"/>
+        <circle cx="32" cy="32" r="2.2" fill="#120a06"/>
       </svg>
       <span>Властелин Колец РП</span>
     </a>
@@ -45,8 +48,12 @@
 <main id="top">
 
 <section class="hero">
-  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="orb orb--teal" aria-hidden="true"></div>
+  <div class="orb orb--ember" aria-hidden="true"></div>
+  <div class="orb orb--violet" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
   <div class="wrap hero__in">
+    <canvas id="eye" class="eye" aria-hidden="true"></canvas>
     <div class="eyebrow"><i></i>Ролевой проект по Легендариуму · 18+</div>
     <h1 class="display">Властелин Колец<span>Ролевая игра</span></h1>
     <p class="lead">Средиземье, <em>1595 год Второй эпохи</em>. История пошла иным путём: Эрегион стоит, Келебримбор жив, Единое Кольцо ещё не создано. Судьба мира пока не написана, её пишешь ты.</p>
@@ -144,8 +151,8 @@
     <div id="rolesGrid" class="roles-grid" style="margin-top:18px"></div>
     <div class="legend">
       <span><i class="dot"></i> свободна</span>
-      <span><i class="dot" style="background:#ff9a6b;box-shadow:0 0 12px rgba(255,154,107,.8)"></i> занята</span>
-      <span><i class="dot" style="background:#6f7f95"></i> сюжетная, только администрация</span>
+      <span><i class="dot" style="background:#ff8a4c;box-shadow:0 0 12px rgba(255,138,76,.8)"></i> занята</span>
+      <span><i class="dot" style="background:#6f7688"></i> сюжетная, только администрация</span>
     </div>
   </div>
 </section>
@@ -183,6 +190,17 @@
         <h3>Куда сдавать</h3>
         <p>Анкеты оригинальных персонажей публикуются в комментариях под постом анкетницы в канале проекта. Анкетолог проверит и передаст спорные случаи администрации.</p>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="prologue">
+  <div class="wrap">
+    <div class="prologue reveal">
+      <div class="eyebrow"><i></i>Концепт хронологии</div>
+      <p>Хронология проекта <em>оригинальная, альтернативная</em>. Судьбы народов изменены, события Второй и Третьей эпох переплелись: предки и потомки сосуществуют как дяди и племянники, наставники и ученики.</p>
+      <p>Поэтому в одном мире и в одно время действуют герои разных эпох: Эрегион существует, Келебримбор жив, Дурин III, Дурин IV и Торин существуют одновременно, Элендиль, Исильдур, Анарион и Арагорн тоже, Бильбо остаётся опекуном Фродо. Прошлое уже определено, будущее пишут игроки.</p>
+      <footer>по слову владельца</footer>
     </div>
   </div>
 </section>
@@ -288,38 +306,68 @@
       <article class="member reveal">
         <h3>Владелец</h3>
         <div class="role-line">Саурон, Тёмный Властелин</div>
-        <p>Держит проект на себе, утверждает глобальный сюжет и финальные решения, контролирует администрацию.</p>
-        <div class="who">Исполнитель: <b>@Exobase</b></div>
+        <p>Глобальный сюжет и устройство мира, утверждает масштабные ивенты и исключительных персонажей, контролирует администрацию.</p>
+        <div class="slots"><span class="filled">@Exobase</span></div>
       </article>
       <article class="member reveal">
         <h3>Совладелец</h3>
         <div class="role-line">Правая рука Владельца · Барлог</div>
         <p>Подменяет Владельца, помогает с глобальными решениями, курирует ключевые направления проекта.</p>
-        <div class="who">Исполнитель: <b>@Omega_Gribcha</b></div>
+        <div class="slots"><span class="filled">@Omega_Gribcha</span></div>
+      </article>
+      <article class="member reveal">
+        <h3>Главный гейм-мастер</h3>
+        <div class="role-line">Главный по сюжету</div>
+        <p>Разрабатывает и проводит ивенты, управляет сюжетными NPC, следит за игровым балансом и последствиями событий.</p>
+        <div class="slots"><span>вакантно</span></div>
       </article>
       <article class="member reveal">
         <h3>Гейм-мастер</h3>
-        <div class="role-line">Проводник историй</div>
+        <div class="role-line">Проводник историй · ×2</div>
         <p>Проводит локальные и региональные ивенты, помогает раскрывать сюжетные линии, отыгрывает NPC.</p>
-        <div class="who">Исполнитель: <b>вакантно</b></div>
+        <div class="slots"><span>вакантно</span><span>вакантно</span></div>
+      </article>
+      <article class="member reveal">
+        <h3>Практикант ГМ</h3>
+        <div class="role-line">Ученик мастера сюжета · ×2</div>
+        <p>Помогает на ивентах, учится вести нарратив и работать с сюжетными линиями.</p>
+        <div class="slots"><span>вакантно</span><span>вакантно</span></div>
+      </article>
+      <article class="member reveal">
+        <h3>Главный модератор</h3>
+        <div class="role-line">Хранитель порядка</div>
+        <p>Следит за правилами и нормами активности, выдаёт варны и ресты, разрешает конфликты.</p>
+        <div class="slots"><span>вакантно</span></div>
       </article>
       <article class="member reveal">
         <h3>Модератор</h3>
-        <div class="role-line">Страж чата</div>
-        <p>Следит за активностью и адекватностью общения, помогает новичкам, работает с жалобами.</p>
-        <div class="who">Исполнитель: <b>вакантно</b></div>
+        <div class="role-line">Страж чата · ×2</div>
+        <p>Следит за порядком в чате, помогает новичкам, работает с жалобами.</p>
+        <div class="slots"><span>вакантно</span><span>вакантно</span></div>
+      </article>
+      <article class="member reveal">
+        <h3>Практикант модератора</h3>
+        <div class="role-line">Младший страж</div>
+        <p>Помогает модераторам, следит за флудом и порядком в чате.</p>
+        <div class="slots"><span>вакантно</span></div>
+      </article>
+      <article class="member reveal">
+        <h3>Главный анкетолог</h3>
+        <div class="role-line">Судья характеров</div>
+        <p>Проверяет анкеты OC, оценивает происхождение, способности и уровень силы, передаёт исключительные анкеты администрации.</p>
+        <div class="slots"><span>вакантно</span></div>
       </article>
       <article class="member reveal">
         <h3>Анкетолог</h3>
-        <div class="role-line">Хранитель канона</div>
+        <div class="role-line">Хранитель канона · ×2</div>
         <p>Проверяет анкеты на соответствие миру Толкина, помогает дорабатывать концепты, ведёт базу персонажей.</p>
-        <div class="who">Исполнитель: <b>вакантно</b></div>
+        <div class="slots"><span>вакантно</span><span>вакантно</span></div>
       </article>
       <article class="member reveal">
-        <h3>Практиканты</h3>
-        <div class="role-line">Ученики мастеров</div>
-        <p>Помогают на ивентах, учатся вести нарратив, следят за порядком во флуде, разбирают первые анкеты.</p>
-        <div class="who">Исполнитель: <b>вакантно</b></div>
+        <h3>Младший анкетолог</h3>
+        <div class="role-line">Ученик хранителя</div>
+        <p>Помогает разбирать первые анкеты и вести базу персонажей.</p>
+        <div class="slots"><span>вакантно</span></div>
       </article>
     </div>
   </div>
