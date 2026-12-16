@@ -118,6 +118,7 @@
   if (!canvas) return;
 
   const ctx = canvas.getContext("2d", { alpha: true });
+  if (!ctx) return;
   let w = 0, h = 0, dpr = 1, parts = [], raf = 0, visible = true;
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const TILT = 0.44;

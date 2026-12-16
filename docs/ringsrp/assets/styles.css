@@ -701,3 +701,15 @@ footer.site {
   .cta { padding: 56px 22px; border-radius: 24px; }
   .hint { display: none; }
 }
+
+/* no script */
+
+.noscript {
+  margin: 0;
+  padding: 14px 20px;
+  background: #1a1330;
+  color: var(--text);
+  text-align: center;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
