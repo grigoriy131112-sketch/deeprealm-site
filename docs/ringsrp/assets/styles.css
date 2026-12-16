@@ -150,7 +150,13 @@ a:hover { color: var(--lilac); }
 
 #stars { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-.hero__in { position: relative; z-index: 2; display: grid; justify-items: center; gap: 26px; }
+.hero__in {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+}
 
 .eyebrow {
   display: inline-flex;
@@ -725,15 +731,25 @@ footer.site {
 
 /* eye, orbs, spotlight */
 
-.eye {
-  width: clamp(168px, 21vw, 262px);
-  height: clamp(168px, 21vw, 262px);
-  display: block;
-  margin: -6px auto 0;
-  filter: drop-shadow(0 0 34px rgba(255, 122, 60, .35));
+.eye-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
 }
 
-#embers { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 38% at 50% 54%, rgba(5, 7, 13, .90), rgba(5, 7, 13, .55) 55%, transparent 78%),
+    linear-gradient(180deg, transparent 30%, rgba(5, 7, 13, .60) 60%, rgba(5, 7, 13, .95) 90%);
+}
+
+#embers { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
 
 .orb {
   position: absolute;
