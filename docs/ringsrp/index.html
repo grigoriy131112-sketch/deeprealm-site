@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Властелин Колец РП - Средиземье, 1595 год Второй эпохи</title>
+<meta name="description" content="Ролевой проект по Легендариуму Толкина. 18+. Альтернативная хронология, 128 ролей, три уровня ивентов, свобода сюжета. Вступай в Средиземье.">
+<meta property="og:title" content="Властелин Колец РП">
+<meta property="og:description" content="Средиземье, 1595 год Второй эпохи. История пошла иным путём, и её пишешь ты.">
+<meta property="og:image" content="assets/map.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#050409">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c6a8ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23ffc9a3' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/fonts.css">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__in">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#c6a8ff" stroke-width="4"/>
+        <circle cx="32" cy="32" r="8" fill="none" stroke="#ffc9a3" stroke-width="2"/>
+      </svg>
+      <span>Властелин Колец РП</span>
+    </a>
+    <nav class="nav">
+      <a href="#about">О проекте</a>
+      <a href="#rules">Правила</a>
+      <a href="#roles">Роли</a>
+      <a href="#story">Сюжет</a>
+      <a href="#map">Карта</a>
+      <a href="#arts">Арты</a>
+      <a href="#team">Команда</a>
+    </nav>
+    <a class="btn btn--sm" data-join href="#join">Вступить</a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="wrap hero__in">
+    <div class="eyebrow"><i></i>Ролевой проект по Легендариуму · 18+</div>
+    <h1 class="display">Властелин Колец<span>Ролевая игра</span></h1>
+    <p class="lead">Средиземье, <em>1595 год Второй эпохи</em>. История пошла иным путём: Эрегион стоит, Келебримбор жив, Единое Кольцо ещё не создано. Судьба мира пока не написана, её пишешь ты.</p>
+    <div class="hero__actions">
+      <a class="btn" data-join href="#join">Вступить в чат</a>
+      <a class="btn btn--ghost" href="#roles">Выбрать роль</a>
+    </div>
+    <div class="hero__meta">
+      <span><b>128</b> ролей</span>
+      <span><b>3</b> уровня ивентов</span>
+      <span><b>1595</b> год Второй эпохи</span>
+      <span><b>18+</b></span>
+    </div>
+  </div>
+  <div class="hint">листай вниз</div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Мир, который <em>дышит</em></h2>
+      <p>Это не пересказ книг и не экранизация. Это Средиземье, в котором прошлое уже определено, а будущее зависит от решений игроков.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <span class="num">01</span>
+        <h3>Живой мир</h3>
+        <p>Государства развиваются, армии двигаются, союзы заключаются и рушатся. Администрация следит за логикой мира и балансом, а не за тем, чтобы всё шло по канону.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">02</span>
+        <h3>Свобода сюжета</h3>
+        <p>Придумывай собственные линии, создавай артефакты, собирай армии, веди переговоры. У ивентов нет заранее заданного финала, исход зависит от действий участников.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">03</span>
+        <h3>Три уровня ивентов</h3>
+        <p>Локальные приключения каждую неделю, региональные конфликты раз в две недели, глобальные события раз в месяц. От разбойников на тракте до пробуждения Балрога.</p>
+      </article>
+      <article class="card reveal">
+        <span class="num">04</span>
+        <h3>Свой персонаж</h3>
+        <p>Можно играть за героя реестра или создать оригинального персонажа существующей расы. Анкетолог проверит баланс, администрация одобрит, и в путь.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Законы <em>Арды</em></h2>
+      <p>Коротко и без мелкого шрифта. Полные правила в канале проекта.</p>
+    </div>
+    <div class="rules">
+      <div class="rule reveal"><b>Не трогай чужого.</b> Убивать, калечить или лишать способностей чужого персонажа без согласия игрока нельзя.</div>
+      <div class="rule reveal"><b>Уважение.</b> Оскорбления, травля, провокации и ссоры запрещены. Игровые конфликты между персонажами разрешены.</div>
+      <div class="rule reveal"><b>Без реальной политики.</b> Обсуждение политики реального мира запрещено.</div>
+      <div class="rule reveal"><b>Контент 18+.</b> Жёсткие и эротические сцены с совершеннолетними персонажами допустимы, но только под блюром с предупреждением.</div>
+      <div class="rule reveal"><b>Только свой персонаж.</b> Управлять чужим персонажем без согласия игрока запрещено.</div>
+      <div class="rule reveal"><b>Честная игра.</b> Метагейминг, необоснованное усиление и неуязвимость, противоречащая законам мира, запрещены.</div>
+      <div class="rule reveal"><b>Глобальное - через администрацию.</b> Масштабные войны, уничтожение городов и могущественные артефакты согласуются.</div>
+      <div class="rule reveal"><b>Спор - к администрации.</b> Спорные ситуации решаются совместно с командой проекта.</div>
+    </div>
+  </div>
+</section>
+
+<section id="activity">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Активность и <em>брони</em></h2>
+      <p>Нормы мягкие: проект про игру, а не про отчётность. Но совсем без движения мир не живёт.</p>
+    </div>
+    <div class="norms">
+      <div class="norm reveal"><b>70</b><span>сообщений в неделю во флуде</span></div>
+      <div class="norm reveal"><b>1</b><span>пост в неделю в РП-чате</span></div>
+      <div class="norm reveal"><b>7</b><span>дней реста без нормы</span></div>
+      <div class="norm reveal"><b>5</b><span>дней на бронь роли</span></div>
+    </div>
+    <p class="note reveal">За нарушения выдаются варны. Три варна - исключение из проекта.</p>
+  </div>
+</section>
+
+<section id="roles">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Свита королей и <em>тени Мордора</em></h2>
+      <p>Реестр ролей проекта. Выбирай фракцию, ищи по имени и занимай свободную.</p>
+    </div>
+    <div class="roles-tools reveal">
+      <div id="roleChips" class="roles-tools" style="margin:0"></div>
+      <input id="roleSearch" class="search" type="search" placeholder="Поиск по имени или описанию" autocomplete="off" aria-label="Поиск роли">
+    </div>
+    <p id="rolesCount" class="note" style="margin-top:0"></p>
+    <div id="rolesGrid" class="roles-grid" style="margin-top:18px"></div>
+    <div class="legend">
+      <span><i class="dot"></i> свободна</span>
+      <span><i class="dot" style="background:#ff9a6b;box-shadow:0 0 12px rgba(255,154,107,.8)"></i> занята</span>
+      <span><i class="dot" style="background:#6f7f95"></i> сюжетная, только администрация</span>
+    </div>
+  </div>
+</section>
+
+<section id="anketa">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Кузница <em>новых имён</em></h2>
+      <p>Оригинальный персонаж создаётся только в рамках существующих рас Средиземья. Анкета заполняется по шаблону и уходит на проверку.</p>
+    </div>
+    <div class="anketa reveal">
+      <div><i>1</i>Имя и прозвище</div>
+      <div><i>7</i>Характер</div>
+      <div><i>2</i>Раса</div>
+      <div><i>8</i>Способности и навыки</div>
+      <div><i>3</i>Возраст</div>
+      <div><i>9</i>Слабости и особенности</div>
+      <div><i>4</i>Место проживания</div>
+      <div><i>10</i>Краткая биография</div>
+      <div><i>5</i>Род деятельности и статус</div>
+      <div><i>11</i>Арт персонажа</div>
+      <div><i>6</i>Внешность</div>
+      <div><i>!</i>Анкета подлежит одобрению администрацией</div>
+    </div>
+    <div class="cards" style="margin-top:26px">
+      <article class="card reveal">
+        <h3>Предел силы</h3>
+        <p>Стандартное одобрение - уровень среднего мага. Персонаж уровня Гэндальфа - только по согласованию. Уровень Саурона запрещён.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Драконы и уникальные существа</h3>
+        <p>Дракон - по согласованию и слабее Смауга. Уникальное существо (например, создание Моргота) - с обоснованным происхождением и слабостями.</p>
+      </article>
+      <article class="card reveal">
+        <h3>Куда сдавать</h3>
+        <p>Анкеты оригинальных персонажей публикуются в комментариях под постом анкетницы в канале проекта. Анкетолог проверит и передаст спорные случаи администрации.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Хроники <em>новой эпохи</em></h2>
+      <p>1595 год Второй эпохи. События Второй и Третьей эпох переплелись: предки и потомки стали дядями и племянниками, наставниками и учениками.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl reveal">
+        <h3>Мир изменился</h3>
+        <p>Государства обеих эпох процветают и сохраняют независимость. Эрегион продолжает существовать. Исключение - Эребор, захваченный Смаугом; Торин Дубощит и его отряд в изгнании.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Саурон в Мордоре</h3>
+        <p>Тёмный Властелин собрал под своим командованием 50 тысяч орков. Кольца людей и гномов под его влиянием, три эльфийских кольца свободны. Единое Кольцо ещё не создано.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Адар и его армия</h3>
+        <p>Адар пережил свою гибель и ушёл из Мордора с 10 тысячами верных уруков. Он не подчиняется Саурону, обосновался в Северных землях и может основать собственное государство.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Келебримбор жив</h3>
+        <p>Он пережил падение Ост-ин-Эдиля и восстановился после того, что с ним сделал Аннатар. Мирдания тоже жива. Аннатар исчез.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Род Дурина разделён</h3>
+        <p>Одна ветвь связана с Кхазад-думом, другая с Эребором. Поэтому Дурин III, Дурин IV и Торин существуют одновременно. Кхазад-дум процветает.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Арагорн и род Элендила</h3>
+        <p>Арагорн - представитель боковой ветви, а не далёкий потомок Исильдура. Элендиль, Исильдур, Анарион и Арагорн живут одновременно; Элронд остаётся наставником.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Хоббиты разделились</h3>
+        <p>Мохноноги сохранили кочевой образ жизни, оседлые хоббиты основали поселения, хваты существуют отдельной ветвью. Бильбо остаётся опекуном Фродо.</p>
+      </div>
+      <div class="tl reveal">
+        <h3>Спящие угрозы</h3>
+        <p>Анкалагон пережил Войну Гнева тяжело раненым и спит тысячелетия. Балрог скрывается в глубинах Кхазад-дума. Оба под управлением администрации.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>География <em>меняющегося мира</em></h2>
+      <p>От Шира до Мордора. Карта отражает нашу версию Средиземья: Эрегион на месте, Нуменор существует, армия Адара на севере.</p>
+    </div>
+    <div class="map-layout">
+      <figure class="map-frame reveal" style="margin:0">
+        <a href="assets/map-full.jpg" target="_blank" rel="noopener">
+          <img src="assets/map.jpg" alt="Карта Средиземья II-III эпох: Эриадор, Рохан, Гондор, Мордор, Земли Адара, Нуменор" loading="lazy">
+        </a>
+        <figcaption>Нажми на карту, чтобы открыть в полном размере.</figcaption>
+      </figure>
+      <div class="regions">
+        <div class="region reveal"><b>Эриадор</b><span>Линдон, Митлонд, Шир, Бри, Эвендим, Ривенделл, Эрегион с Ост-ин-Эдилем.</span></div>
+        <div class="region reveal"><b>Рохан и Гондор</b><span>Эдорас и Хельмова Падь, Минас-Анор и Минас-Итиль, Осгилиат, Пеларгир, Итилиэн.</span></div>
+        <div class="region reveal"><b>Мордор</b><span>Барад-дур и Ородруин в кольце гор. Здесь Саурон собирает свои 50 тысяч.</span></div>
+        <div class="region reveal"><b>Земли Адара</b><span>Северо-восток: 10 тысяч уруков, не подчиняющихся Тёмному Властелину.</span></div>
+        <div class="region reveal"><b>Север и Восток</b><span>Эребор, Дейл, Озёрный город, Железные холмы, Зеленолесье, Дол-Гулдур, Рун.</span></div>
+        <div class="region reveal"><b>Нуменор</b><span>Остров на западе, Арменелос. Королевство, чьи корабли ещё бороздят Великое Море.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="arts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Атмосфера <em>Средиземья</em></h2>
+      <p>Арты проекта: владыки, народы, битвы, артефакты. Места под них уже готовы, осталось вставить картинки.</p>
+    </div>
+    <div class="gallery">
+      <figure class="art-slot reveal" style="margin:0">
+        <figcaption><b>Владыки</b><span>Саурон, Галадриэль, Гиль-галад</span></figcaption>
+      </figure>
+      <figure class="art-slot reveal" style="margin:0">
+        <figcaption><b>Народы</b><span>Эльфы, гномы, люди, орки</span></figcaption>
+      </figure>
+      <figure class="art-slot reveal" style="margin:0">
+        <figcaption><b>Битвы</b><span>Осады, походы, последние рубежи</span></figcaption>
+      </figure>
+      <figure class="art-slot reveal" style="margin:0">
+        <figcaption><b>Артефакты</b><span>Кольца власти и не только</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Наместники <em>Арды</em></h2>
+      <p>Те, кто следит за балансом и порядком. Часть мест пока свободна, это шанс войти в команду.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member reveal">
+        <h3>Владелец</h3>
+        <div class="role-line">Саурон, Тёмный Властелин</div>
+        <p>Держит проект на себе, утверждает глобальный сюжет и финальные решения, контролирует администрацию.</p>
+        <div class="who">Исполнитель: <b>@Exobase</b></div>
+      </article>
+      <article class="member reveal">
+        <h3>Совладелец</h3>
+        <div class="role-line">Правая рука Владельца · Барлог</div>
+        <p>Подменяет Владельца, помогает с глобальными решениями, курирует ключевые направления проекта.</p>
+        <div class="who">Исполнитель: <b>@Omega_Gribcha</b></div>
+      </article>
+      <article class="member reveal">
+        <h3>Гейм-мастер</h3>
+        <div class="role-line">Проводник историй</div>
+        <p>Проводит локальные и региональные ивенты, помогает раскрывать сюжетные линии, отыгрывает NPC.</p>
+        <div class="who">Исполнитель: <b>вакантно</b></div>
+      </article>
+      <article class="member reveal">
+        <h3>Модератор</h3>
+        <div class="role-line">Страж чата</div>
+        <p>Следит за активностью и адекватностью общения, помогает новичкам, работает с жалобами.</p>
+        <div class="who">Исполнитель: <b>вакантно</b></div>
+      </article>
+      <article class="member reveal">
+        <h3>Анкетолог</h3>
+        <div class="role-line">Хранитель канона</div>
+        <p>Проверяет анкеты на соответствие миру Толкина, помогает дорабатывать концепты, ведёт базу персонажей.</p>
+        <div class="who">Исполнитель: <b>вакантно</b></div>
+      </article>
+      <article class="member reveal">
+        <h3>Практиканты</h3>
+        <div class="role-line">Ученики мастеров</div>
+        <p>Помогают на ивентах, учатся вести нарратив, следят за порядком во флуде, разбирают первые анкеты.</p>
+        <div class="who">Исполнитель: <b>вакантно</b></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Судьба Средиземья <em>ещё не написана</em></h2>
+      <p>Теперь её предстоит написать тебе. Заходи в чат, выбери роль или собери своего персонажа и сделай первый шаг.</p>
+      <a class="btn" data-join href="#">Вступить в проект</a>
+      <div class="steps">
+        <div class="step"><b>Шаг 1</b><span>Заходишь в чат и читаешь правила.</span></div>
+        <div class="step"><b>Шаг 2</b><span>Выбираешь свободную роль из реестра или создаёшь персонажа.</span></div>
+        <div class="step"><b>Шаг 3</b><span>Заполняешь анкету и отправляешь на проверку.</span></div>
+        <div class="step"><b>Шаг 4</b><span>После одобрения - первый пост и игра.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="farewell">
+  <div class="wrap">
+    <blockquote class="quote reveal" style="margin:0">
+      <p>«Это в первую очередь творческий проект, игра. Значит, нужно получать от неё удовольствие. Расслабьтесь и кайфуйте, а если случится что-то неприятное, мы всегда рядом и готовы помочь».</p>
+      <footer>Слово Хранителя</footer>
+    </blockquote>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot">
+    <div style="display:flex;align-items:center;gap:14px">
+      <span class="age">18+</span>
+      <span>Властелин Колец РП · ролевой проект по Легендариуму</span>
+    </div>
+    <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <a href="short.html">Короткая версия</a>
+      <a data-join href="#">Чат проекта</a>
+      <span>© <span data-year>2026</span></span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/roles.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
