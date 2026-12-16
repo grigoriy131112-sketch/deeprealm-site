@@ -731,12 +731,75 @@ footer.site {
 
 /* eye, orbs, spotlight */
 
-.eye-bg {
+.eye-wrap {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: clamp(420px, 82vw, 1080px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+#eye {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 56%, transparent 80%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 56%, transparent 80%);
+}
+
+.orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1.5px solid;
+  transform-style: preserve-3d;
+}
+
+.orbit--gold {
+  width: 88%;
+  height: 88%;
+  margin: -44% 0 0 -44%;
+  border-color: rgba(255, 208, 138, .5);
+  box-shadow: 0 0 46px rgba(255, 180, 100, .22);
+  animation: orbit-a 32s linear infinite;
+}
+
+.orbit--silver {
+  width: 70%;
+  height: 70%;
+  margin: -35% 0 0 -35%;
+  border-color: rgba(170, 215, 235, .38);
+  box-shadow: 0 0 34px rgba(150, 200, 240, .16);
+  animation: orbit-b 42s linear infinite;
+}
+
+.orbit--ember {
+  width: 100%;
+  height: 100%;
+  margin: -50% 0 0 -50%;
+  border-color: rgba(255, 120, 60, .34);
+  box-shadow: 0 0 52px rgba(255, 110, 50, .18);
+  animation: orbit-c 26s linear infinite reverse;
+}
+
+@keyframes orbit-a {
+  from { transform: rotateX(68deg) rotateZ(0deg); }
+  to { transform: rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes orbit-b {
+  from { transform: rotateX(74deg) rotateZ(40deg) rotateY(10deg); }
+  to { transform: rotateX(74deg) rotateZ(400deg) rotateY(10deg); }
+}
+
+@keyframes orbit-c {
+  from { transform: rotateX(62deg) rotateZ(0deg); }
+  to { transform: rotateX(62deg) rotateZ(360deg); }
 }
 
 .hero__scrim {
@@ -745,7 +808,7 @@ footer.site {
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 38% at 50% 54%, rgba(5, 7, 13, .90), rgba(5, 7, 13, .55) 55%, transparent 78%),
+    radial-gradient(ellipse 46% 38% at 50% 54%, rgba(5, 7, 13, .82), rgba(5, 7, 13, .45) 55%, transparent 78%),
     linear-gradient(180deg, transparent 30%, rgba(5, 7, 13, .60) 60%, rgba(5, 7, 13, .95) 90%);
 }
 
@@ -899,7 +962,7 @@ footer.site {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .orb, .brand svg, .hero__in > * { animation: none; }
+  .orb, .brand svg, .hero__in > *, .orbit { animation: none; }
   .spotlight { display: none; }
 }
 

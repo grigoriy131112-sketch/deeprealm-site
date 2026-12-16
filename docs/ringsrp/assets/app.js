@@ -203,7 +203,7 @@
     });
   }
 
-  /* eye of sauron, hero background */
+  /* eye of sauron, line art in the hero background */
 
   const eye = document.getElementById("eye");
   if (eye) {
@@ -219,101 +219,93 @@
       function esizeEye() {
         const rect = eye.getBoundingClientRect();
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = Math.max(360, rect.width || 900);
-        H = Math.max(360, rect.height || 700);
+        W = Math.max(280, rect.width || 600);
+        H = Math.max(280, rect.height || 600);
         eye.width = Math.round(W * dpr);
         eye.height = Math.round(H * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
 
       function draw(t) {
+        const S = Math.min(W, H);
         const cx = W / 2;
-        const cy = H * 0.38;
-        const R = Math.min(W * 0.17, H * 0.24);
+        const cy = H / 2;
+        const R = S * 0.30;
 
         ctx.clearRect(0, 0, W, H);
-        ctx.globalAlpha = 0.45;
         ctx.save();
 
-        const pulse = 1 + Math.sin(t * 0.0016) * 0.012;
-        ctx.translate(cx, cy);
-        ctx.scale(pulse, pulse);
-        ctx.translate(-cx, -cy);
-
-        const glow = ctx.createRadialGradient(cx, cy, R * 0.4, cx, cy, R * 2.6);
-        glow.addColorStop(0, "rgba(255, 150, 80, .34)");
-        glow.addColorStop(0.35, "rgba(255, 110, 60, .14)");
+        const glow = ctx.createRadialGradient(cx, cy, R * 0.3, cx, cy, R * 2.6);
+        glow.addColorStop(0, "rgba(255, 150, 80, .26)");
+        glow.addColorStop(0.4, "rgba(255, 110, 60, .08)");
         glow.addColorStop(1, "rgba(255, 80, 40, 0)");
         ctx.fillStyle = glow;
         ctx.fillRect(0, 0, W, H);
 
+        const lw = Math.max(1.2, S * 0.006);
+
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(t * 0.00004);
-        for (let i = 0; i < 64; i++) {
-          const a = (i / 64) * Math.PI * 2;
-          const r = R * 1.5;
-          ctx.save();
-          ctx.translate(Math.cos(a) * r, Math.sin(a) * r);
-          ctx.rotate(a + Math.PI / 2);
-          const h = rand(i) * 0.5 + 0.5;
-          ctx.strokeStyle = "rgba(255," + (70 + Math.floor(rand(i + 9) * 60)) + ",60," + (0.25 + rand(i + 3) * 0.45).toFixed(3) + ")";
-          ctx.lineWidth = Math.max(1.2, R * 0.018);
+        ctx.globalCompositeOperation = "lighter";
+        for (let i = 0; i < 54; i++) {
+          const a = (i / 54) * Math.PI * 2;
+          const flick = 0.7 + 0.3 * Math.sin(t * 0.003 + i * 1.9);
+          const ex = cx + Math.cos(a) * R * 1.68;
+          const ey = cy + Math.sin(a) * R * 1.02;
+          const len = R * (0.05 + rand(i) * 0.15) * flick;
+          const dx = Math.cos(a) * len;
+          const dy = Math.sin(a) * len * 0.6;
+          const g = ctx.createLinearGradient(ex, ey, ex + dx, ey + dy);
+          g.addColorStop(0, "rgba(255, 200, 120, .55)");
+          g.addColorStop(1, "rgba(255, 90, 40, 0)");
+          ctx.strokeStyle = g;
+          ctx.lineWidth = lw;
           ctx.beginPath();
-          ctx.moveTo(-2 * h, -6);
-          ctx.quadraticCurveTo(3 * h, 0, -1 * h, 6);
-          ctx.moveTo(-2 * h, -6);
-          ctx.lineTo(2 * h, -8);
+          ctx.moveTo(ex, ey);
+          ctx.lineTo(ex + dx, ey + dy);
           ctx.stroke();
-          ctx.restore();
         }
         ctx.restore();
 
-        ctx.globalCompositeOperation = "lighter";
-        for (let i = 0; i < 130; i++) {
-          const a = (i / 130) * Math.PI * 2 + Math.sin(t * 0.0008 + i) * 0.02;
-          const flick = 0.75 + 0.25 * Math.sin(t * 0.004 + i * 1.7);
-          const len = R * (0.12 + rand(i) * 0.24) * flick;
-          const w = 0.010 + rand(i + 5) * 0.012;
-          const x1 = cx + Math.cos(a - w) * R * 0.97;
-          const y1 = cy + Math.sin(a - w) * R * 0.97;
-          const x2 = cx + Math.cos(a + w) * R * 0.97;
-          const y2 = cy + Math.sin(a + w) * R * 0.97;
-          const x3 = cx + Math.cos(a) * (R + len);
-          const y3 = cy + Math.sin(a) * (R + len);
-          const g = ctx.createLinearGradient(x1, y1, x3, y3);
-          g.addColorStop(0, "rgba(255, 210, 110, .5)");
-          g.addColorStop(1, "rgba(255, 70, 20, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x3, y3);
-          ctx.lineTo(x2, y2);
-          ctx.closePath();
-          ctx.fill();
-        }
-        ctx.globalCompositeOperation = "source-over";
+        const eyeGrad = ctx.createLinearGradient(cx - R * 1.7, cy, cx + R * 1.7, cy);
+        eyeGrad.addColorStop(0, "rgba(255, 214, 150, .85)");
+        eyeGrad.addColorStop(0.5, "rgba(255, 170, 100, .95)");
+        eyeGrad.addColorStop(1, "rgba(255, 120, 70, .85)");
+        ctx.strokeStyle = eyeGrad;
+        ctx.lineWidth = lw * 1.6;
+        ctx.shadowColor = "rgba(255, 140, 70, .8)";
+        ctx.shadowBlur = S * 0.03;
+        ctx.beginPath();
+        ctx.moveTo(cx - R * 1.65, cy);
+        ctx.bezierCurveTo(cx - R * 0.95, cy - R * 1.05, cx + R * 0.95, cy - R * 1.05, cx + R * 1.65, cy);
+        ctx.bezierCurveTo(cx + R * 0.95, cy + R * 0.95, cx - R * 0.95, cy + R * 0.95, cx - R * 1.65, cy);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
 
-        const iris = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R);
-        iris.addColorStop(0, "#ffe9b0");
-        iris.addColorStop(0.30, "#ffc06a");
-        iris.addColorStop(0.62, "#f26a2e");
-        iris.addColorStop(0.86, "#b3301a");
-        iris.addColorStop(1, "#5e120b");
+        const iris = ctx.createRadialGradient(cx, cy, R * 0.1, cx, cy, R * 0.72);
+        iris.addColorStop(0, "rgba(255, 220, 150, .16)");
+        iris.addColorStop(0.5, "rgba(255, 140, 70, .14)");
+        iris.addColorStop(0.85, "rgba(190, 60, 25, .16)");
+        iris.addColorStop(1, "rgba(90, 18, 8, .22)");
         ctx.fillStyle = iris;
         ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
+        ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2);
         ctx.fill();
+
+        ctx.strokeStyle = "rgba(255, 200, 130, .6)";
+        ctx.lineWidth = lw;
+        ctx.beginPath();
+        ctx.arc(cx, cy, R * 0.72, 0, Math.PI * 2);
+        ctx.stroke();
 
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(t * 0.00008);
-        for (let i = 0; i < 90; i++) {
-          const a = rand(i) * Math.PI * 2;
-          const r0 = R * (0.30 + rand(i + 1) * 0.18);
-          const r1 = R * (0.86 + rand(i + 2) * 0.1);
-          ctx.strokeStyle = "rgba(" + (90 + Math.floor(rand(i + 4) * 60)) + ",20,10," + (0.12 + rand(i + 6) * 0.22).toFixed(3) + ")";
-          ctx.lineWidth = 1 + rand(i + 7);
+        ctx.rotate(t * 0.00006);
+        for (let i = 0; i < 64; i++) {
+          const a = (i / 64) * Math.PI * 2;
+          const r0 = R * (0.46 + rand(i) * 0.04);
+          const r1 = R * (0.66 + rand(i + 2) * 0.05);
+          ctx.strokeStyle = "rgba(255, 180, 110, " + (0.18 + rand(i + 4) * 0.3).toFixed(3) + ")";
+          ctx.lineWidth = lw * 0.8;
           ctx.beginPath();
           ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
           ctx.lineTo(Math.cos(a) * r1, Math.sin(a) * r1);
@@ -321,31 +313,32 @@
         }
         ctx.restore();
 
-        ctx.strokeStyle = "rgba(255, 200, 130, .7)";
-        ctx.lineWidth = Math.max(1.5, R * 0.03);
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.995, 0, Math.PI * 2);
-        ctx.stroke();
-
-        const dil = 1 + Math.sin(t * 0.0012) * 0.06;
+        const dil = 1 + Math.sin(t * 0.0012) * 0.05;
         ctx.save();
         ctx.translate(cx, cy);
         ctx.beginPath();
-        ctx.ellipse(0, 0, R * 0.115, R * 0.46 * dil, 0, 0, Math.PI * 2);
-        ctx.fillStyle = "#140502";
+        ctx.ellipse(0, 0, R * 0.10, R * 0.60 * dil, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 150, 80, .85)";
+        ctx.lineWidth = lw * 1.4;
         ctx.shadowColor = "rgba(255, 120, 40, .9)";
-        ctx.shadowBlur = R * 0.28;
-        ctx.fill();
+        ctx.shadowBlur = S * 0.03;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, R * 0.035, R * 0.50 * dil, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(255, 200, 140, .45)";
+        ctx.lineWidth = lw * 0.7;
+        ctx.stroke();
         ctx.restore();
 
         ctx.save();
         ctx.globalCompositeOperation = "lighter";
-        const hg = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, 0, cx - R * 0.3, cy - R * 0.35, R * 0.5);
-        hg.addColorStop(0, "rgba(255, 240, 200, .45)");
+        const hg = ctx.createRadialGradient(cx - R * 0.28, cy - R * 0.30, 0, cx - R * 0.28, cy - R * 0.30, R * 0.4);
+        hg.addColorStop(0, "rgba(255, 240, 200, .35)");
         hg.addColorStop(1, "rgba(255, 200, 140, 0)");
         ctx.fillStyle = hg;
         ctx.beginPath();
-        ctx.arc(cx - R * 0.3, cy - R * 0.35, R * 0.5, 0, Math.PI * 2);
+        ctx.arc(cx - R * 0.28, cy - R * 0.30, R * 0.4, 0, Math.PI * 2);
         ctx.fill();
         ctx.restore();
 
