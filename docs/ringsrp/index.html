@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='21' fill='none' stroke='%23c6a8ff' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='8' fill='none' stroke='%23ffc9a3' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/fonts.css?v=3">
-<link rel="stylesheet" href="assets/styles.css?v=3">
+<link rel="stylesheet" href="assets/fonts.css?v=6">
+<link rel="stylesheet" href="assets/styles.css?v=6">
 </head>
 <body>
 
@@ -52,13 +52,12 @@
   <div class="orb orb--ember" aria-hidden="true"></div>
   <div class="orb orb--violet" aria-hidden="true"></div>
   <canvas id="embers" aria-hidden="true"></canvas>
-  <div class="eye-wrap" aria-hidden="true">
-    <div class="orbit orbit--gold"></div>
-    <div class="orbit orbit--silver"></div>
-    <div class="orbit orbit--ember"></div>
-    <canvas id="eye"></canvas>
-  </div>
+  <canvas id="eye" class="eye-bg" aria-hidden="true"></canvas>
   <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="deco deco--hero" aria-hidden="true">
+    <span class="ringlet" style="left:9%;top:26%;--d:3s"></span>
+    <span class="stafflet" style="right:8%;top:20%;height:150px"></span>
+  </div>
   <div class="wrap hero__in">
     <div class="eyebrow"><i></i>Ролевой проект по Легендариуму · 18+</div>
     <h1 class="display">Властелин Колец<span>Ролевая игра</span></h1>
@@ -78,6 +77,11 @@
 </section>
 
 <section id="about">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="right:7%;top:10%"></span>
+    <span class="ringlet" style="right:14%;top:52%;width:52px;height:52px;--t:21s;--d:8s"></span>
+    <span class="stafflet" style="left:6%;top:14%"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Мир, который <em>дышит</em></h2>
@@ -109,6 +113,10 @@
 </section>
 
 <section id="rules">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="left:8%;top:18%;--d:4s"></span>
+    <span class="stafflet" style="right:7%;top:12%;height:130px"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Законы <em>Арды</em></h2>
@@ -144,6 +152,10 @@
 </section>
 
 <section id="roles">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="right:6%;top:4%;width:64px;height:64px;--d:2s"></span>
+    <span class="stafflet" style="left:4%;top:40%;height:120px;--t:11s"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Свита королей и <em>тени Мордора</em></h2>
@@ -212,6 +224,10 @@
 </section>
 
 <section id="story">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="left:5%;top:12%;--t:19s;--d:6s"></span>
+    <span class="stafflet" style="right:5%;top:46%;height:140px"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Хроники <em>новой эпохи</em></h2>
@@ -255,6 +271,9 @@
 </section>
 
 <section id="map">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="right:4%;top:16%;width:70px;height:70px;--d:9s"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>География <em>меняющегося мира</em></h2>
@@ -303,6 +322,11 @@
 </section>
 
 <section id="team">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="right:8%;top:8%;--d:1s"></span>
+    <span class="ringlet" style="right:15%;top:44%;width:48px;height:48px;--t:23s;--d:11s"></span>
+    <span class="stafflet" style="left:5%;top:22%;height:150px"></span>
+  </div>
   <div class="wrap">
     <div class="section-head reveal">
       <h2>Наместники <em>Арды</em></h2>
@@ -380,6 +404,10 @@
 </section>
 
 <section id="join">
+  <div class="deco" aria-hidden="true">
+    <span class="ringlet" style="left:10%;top:16%;width:58px;height:58px;--d:3s"></span>
+    <span class="stafflet" style="right:9%;top:24%;height:120px"></span>
+  </div>
   <div class="wrap">
     <div class="cta reveal">
       <h2>Судьба Средиземья <em>ещё не написана</em></h2>
@@ -422,6 +450,6 @@
 
 <script src="assets/roles.js"></script>
 <script src="assets/config.js"></script>
-<script src="assets/app.js?v=3"></script>
+<script src="assets/app.js?v=6"></script>
 </body>
 </html>
