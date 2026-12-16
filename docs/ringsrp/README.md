@@ -48,6 +48,7 @@ python3 -m http.server 12000
 ## Публикация
 
 Сайт уже опубликован: https://grigoriy131112-sketch.github.io/deeprealm-site/ringsrp/
+Короткая ссылка для рассылки: https://is.gd/ringsrp
 
 Репозиторий `grigoriy131112-sketch/deeprealm-site`, ветка `main`, папка `docs/ringsrp`.
 Правки копируются туда же.
