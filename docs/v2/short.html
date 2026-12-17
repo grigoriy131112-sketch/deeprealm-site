@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeprealm — коротко</title>
+<meta name="description" content="Тёмное фэнтези-РП. Мир после гибели Единого Королевства: шесть рас, пять классов, Подземелье и своя история.">
+<meta property="og:title" content="Deeprealm — тёмное фэнтези-РП">
+<meta property="og:description" content="Печать Подземелья треснула, Забытый Временем на свободе. Мир открыт, и его будущее пишут игроки.">
+<meta property="og:image" content="https://grigoriy131112-sketch.github.io/deeprealm-site/v2/assets/og.jpg?v=2">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://grigoriy131112-sketch.github.io/deeprealm-site/v2/short.html">
+<link rel="canonical" href="https://grigoriy131112-sketch.github.io/deeprealm-site/v2/short.html">
+<meta name="theme-color" content="#070809">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23e8dfcf' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='9' fill='none' stroke='%23c9563a' stroke-width='2'/%3E%3Cpath d='M32 10 L38 28 L30 34 L36 54' fill='none' stroke='%239e2f2a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cormorant.css?v=1">
+<link rel="stylesheet" href="assets/fonts.css?v=1">
+<link rel="stylesheet" href="assets/styles.css?v=1">
+<link rel="stylesheet" href="assets/deeprealm.css?v=3">
+<style>
+  .mini { padding-bottom: 60px; }
+  .mini .hero__meta { margin-top: 22px; }
+  .mini__foot { display: flex; gap: 14px; align-items: center; justify-content: center; margin-top: 34px; font-size: 13px; color: var(--muted-2); }
+</style>
+</head>
+<body>
+
+<div class="night" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="spotlight" aria-hidden="true"></div>
+
+<noscript>
+  <p class="noscript">Анимация включается скриптом. Без него страница тоже работает, кнопки ведут в чат проекта.</p>
+</noscript>
+
+<section class="hero mini">
+  <div class="orb orb--moss" aria-hidden="true"></div>
+  <div class="orb orb--blood" aria-hidden="true"></div>
+  <div class="orb orb--ash" aria-hidden="true"></div>
+  <div class="bloodmoon" aria-hidden="true"></div>
+  <canvas id="embers" aria-hidden="true"></canvas>
+
+
+  <svg class="seal" viewBox="0 0 640 640" aria-hidden="true">
+    <defs>
+      <radialGradient id="core" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#fff3df"/>
+        <stop offset=".30" stop-color="#e3b48b"/>
+        <stop offset=".62" stop-color="#b04a34" stop-opacity=".62"/>
+        <stop offset="1" stop-color="#5a1a17" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e8dfcf"/>
+        <stop offset=".5" stop-color="#93a6a8"/>
+        <stop offset="1" stop-color="#7c2a24"/>
+      </linearGradient>
+      <linearGradient id="crack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9cf"/>
+        <stop offset=".42" stop-color="#d4693f"/>
+        <stop offset="1" stop-color="#9e2f2a" stop-opacity=".25"/>
+      </linearGradient>
+      <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+      <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+        <feGaussianBlur stdDeviation="9" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <path id="runePath" d="M 320 320 m -252 0 a 252 252 0 1 1 504 0 a 252 252 0 1 1 -504 0"/>
+    </defs>
+
+    <circle cx="320" cy="320" r="302" fill="none" stroke="url(#ringGrad)" stroke-opacity=".10" stroke-width="1"/>
+
+    <g class="seal__spin">
+      <circle cx="320" cy="320" r="288" fill="none" stroke="url(#ringGrad)" stroke-opacity=".42" stroke-width="1.5" stroke-dasharray="2 13"/>
+      <text class="seal__runes"><textPath href="#runePath">DEEPREALM · SEAL OF SERAPHIM · THE VOID REMEMBERS · DEEPREALM · SEAL OF SERAPHIM · THE VOID REMEMBERS · </textPath></text>
+    </g>
+
+    <g class="seal__spin seal__spin--rev">
+      <circle cx="320" cy="320" r="238" fill="none" stroke="url(#ringGrad)" stroke-opacity=".30" stroke-width="1" stroke-dasharray="1 9"/>
+      <g stroke="url(#ringGrad)" stroke-opacity=".24" stroke-width="1">
+        <path d="M320 88 L320 118"/><path d="M320 552 L320 522"/>
+        <path d="M88 320 L118 320"/><path d="M552 320 L522 320"/>
+        <path d="M155 155 L176 176"/><path d="M485 485 L464 464"/>
+        <path d="M485 155 L464 176"/><path d="M155 485 L176 464"/>
+        <path d="M236 98 L248 124"/><path d="M404 98 L392 124"/>
+        <path d="M236 542 L248 516"/><path d="M404 542 L392 516"/>
+      </g>
+    </g>
+
+    <circle cx="320" cy="320" r="192" fill="none" stroke="url(#ringGrad)" stroke-opacity=".20" stroke-width="1"/>
+
+    <g class="seal__star">
+      <path d="M320 168 L452 396 L188 396 Z" fill="none" stroke="url(#ringGrad)" stroke-opacity=".28" stroke-width="1.2"/>
+      <path d="M320 472 L188 244 L452 244 Z" fill="none" stroke="url(#ringGrad)" stroke-opacity=".28" stroke-width="1.2"/>
+    </g>
+
+    <circle cx="320" cy="320" r="98" fill="none" stroke="url(#ringGrad)" stroke-opacity=".48" stroke-width="1.5"/>
+
+    <g class="seal__cracks" filter="url(#glow)">
+      <path d="M320 320 L354 266 L338 234 L374 194"/>
+      <path d="M320 320 L266 300 L238 324 L194 316"/>
+      <path d="M320 320 L338 374 L318 406 L332 454"/>
+      <path d="M320 320 L374 344 L404 330 L440 354"/>
+      <path d="M320 320 L296 374 L260 386"/>
+    </g>
+
+    <circle class="seal__core" cx="320" cy="320" r="62" fill="url(#core)" filter="url(#soft)"/>
+    <circle class="seal__core-dot" cx="320" cy="320" r="16" fill="#fff3dd" filter="url(#glow)"/>
+  </svg>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="deco deco--hero" aria-hidden="true">
+    <span class="ringlet" style="left:12%;top:24%;--d:2s"></span>
+    <span class="ringlet" style="right:10%;top:58%;width:54px;height:54px;--t:20s;--d:9s"></span>
+    <span class="stafflet" style="right:8%;top:18%;height:130px"></span>
+  </div>
+  <div class="wrap hero__in">
+    <div class="eyebrow"><i></i>Тёмное фэнтези-РП <span class="eyebrow__sub">· нарративная игра</span></div>
+    <h1 class="display">Deeprealm<span>Тёмное фэнтези</span></h1>
+    <p class="lead">Мир после гибели <em>Единого Королевства</em>. Печать Подземелья треснула, Забытый Временем на свободе. Тишина не продлится долго.</p>
+    <div class="hero__meta">
+      <span><b>6</b> рас</span>
+      <span><b>5</b> классов</span>
+      <span><b>3</b> континента</span>
+      <span><b>50</b> уровней</span>
+    </div>
+    <div class="hero__actions">
+      <a class="btn" data-join href="https://t.me/Deeprealm5">Вступить в чат</a>
+      <a class="btn btn--ghost" href="index.html">Подробнее о мире</a>
+    </div>
+    <div class="mini__foot">
+      <span class="age">DR</span>
+      <span>Deeprealm</span>
+    </div>
+  </div>
+</section>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js?v=2"></script>
+</body>
+</html>
