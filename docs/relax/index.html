@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тихий угол — сюда не заходят вопросы</title>
+<meta name="description" content="Место, где глупые вопросы растворяются в пыль. Один тап — и тишина. Без регистрации, без рекламы, работает даже без интернета.">
+<meta name="theme-color" content="#0a1210">
+<meta property="og:title" content="Тихий угол">
+<meta property="og:description" content="Сюда не заходят вопросы. Растворяй их одним касанием.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23d8a24a' stroke-width='1.5'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23d8a24a' opacity='.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Golos+Text:wght@400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0a1210;
+  --ink-2:#0e1a17;
+  --moss:#16241f;
+  --sand:#e9e3d5;
+  --sand-dim:#a8a396;
+  --amber:#d8a24a;
+  --teal:#5f9d88;
+  --line:rgba(233,227,213,.14);
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Golos Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);
+  color:var(--sand);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.6;
+  overflow:hidden;
+  overscroll-behavior:none;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  position:relative;
+}
+/* ---------- atmosphere ---------- */
+#atmos{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#atmos .glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#atmos .g1{width:70vmax;height:70vmax;left:-22vmax;top:-30vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(95,157,136,.32),rgba(95,157,136,0) 62%);
+  animation:drift1 34s ease-in-out infinite}
+#atmos .g2{width:58vmax;height:58vmax;right:-24vmax;bottom:-26vmax;
+  background:radial-gradient(circle at 50% 50%,rgba(216,162,74,.22),rgba(216,162,74,0) 60%);
+  animation:drift2 43s ease-in-out infinite}
+#atmos .g3{width:40vmax;height:40vmax;left:38%;top:44%;
+  background:radial-gradient(circle at 50% 50%,rgba(63,104,140,.20),rgba(63,104,140,0) 65%);
+  animation:drift1 57s ease-in-out infinite reverse}
+@keyframes drift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6vmax,4vmax,0) scale(1.12)}}
+@keyframes drift2{0%,100%{transform:translate3d(0,0,0) scale(1.05)}50%{transform:translate3d(-5vmax,-6vmax,0) scale(.94)}}
+#vignette{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 42%,rgba(0,0,0,.55) 100%)}
+#grain{position:fixed;inset:-50%;z-index:2;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift 6s steps(6) infinite}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}20%{transform:translate(-2%,1%)}40%{transform:translate(1%,-2%)}
+  60%{transform:translate(-1%,-1%)}80%{transform:translate(2%,1%)}100%{transform:translate(0,0)}}
+canvas{display:block}
+#dust{position:fixed;inset:0;z-index:2;pointer-events:none}
+#fx{position:fixed;inset:0;z-index:6;pointer-events:none}
+
+/* ---------- chrome ---------- */
+.rail{position:fixed;z-index:9;font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+  text-transform:uppercase;color:var(--sand-dim);pointer-events:none;user-select:none}
+.rail--left{left:22px;top:50%;transform:rotate(180deg) translateY(50%);writing-mode:vertical-rl}
+.rail--right{right:22px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;text-align:right}
+.rail span{opacity:.75}
+@media (max-width:760px){.rail{display:none}}
+
+.topbar{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;
+  justify-content:space-between;padding:20px 24px;pointer-events:none}
+.brand{display:flex;align-items:center;gap:11px;font-family:var(--mono);font-size:11px;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--sand);opacity:.85}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 14px var(--amber);
+  animation:pulseDot 4.5s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1)}}
+
+.ghost{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  background:none;border:1px solid var(--line);color:var(--sand-dim);padding:9px 14px;border-radius:2px;
+  cursor:pointer;pointer-events:auto;transition:color .3s,border-color .3s,background .3s}
+.ghost:hover{color:var(--sand);border-color:rgba(233,227,213,.34);background:rgba(233,227,213,.04)}
+.ghost:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+
+#soundBtn{position:fixed;right:22px;bottom:22px;z-index:12}
+#soundBtn .bar{display:inline-flex;align-items:flex-end;gap:2px;height:10px;margin-left:8px;vertical-align:middle}
+#soundBtn .bar i{display:block;width:2px;background:var(--amber);height:3px;border-radius:1px;
+  transition:height .25s}
+#soundBtn.on .bar i{animation:eq 1.4s ease-in-out infinite}
+#soundBtn .bar i:nth-child(2){animation-delay:.2s}
+#soundBtn .bar i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:10px}}
+@media (max-width:600px){#soundBtn{right:14px;bottom:14px;padding:8px 11px}}
+
+/* ---------- screens ---------- */
+.screen{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;
+  opacity:0;visibility:hidden;transition:opacity .75s cubic-bezier(.22,.8,.3,1),visibility .75s;
+  will-change:opacity}
+.screen.active{opacity:1;visibility:visible}
+
+/* gate */
+#gate{justify-content:center;padding:0 clamp(24px,7vw,110px)}
+.gate-inner{max-width:1080px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(24px,6vw,80px);align-items:center}
+.kicker{font-family:var(--mono);font-size:10px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--amber);margin-bottom:clamp(18px,3vh,30px);opacity:.9}
+h1{font-family:var(--serif);font-weight:300;font-size:clamp(2.9rem,7.4vw,6.6rem);line-height:.94;
+  letter-spacing:-.015em;margin-bottom:clamp(20px,3.4vh,34px)}
+h1 em{font-style:italic;color:var(--amber);font-weight:300}
+h1 .l2{display:block;padding-left:.06em}
+.lede{max-width:44ch;color:var(--sand-dim);font-size:clamp(.95rem,1.5vw,1.06rem);line-height:1.72;
+  font-weight:400}
+.lede b{color:var(--sand);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(26px,4.5vh,44px)}
+.btn{font-family:var(--sans);font-size:.95rem;font-weight:500;letter-spacing:.01em;
+  padding:15px 26px;border-radius:2px;cursor:pointer;border:1px solid transparent;
+  transition:transform .35s cubic-bezier(.22,.8,.3,1),background .35s,color .35s,border-color .35s,box-shadow .35s;
+  display:inline-flex;align-items:center;gap:12px;position:relative;overflow:hidden}
+.btn:active{transform:scale(.975)}
+.btn:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.btn-primary{background:var(--sand);color:#0d1614;box-shadow:0 12px 40px -18px rgba(233,227,213,.7)}
+.btn-primary:hover{background:#fff8e8;box-shadow:0 18px 50px -18px rgba(233,227,213,.85)}
+.btn-primary .key{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+  border:1px solid rgba(13,22,20,.25);border-radius:2px;padding:2px 6px;opacity:.55}
+.btn-quiet{background:transparent;color:var(--sand-dim);border-color:var(--line)}
+.btn-quiet:hover{color:var(--sand);border-color:rgba(233,227,213,.34);background:rgba(233,227,213,.035)}
+
+.orb-deco{width:clamp(150px,20vw,260px);aspect-ratio:1;position:relative;justify-self:end}
+.orb-deco .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.orb-deco .ring:nth-child(2){inset:11%;border-color:rgba(233,227,213,.09)}
+.orb-deco .ring:nth-child(3){inset:22%;border-color:rgba(216,162,74,.22)}
+.orb-deco .core{position:absolute;inset:33%;border-radius:50%;
+  background:radial-gradient(circle at 38% 32%,rgba(233,227,213,.9),rgba(216,162,74,.55) 45%,rgba(216,162,74,.06) 72%);
+  animation:breatheDeco 9s ease-in-out infinite;filter:blur(.3px)}
+.orb-deco .spin{position:absolute;inset:-2%;animation:spin 46s linear infinite}
+.orb-deco .spin::before{content:"";position:absolute;top:50%;left:0;width:4px;height:4px;border-radius:50%;
+  background:var(--amber);box-shadow:0 0 12px var(--amber);transform:translateY(-50%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breatheDeco{0%,100%{transform:scale(.92);opacity:.8}50%{transform:scale(1.06);opacity:1}}
+@media (max-width:900px){
+  .gate-inner{grid-template-columns:1fr}
+  .orb-deco{display:none}
+  #gate{padding:0 24px}
+}
+@media (max-height:620px){
+  h1{font-size:clamp(2.2rem,6vw,3.4rem)}
+  .lede{font-size:.92rem}
+  .actions{margin-top:20px}
+}
+
+/* ---------- pop stage ---------- */
+#stage{overflow:hidden}
+#bubbles{position:absolute;inset:0;z-index:7}
+.q{position:absolute;left:0;top:0;max-width:min(74vw,320px);
+  padding:15px 20px;border-radius:3px;cursor:pointer;text-align:left;
+  -webkit-appearance:none;appearance:none;animation:qIn .9s ease;
+  background:linear-gradient(180deg,rgba(233,227,213,.075),rgba(233,227,213,.035));
+  border:1px solid rgba(233,227,213,.15);
+  backdrop-filter:blur(7px) saturate(115%);-webkit-backdrop-filter:blur(7px) saturate(115%);
+  color:var(--sand);font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.32;
+  box-shadow:0 20px 44px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+  will-change:transform,opacity;user-select:none;-webkit-user-select:none;
+  touch-action:manipulation;transform-origin:50% 50%}
+.q::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(216,162,74,.5),transparent);opacity:.55}
+.q:hover,.q:focus-visible{border-color:rgba(216,162,74,.55);
+  box-shadow:0 24px 60px -26px rgba(216,162,74,.45),inset 0 1px 0 rgba(255,255,255,.08);outline:none}
+.q.popping{transform:scale(1.3)!important;opacity:0!important;filter:blur(10px);
+  transition:transform .42s cubic-bezier(.2,.9,.3,1),opacity .42s ease,filter .42s ease;pointer-events:none}
+.q .tag{display:block;font-family:var(--mono);font-style:normal;font-size:8.5px;letter-spacing:.26em;
+  text-transform:uppercase;color:rgba(216,162,74,.75);margin-bottom:7px}
+@keyframes qIn{from{opacity:0}to{opacity:1}}
+
+/* HUD */
+.hud{position:absolute;left:clamp(24px,7vw,110px);bottom:clamp(26px,6vh,60px);z-index:8;
+  pointer-events:none;font-family:var(--mono)}
+.hud .count{font-size:clamp(2rem,4vw,3rem);font-weight:300;letter-spacing:-.02em;line-height:1;
+  color:var(--sand);display:flex;align-items:baseline;gap:10px}
+.hud .count small{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--sand-dim);
+  transform:translateY(-4px)}
+.hud .sub{margin-top:9px;font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--sand-dim);opacity:.7}
+.combo{margin-top:14px;width:132px;height:2px;background:rgba(233,227,213,.12);overflow:hidden;border-radius:2px}
+.combo i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));
+  transition:width .4s cubic-bezier(.22,.8,.3,1)}
+@media (max-width:600px){
+  .hud{left:18px;bottom:74px}
+  .hud .count{font-size:1.9rem}
+}
+#backBtn{position:fixed;left:22px;top:66px;z-index:12;opacity:0;visibility:hidden;
+  transition:opacity .4s,visibility .4s}
+body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visibility:visible}
+@media (max-width:600px){#backBtn{left:14px;top:60px;padding:8px 11px}}
+
+/* toast */
+#toast{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) scale(.96);z-index:8;
+  width:min(86vw,620px);text-align:center;pointer-events:none;opacity:0;
+  font-family:var(--serif);font-style:italic;font-weight:300;color:var(--sand);
+  font-size:clamp(1.3rem,3.4vw,2.4rem);line-height:1.24;letter-spacing:-.01em;
+  text-shadow:0 10px 60px rgba(0,0,0,.85);
+  transition:opacity .8s cubic-bezier(.22,.8,.3,1),transform .8s cubic-bezier(.22,.8,.3,1)}
+#toast.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#toast .em{color:var(--amber)}
+
+/* ---------- breath ---------- */
+#breath{justify-content:center;align-items:center;gap:clamp(26px,5vh,52px);padding:80px 24px 60px}
+.breath-wrap{position:relative;width:clamp(230px,42vmin,380px);aspect-ratio:1;display:grid;place-items:center}
+.breath-wrap .halo{position:absolute;inset:-18%;border-radius:50%;
+  background:radial-gradient(circle,rgba(216,162,74,.16),rgba(216,162,74,0) 66%);
+  transform:scale(.8);transition:transform .4s ease;will-change:transform}
+.breath-wrap .orb{position:absolute;inset:12%;border-radius:50%;
+  background:radial-gradient(circle at 50% 48%,
+    rgba(11,20,18,.78) 0%,
+    rgba(23,42,36,.46) 32%,
+    rgba(140,120,80,.18) 54%,
+    rgba(216,162,74,.24) 68%,
+    rgba(216,162,74,.07) 83%,
+    rgba(216,162,74,0) 94%);
+  will-change:transform;
+  box-shadow:0 0 130px -34px rgba(216,162,74,.55),inset 0 0 70px -30px rgba(233,227,213,.3)}
+.breath-wrap .orb::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(233,227,213,.16)}
+.breath-wrap .rings{position:absolute;inset:0;animation:spin 90s linear infinite}
+.breath-wrap .rings::before,.breath-wrap .rings::after{content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(233,227,213,.09)}
+.breath-wrap .rings::after{inset:16%;border-color:rgba(233,227,213,.06)}
+.breath-label{position:relative;z-index:2;text-align:center}
+.breath-phase{font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,4.4vw,2.6rem);
+  letter-spacing:.02em;color:var(--sand);line-height:1}
+.breath-count{font-family:var(--mono);font-size:9px;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--sand-dim);margin-top:12px;opacity:.75}
+.breath-note{font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(1rem,2.2vw,1.3rem);color:var(--sand-dim);text-align:center;max-width:34ch;
+  min-height:2.6em;transition:opacity .6s}
+@media (max-width:600px){#breath{padding:74px 20px 96px}}
+
+/* misc */
+.hidden{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body[data-mode="pop"] .gate-hide{opacity:0;visibility:hidden}
+.noscript{padding:20px;font-family:var(--sans);color:var(--sand-dim)}
+@media (prefers-reduced-motion:reduce){
+  #atmos .glow,#grain,.orb-deco .spin,.orb-deco .core,.brand .dot{animation:none!important}
+  .screen{transition:opacity .2s linear}
+}
+</style>
+</head>
+<body data-mode="gate">
+
+<div id="atmos" aria-hidden="true">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+</div>
+<div id="vignette" aria-hidden="true"></div>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="grain" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<div class="rail rail--left" aria-hidden="true"><span>тихий угол · кабинет тишины</span></div>
+<div class="rail rail--right" aria-hidden="true"><span>без рекламы · без регистрации · всегда открыт</span></div>
+
+<header class="topbar">
+  <div class="brand"><span class="dot"></span><span>Тихий угол</span></div>
+</header>
+
+<button id="backBtn" class="ghost" type="button">← назад</button>
+
+<!-- ============ GATE ============ -->
+<section id="gate" class="screen active" aria-label="Начало">
+  <div class="gate-inner">
+    <div class="gate-copy">
+      <p class="kicker">Кабинет тишины · вход свободный</p>
+      <h1>Сюда<br><span class="l2"><em>не заходят</em></span>вопросы.</h1>
+      <p class="lede">Глупые вопросы приходят сами. Здесь их можно <b>растворить</b> — одним касанием, без ответа, без объяснений. Они лопаются в пыль, а ты остаёшься в тишине.</p>
+      <div class="actions">
+        <button id="goPop" class="btn btn-primary" type="button">
+          Растворить вопросы <span class="key">Space</span>
+        </button>
+        <button id="goBreath" class="btn btn-quiet" type="button">Просто подышать</button>
+      </div>
+    </div>
+    <div class="orb-deco" aria-hidden="true">
+      <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+      <div class="core"></div><div class="spin"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POP ============ -->
+<section id="stage" class="screen" aria-label="Растворение вопросов">
+  <div id="bubbles"></div>
+  <div class="hud" aria-hidden="true">
+    <div class="count"><span id="counter">0</span><small>обнулено</small></div>
+    <div class="sub" id="hudSub">вопросов растворено</div>
+    <div class="combo"><i id="comboBar"></i></div>
+  </div>
+  <div id="toast" aria-live="polite"></div>
+</section>
+
+<!-- ============ BREATH ============ -->
+<section id="breath" class="screen" aria-label="Дыхание">
+  <div class="breath-wrap">
+    <div class="halo" id="halo"></div>
+    <div class="orb" id="orb"></div>
+    <div class="rings"></div>
+    <div class="breath-label">
+      <div class="breath-phase" id="phase">вдох</div>
+      <div class="breath-count" id="cycle">цикл 1</div>
+    </div>
+  </div>
+  <p class="breath-note" id="breathNote">Не отвечай. Просто дыши.</p>
+</section>
+
+<button id="soundBtn" class="ghost" type="button" aria-pressed="false">звук
+  <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>
+
+<noscript><p class="noscript">Для этого сайта нужен JavaScript. Включи его — и станет тихо.</p></noscript>
+<script>
+(() => {
+  'use strict';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const body = document.body;
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[(Math.random() * a.length) | 0];
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+
+  const S = { mode: 'gate', popped: 0, combo: 0, comboT: 0, sound: false };
+  let W = innerWidth, H = innerHeight;
+
+  /* ---------- canvases ---------- */
+  const dust = $('#dust'), dctx = dust.getContext('2d');
+  const fx = $('#fx'), fctx = fx.getContext('2d');
+  let motes = [], parts = [];
+
+  function sizeCanvas(c, ctx) {
+    c.width = Math.round(W * DPR);
+    c.height = Math.round(H * DPR);
+    c.style.width = W + 'px';
+    c.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function seedMotes() {
+    const n = REDUCE ? 26 : Math.round(clamp((W * H) / 26000, 30, 110));
+    motes = Array.from({ length: n }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: rand(0.5, 1.9),
+      a: rand(0.08, 0.42),
+      vx: rand(-5, 5),
+      vy: rand(-11, -3),
+      ph: Math.random() * 6.283
+    }));
+  }
+
+  function drawDust(dt) {
+    dctx.clearRect(0, 0, W, H);
+    for (const m of motes) {
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      m.ph += dt * 0.5;
+      if (m.y < -8) { m.y = H + 8; m.x = Math.random() * W; }
+      if (m.x < -8) m.x = W + 8;
+      if (m.x > W + 8) m.x = -8;
+      const tw = 0.65 + 0.35 * Math.sin(m.ph);
+      dctx.beginPath();
+      dctx.fillStyle = 'rgba(233,227,213,' + (m.a * tw).toFixed(3) + ')';
+      dctx.arc(m.x, m.y, m.r, 0, 6.283);
+      dctx.fill();
+    }
+  }
+
+  function burst(x, y, power) {
+    power = power || 1;
+    const count = Math.round((REDUCE ? 8 : 26) * power);
+    const palette = ['233,227,213', '216,162,74', '95,157,136'];
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * 6.283;
+      const sp = rand(28, 190) * power;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - rand(6, 42),
+        r: rand(0.7, 2.9) * (power > 1 ? 1.35 : 1),
+        life: 1,
+        decay: rand(0.55, 1.35),
+        c: pick(palette)
+      });
+    }
+  }
+
+  function drawParticles(dt) {
+    fctx.clearRect(0, 0, W, H);
+    if (!parts.length) return;
+    fctx.globalCompositeOperation = 'lighter';
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.life -= p.decay * dt;
+      if (p.life <= 0) { parts.splice(i, 1); continue; }
+      p.vy += 26 * dt;
+      p.vx *= 1 - 1.6 * dt;
+      p.vy *= 1 - 1.6 * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      fctx.beginPath();
+      fctx.fillStyle = 'rgba(' + p.c + ',' + (p.life * 0.85).toFixed(3) + ')';
+      fctx.arc(p.x, p.y, p.r * (0.35 + p.life * 0.65), 0, 6.283);
+      fctx.fill();
+    }
+    fctx.globalCompositeOperation = 'source-over';
+  }
+
+  /* ---------- audio ---------- */
+  const PENTA = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+  const Sound = {
+    ctx: null,
+    master: null,
+    init() {
+      if (this.ctx) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = (this.ctx = new AC());
+      this.master = ctx.createGain();
+      this.master.gain.value = 0;
+      this.master.connect(ctx.destination);
+
+      const len = ctx.sampleRate * 4;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        last = (last + 0.02 * white) / 1.02;
+        d[i] = last * 3.2;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      const lp = ctx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.value = 460;
+      lp.Q.value = 0.4;
+      const ng = ctx.createGain();
+      ng.gain.value = 0.16;
+      src.connect(lp).connect(ng).connect(this.master);
+      src.start();
+
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.045;
+      const lfoG = ctx.createGain();
+      lfoG.gain.value = 190;
+      lfo.connect(lfoG).connect(lp.frequency);
+      lfo.start();
+
+      const padBus = ctx.createGain();
+      padBus.gain.value = 0.5;
+      const padLp = ctx.createBiquadFilter();
+      padLp.type = 'lowpass';
+      padLp.frequency.value = 900;
+      padBus.connect(padLp).connect(this.master);
+
+      [110, 164.81, 220, 329.63].forEach((f, i) => {
+        const o = ctx.createOscillator();
+        o.type = i > 2 ? 'sine' : 'triangle';
+        o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.value = i > 2 ? 0.018 : 0.028;
+        const det = ctx.createOscillator();
+        det.frequency.value = 0.07 + i * 0.013;
+        const detG = ctx.createGain();
+        detG.gain.value = 0.6 + i * 0.2;
+        det.connect(detG).connect(o.detune);
+        det.start();
+        o.connect(g).connect(padBus);
+        o.start();
+      });
+    },
+    on() {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+      const t = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(0.5, t, 0.9);
+      S.sound = true;
+    },
+    off() {
+      if (!this.ctx) return;
+      const t = this.ctx.currentTime;
+      this.master.gain.cancelScheduledValues(t);
+      this.master.gain.setTargetAtTime(0, t, 0.35);
+      S.sound = false;
+    },
+    pop(step) {
+      if (!S.sound || !this.ctx) return;
+      const ctx = this.ctx, t = ctx.currentTime;
+      const f = PENTA[step % PENTA.length];
+      const o = ctx.createOscillator();
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(f * 1.01, t);
+      o.frequency.exponentialRampToValueAtTime(f * 0.62, t + 0.22);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.16, t + 0.014);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.62);
+      o.connect(g).connect(this.master);
+      o.start(t);
+      o.stop(t + 0.65);
+
+      const n = ctx.createBufferSource();
+      const nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.08), ctx.sampleRate);
+      const nd = nb.getChannelData(0);
+      for (let i = 0; i < nd.length; i++) nd[i] = (Math.random() * 2 - 1) * (1 - i / nd.length);
+      n.buffer = nb;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 2600;
+      bp.Q.value = 0.8;
+      const ng = ctx.createGain();
+      ng.gain.value = 0.07;
+      n.connect(bp).connect(ng).connect(this.master);
+      n.start(t);
+    }
+  };
+
+  const soundBtn = $('#soundBtn');
+  function setSound(on) {
+    if (on) Sound.on();
+    else Sound.off();
+    soundBtn.classList.toggle('on', !!on);
+    soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('quiet-sound', on ? '1' : '0'); } catch (e) {}
+  }
+  soundBtn.addEventListener('click', () => setSound(!S.sound));
+
+  /* ---------- questions ---------- */
+  const QUESTIONS = [
+    'А ты спишь?', 'А почему не отвечаешь?', 'А можно вопрос?', 'Ты где?',
+    'А это точно бесплатно?', 'Скинь сотку, верну завтра', 'Ты же программист, почини принтер',
+    'А что, если интернет закончится?', 'Ты не занят?', 'Это срочно!!!',
+    'А можно побыстрее?', 'А зачем?', 'А почему так дорого?', 'Ты обиделся?',
+    'А ты читал моё сообщение?', 'Можно я скину голосовое на 7 минут?',
+    'А ты точно уверен?', 'А если я не приду?', 'А что ты сейчас делаешь?',
+    'А можно с тобой посоветоваться?', 'А ты кто вообще?', 'А сколько тебе лет?',
+    'А почему у меня не работает?', 'Ты уже посмотрел?', 'А можно я перезвоню?',
+    'А ты дома?', 'А это надолго?', 'А ты не против?', 'А можно ещё раз, я не понял',
+    'А почему сразу не сказал?', 'А что, так можно было?', 'А ты уверен, что уверен?',
+    'А можно я просто спрошу?', 'А ты не спишь? (03:47)', 'А можно без этого?',
+    'А кто это сделает?', 'А это точно надо?', 'А ты не забыл?', 'А почему нет?',
+    'А можно как-нибудь сам?', 'А ты на связи?', 'А когда будет готово?'
+  ];
+
+  /* ---------- bubbles ---------- */
+  const layer = $('#bubbles');
+  const counterEl = $('#counter');
+  const comboBar = $('#comboBar');
+  const hudSub = $('#hudSub');
+  const toastEl = $('#toast');
+  let bubbles = [];
+  let spawnAt = 0;
+  let toastTimer = 0;
+
+  function pickSpot(w, h, initial) {
+    let best = { x: rand(26, Math.max(30, W - w - 26)), y: initial ? rand(H * 0.12, H * 0.78) : H + rand(20, 90) };
+    let bestScore = -1;
+    for (let i = 0; i < 14; i++) {
+      const x = rand(26, Math.max(30, W - w - 26));
+      const y = initial ? rand(H * 0.12, H * 0.78) : H + rand(20, 90);
+      let score = Infinity;
+      for (const b of bubbles) {
+        const d = Math.hypot(b.x + b.w / 2 - (x + w / 2), b.y + b.h / 2 - (y + h / 2));
+        if (d < score) score = d;
+      }
+      if (score > bestScore) { bestScore = score; best = { x: x, y: y }; }
+      if (bestScore > Math.max(w, h) * 1.15) break;
+    }
+    return best;
+  }
+
+  function spawnBubble(initial) {
+    if (bubbles.length >= (W < 640 ? 5 : 7)) return;
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'q';
+    const txt = pick(QUESTIONS);
+    const tag = document.createElement('span');
+    tag.className = 'tag';
+    tag.textContent = 'вопрос';
+    el.appendChild(tag);
+    el.appendChild(document.createTextNode(txt));
+    el.setAttribute('aria-label', 'Растворить вопрос: ' + txt);
+    layer.appendChild(el);
+
+    const w = el.offsetWidth, h = el.offsetHeight;
+    const spot = pickSpot(w, h, initial);
+    const b = {
+      el: el, w: w, h: h,
+      x: spot.x,
+      y: spot.y,
+      vy: rand(-17, -9),
+      sway: rand(9, 22),
+      ph: Math.random() * 6.283,
+      sp: rand(0.35, 0.7),
+      dead: false
+    };
+    b.x = clamp(b.x, b.sway + 14, Math.max(b.sway + 14, W - w - b.sway - 14));
+    bubbles.push(b);
+    el.style.transform = 'translate3d(' + b.x + 'px,' + b.y + 'px,0)';
+    el.addEventListener('pointerdown', e => { e.preventDefault(); popBubble(b); });
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); popBubble(b); }
+    });
+  }
+
+  function updateBubbles(dt, now) {
+    for (let i = bubbles.length - 1; i >= 0; i--) {
+      const b = bubbles[i];
+      if (b.dead) continue;
+      b.y += b.vy * dt;
+      b.ph += b.sp * dt;
+      const x = b.x + Math.sin(b.ph) * b.sway;
+      const rot = Math.sin(b.ph * 0.8) * 1.4;
+      b.el.style.transform =
+        'translate3d(' + x.toFixed(1) + 'px,' + b.y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(2) + 'deg)';
+      if (b.y < -b.h - 40) {
+        b.dead = true;
+        b.el.remove();
+        bubbles.splice(i, 1);
+      }
+    }
+    if (now > spawnAt && S.mode === 'pop') {
+      spawnAt = now + rand(1500, 2600);
+      spawnBubble(false);
+    }
+  }
+
+  function popBubble(b) {
+    if (b.dead) return;
+    b.dead = true;
+    const r = b.el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    b.el.classList.add('popping');
+    b.el.disabled = true;
+    setTimeout(() => b.el.remove(), 460);
+    const idx = bubbles.indexOf(b);
+    if (idx > -1) bubbles.splice(idx, 1);
+
+    burst(cx, cy, 1);
+    Sound.pop(S.popped);
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+
+    S.popped++;
+    S.combo++;
+    S.comboT = performance.now() + 4200;
+    counterEl.textContent = S.popped;
+    comboBar.style.width = Math.min(100, S.combo * 5) + '%';
+    hudSub.textContent = S.combo > 2 ? 'серия: ' + S.combo : 'вопросов растворено';
+
+    const marks = {
+      10: 'Десять. <span class="em">Ты не обязан отвечать.</span>',
+      25: 'Двадцать пять. <span class="em">Тишина — тоже ответ.</span>',
+      50: 'Пятьдесят. <span class="em">Это не твои вопросы.</span>',
+      100: 'Сто. <span class="em">Кажется, тебе уже легче.</span>',
+      200: 'Двести. <span class="em">Кабинет тишины тобой гордится.</span>'
+    };
+    if (marks[S.popped]) { showToast(marks[S.popped], 4200); bloom(); }
+    else if (S.combo === 5) showToast('<span class="em">не сегодня</span>', 1400);
+  }
+
+  function bloom() {
+    const n = REDUCE ? 30 : 90;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * 6.283, sp = rand(60, 340);
+      parts.push({
+        x: W / 2, y: H / 2,
+        vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        r: rand(0.8, 3.4), life: 1, decay: rand(0.4, 0.8),
+        c: pick(['233,227,213', '216,162,74'])
+      });
+    }
+  }
+
+  function showToast(html, ms) {
+    toastEl.innerHTML = html;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), ms || 2000);
+  }
+
+  function clampBubbles() {
+    for (const b of bubbles) {
+      b.x = clamp(b.x, b.sway + 14, Math.max(b.sway + 14, W - b.w - b.sway - 14));
+      if (b.y > H + 120) b.y = H + 60;
+    }
+  }
+
+  /* ---------- breathing ---------- */
+  const orbEl = $('#orb'), haloEl = $('#halo');
+  const phaseEl = $('#phase'), cycleEl = $('#cycle'), noteEl = $('#breathNote');
+  const PHASES = [
+    { n: 'вдох', d: 4000, from: 0.68, to: 1.0 },
+    { n: 'задержка', d: 2000, from: 1.0, to: 1.0 },
+    { n: 'выдох', d: 6000, from: 1.0, to: 0.68 }
+  ];
+  const NOTES = [
+    'Не отвечай. Просто дыши.',
+    'Плечи вниз. Челюсть расслабь.',
+    'Вопросы подождут.',
+    'Ты уже никому ничего не должен.'
+  ];
+  let bIdx = 0, bStart = 0, bCycle = 1, bLastPhase = -1;
+
+  function startBreath() {
+    bIdx = 0;
+    bCycle = 1;
+    bStart = performance.now();
+    bLastPhase = -1;
+    cycleEl.textContent = 'цикл 1';
+    noteEl.textContent = NOTES[0];
+  }
+
+  function updateBreath(now) {
+    const p = PHASES[bIdx];
+    const t = (now - bStart) / p.d;
+    if (t >= 1) {
+      bIdx = (bIdx + 1) % PHASES.length;
+      bStart = now;
+      if (bIdx === 0) {
+        bCycle++;
+        cycleEl.textContent = 'цикл ' + bCycle;
+        noteEl.textContent = NOTES[Math.min(bCycle - 1, NOTES.length - 1)];
+      }
+      return;
+    }
+    if (bLastPhase !== bIdx) {
+      bLastPhase = bIdx;
+      phaseEl.textContent = PHASES[bIdx].n;
+    }
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * t);
+    const sc = p.from + (p.to - p.from) * e;
+    orbEl.style.transform = 'scale(' + sc.toFixed(4) + ')';
+    haloEl.style.transform = 'scale(' + (sc * 1.16).toFixed(4) + ')';
+  }
+
+  /* ---------- modes ---------- */
+  const screens = { gate: $('#gate'), pop: $('#stage'), breath: $('#breath') };
+  function setMode(m) {
+    if (S.mode === m) return;
+    S.mode = m;
+    body.dataset.mode = m;
+    for (const k in screens) screens[k].classList.toggle('active', k === m);
+    if (m === 'pop') {
+      for (const b of bubbles) b.el.remove();
+      bubbles = [];
+      spawnAt = 0;
+      const n = W < 640 ? 3 : 4;
+      for (let i = 0; i < n; i++) setTimeout(() => spawnBubble(true), i * 160);
+      if (!S.sound) setSound(true);
+      if (S.popped === 0) setTimeout(() => showToast('<span class="em">тапни по вопросу</span>', 2400), 800);
+    }
+    if (m === 'breath') {
+      startBreath();
+      if (!S.sound) setSound(true);
+    }
+  }
+
+  $('#goPop').addEventListener('click', () => setMode('pop'));
+  $('#goBreath').addEventListener('click', () => setMode('breath'));
+  $('#backBtn').addEventListener('click', () => setMode('gate'));
+
+  addEventListener('keydown', e => {
+    if (e.key === 'Escape') { setMode('gate'); return; }
+    if (S.mode === 'gate' && (e.key === ' ' || e.key === 'Enter') && e.target === body) {
+      e.preventDefault();
+      setMode('pop');
+      return;
+    }
+    if (S.mode === 'pop' && e.key === ' ') {
+      e.preventDefault();
+      if (!bubbles.length) return;
+      let best = bubbles[0], bd = Infinity;
+      for (const b of bubbles) {
+        const d = Math.hypot(b.x + b.w / 2 - W / 2, b.y + b.h / 2 - H / 2);
+        if (d < bd) { bd = d; best = b; }
+      }
+      popBubble(best);
+    }
+  });
+
+  /* ---------- loop ---------- */
+  let last = performance.now();
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.05);
+    last = now;
+    drawDust(dt);
+    drawParticles(dt);
+    if (S.mode === 'pop') updateBubbles(dt, now);
+    if (S.mode === 'breath') updateBreath(now);
+    if (S.comboT && now > S.comboT && S.combo) {
+      S.combo = 0;
+      S.comboT = 0;
+      comboBar.style.width = '0%';
+      hudSub.textContent = 'вопросов растворено';
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ---------- boot ---------- */
+  function resize() {
+    W = innerWidth;
+    H = innerHeight;
+    sizeCanvas(dust, dctx);
+    sizeCanvas(fx, fctx);
+    seedMotes();
+    clampBubbles();
+  }
+  addEventListener('resize', resize, { passive: true });
+  addEventListener('orientationchange', () => setTimeout(resize, 120));
+
+  resize();
+  requestAnimationFrame(frame);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      for (const b of bubbles) {
+        b.w = b.el.offsetWidth;
+        b.h = b.el.offsetHeight;
+      }
+      clampBubbles();
+    });
+  }
+
+  try {
+    if (localStorage.getItem('quiet-sound') === '0') soundBtn.setAttribute('data-off', '1');
+  } catch (e) {}
+
+  addEventListener('pointerdown', function unlock() {
+    if (!Sound.ctx) Sound.init();
+    removeEventListener('pointerdown', unlock);
+  }, { once: true, passive: true });
+})();
+
+</script>
+</body>
+</html>
