@@ -1012,3 +1012,177 @@ h2 { font-weight: 600; }
   .guide-steps > li { padding-left: 38px; font-size: 14px; }
   .guide-steps > li::before { width: 26px; height: 26px; font-size: 13px; }
 }
+
+/* ---------- game formats ---------- */
+
+.format-terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0 0 26px;
+}
+
+.format-terms div {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(236, 230, 217, .03);
+}
+
+.format-terms b {
+  display: block;
+  margin-bottom: 4px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lilac);
+}
+
+.format-terms span {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.format-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+
+.format-filters .chip { cursor: pointer; }
+
+.formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.format-card { display: flex; flex-direction: column; }
+.format-card[hidden] { display: none; }
+
+.format-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.format-card__num {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--lilac);
+}
+
+.format-card__head h3 { margin: 0; }
+
+.format-card__lead {
+  margin: 0 0 14px !important;
+  color: var(--text) !important;
+  font-size: 15.5px !important;
+  line-height: 1.55 !important;
+}
+
+.format-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.format-card__tags span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(236, 230, 217, .04);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: .03em;
+}
+
+.format-card__body { flex: 1 1 auto; }
+
+.format-card__label {
+  margin: 0 0 6px !important;
+  font-size: 11px !important;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ash-dim) !important;
+}
+
+.format-card__body ol,
+.format-card__body ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.format-card__body li + li { margin-top: 5px; }
+
+.format-card__body p {
+  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.format-card__body p b { color: var(--bone-dim); font-weight: 600; }
+
+.format-card__rule {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ash) !important;
+}
+
+.format-card__pick {
+  margin-top: 14px;
+  align-self: flex-start;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(236, 230, 217, .04);
+  color: var(--peach);
+  font-family: var(--body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.format-card__pick:hover {
+  color: var(--text);
+  border-color: rgba(201, 86, 58, .45);
+  background: rgba(201, 86, 58, .1);
+}
+
+.format-card.is-picked {
+  border-color: rgba(201, 86, 58, .55);
+  box-shadow: 0 30px 80px -40px #000, inset 0 0 0 1px rgba(201, 86, 58, .18);
+}
+
+.format-empty {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.format-pick-note {
+  min-height: 1.4em;
+  margin: 16px 0 0;
+  color: var(--peach);
+  font-size: 14px;
+}
+
+@media (max-width: 620px) {
+  .formats { grid-template-columns: 1fr; }
+  .format-terms { grid-template-columns: 1fr; }
+}

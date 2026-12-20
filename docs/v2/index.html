@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="assets/cormorant.css?v=1">
 <link rel="stylesheet" href="assets/fonts.css?v=1">
 <link rel="stylesheet" href="assets/styles.css?v=1">
-<link rel="stylesheet" href="assets/deeprealm.css?v=4">
+<link rel="stylesheet" href="assets/deeprealm.css?v=5">
 </head>
 <body>
 
@@ -46,6 +46,7 @@
       <a href="#races">Расы</a>
       <a href="#classes">Классы</a>
       <a href="#rules">Правила</a>
+      <a href="#formats">Форматы</a>
       <a href="#anketa">Анкета</a>
       <a href="#team">Команда</a>
     </nav>
@@ -509,6 +510,194 @@
   </div>
 </section>
 
+<section id="formats">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>Выбери, как <em>играть</em></h2>
+      <p>Девять форматов: от полного ведения ГМом с кубиками до соло-игры с другим игроком. Прочитай, что входит в каждый, и выбери свой. Формат можно менять между сюжетами, но не посреди боя или важной сцены.</p>
+    </div>
+
+    <div class="format-terms reveal">
+      <div><b>ГМ</b><span>Гейм-мастер. Ведёт сюжет, играет NPC, описывает мир и последствия.</span></div>
+      <div><b>Кубики</b><span>Бросок, который решает, получилось действие или нет.</span></div>
+      <div><b>Соло-игрок</b><span>Играет один на один с другим игроком, без ГМа и без общих сцен.</span></div>
+      <div><b>Самолор</b><span>Игроки сами придумывают историю и мир, без готового сюжета от ГМа.</span></div>
+    </div>
+
+    <div class="format-filters reveal" role="group" aria-label="Фильтр форматов">
+      <button class="chip is-active" type="button" data-format-filter="all" aria-pressed="true">Все</button>
+      <button class="chip" type="button" data-format-filter="gm" aria-pressed="false">С ГМом</button>
+      <button class="chip" type="button" data-format-filter="nogm" aria-pressed="false">Без ГМа</button>
+      <button class="chip" type="button" data-format-filter="dice" aria-pressed="false">С кубиками</button>
+      <button class="chip" type="button" data-format-filter="nodice" aria-pressed="false">Без кубиков</button>
+      <button class="chip" type="button" data-format-filter="nofight" aria-pressed="false">Без боёв</button>
+    </div>
+
+    <div class="formats">
+      <article class="card format-card reveal" data-gm="full" data-dice="all" data-fight="dice">
+        <div class="format-card__head"><span class="format-card__num">01</span><h3>Классика</h3></div>
+        <p class="format-card__lead">ГМ ведёт игру, а кубики решают каждый важный исход.</p>
+        <div class="format-card__tags"><span>ГМ: полный</span><span>Кубики: все важные</span><span>Бои: по кубикам</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Ты пишешь, что делает персонаж и чего хочет добиться.</li>
+            <li>ГМ говорит, какой бросок нужен и насколько это сложно.</li>
+            <li>Ты бросаешь кубик. Результат решает: получилось, не получилось или получилось с ценой.</li>
+            <li>ГМ описывает, что случилось дальше.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если любишь честный рандом, тактику и последствия.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> не придумывай результат за ГМа и не бросай без его команды.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Классика">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="full" data-dice="some" data-fight="dice">
+        <div class="format-card__head"><span class="format-card__num">02</span><h3>Гибрид</h3></div>
+        <p class="format-card__lead">ГМ ведёт сцену, но кубики нужны только в бою и спорных моментах.</p>
+        <div class="format-card__tags"><span>ГМ: полный</span><span>Кубики: бой и спорные</span><span>Бои: по кубикам</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Обычные сцены, разговоры и бытовые действия идут словами.</li>
+            <li>Кубик бросается, когда исход действительно важен: бой, погоня, обман, риск.</li>
+            <li>В остальном ГМ доверяет описанию игрока и логике мира.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если хочешь живой текст без бросков на каждое действие.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> если спор зашёл в тупик, решает ГМ.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Гибрид">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="full" data-dice="none" data-fight="words">
+        <div class="format-card__head"><span class="format-card__num">03</span><h3>Словесная</h3></div>
+        <p class="format-card__lead">ГМ ведёт историю, кубиков нет вообще.</p>
+        <div class="format-card__tags"><span>ГМ: полный</span><span>Кубики: нет</span><span>Бои: словами</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Ты описываешь действия, ГМ отвечает сценой и последствиями.</li>
+            <li>Успех зависит от логики, силы персонажа, обстановки и решения ГМа.</li>
+            <li>Спорные моменты ГМ решает сам, без броска.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если любишь чистый текст и доверяешь ГМу.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> сила и слабости персонажа всё равно учитываются, это не игра без правил.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Словесная">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="partial" data-dice="some" data-fight="consent">
+        <div class="format-card__head"><span class="format-card__num">04</span><h3>Частичный ГМ</h3></div>
+        <p class="format-card__lead">ГМ ведёт только сюжет и ивенты, в обычной игре игроки сами.</p>
+        <div class="format-card__tags"><span>ГМ: частичный</span><span>Кубики: по договорённости</span><span>Бои: по договорённости</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>ГМ готовит сюжетные арки, ивенты, важных NPC и большие последствия.</li>
+            <li>В повседневных сценах игроки ведут друг друга сами.</li>
+            <li>К ГМу идут, когда нужен судья, новая завязка или массовая сцена.</li>
+          </ol>
+          <p><b>Кому подходит:</b> опытным игрокам, которым нужна свобода, но с сюжетом.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> ГМ не сидит с вами в каждой сцене, не жди его постоянно.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Частичный ГМ">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="full" data-dice="some" data-fight="no">
+        <div class="format-card__head"><span class="format-card__num">05</span><h3>Мирная с кубиками</h3></div>
+        <p class="format-card__lead">ГМ и кубики есть, но боёв нет.</p>
+        <div class="format-card__tags"><span>ГМ: полный</span><span>Кубики: небоевые</span><span>Бои: запрещены</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>ГМ ведёт сцены, конфликты решаются словами и проверками.</li>
+            <li>Кубик бросается на риск, обман, скрытность, ремесло, убеждение.</li>
+            <li>Драки запрещены: конфликт заканчивается переговорами, побегом или хитростью.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если хочешь интриги, детектив, политику и быт без драки.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> если все хотят бой, это уже другой формат.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Мирная с кубиками">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="full" data-dice="none" data-fight="no">
+        <div class="format-card__head"><span class="format-card__num">06</span><h3>Мирная без кубиков</h3></div>
+        <p class="format-card__lead">ГМ ведёт мирную игру, кубиков и боёв нет.</p>
+        <div class="format-card__tags"><span>ГМ: полный</span><span>Кубики: нет</span><span>Бои: запрещены</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Всё решается описанием, логикой и решением ГМа.</li>
+            <li>Конфликты, тайны и отношения раскрываются через текст.</li>
+            <li>Бои не проводятся.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если пришёл за историей и общением, а не за механикой.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> описание важнее проверок.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Мирная без кубиков">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="none" data-dice="none" data-fight="no">
+        <div class="format-card__head"><span class="format-card__num">07</span><h3>Самолор</h3></div>
+        <p class="format-card__lead">Без ГМа, без боёв, историю ведут сами игроки.</p>
+        <div class="format-card__tags"><span>ГМ: нет</span><span>Кубики: нет</span><span>Бои: запрещены</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Игроки договариваются о сцене и мире между собой.</li>
+            <li>Бросков нет.</li>
+            <li>Конфликты решаются словами и согласием сторон.</li>
+            <li>Свой лор можно придумывать, если он не ломает общий мир.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если хочешь свободно писать историю и не зависеть от ГМа.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> не придумывай за чужого персонажа. Если нужен бой, бери другой формат.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Самолор">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="none" data-dice="some" data-fight="dice">
+        <div class="format-card__head"><span class="format-card__num">08</span><h3>Соло с кубиками</h3></div>
+        <p class="format-card__lead">Игра один на один с другим соло-игроком, без ГМа, спорные исходы решают кубики.</p>
+        <div class="format-card__tags"><span>ГМ: нет</span><span>Кубики: бой и спорные</span><span>Бои: по кубикам</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Ты играешь с другим соло-игроком, без ГМа и без массовых сцен.</li>
+            <li>Перед броском вы договариваетесь, что на кону и какая сложность.</li>
+            <li>Бросок делает тот, кто действует. Результат обязателен для обоих.</li>
+            <li>Бои и рискованные действия идут через кубики.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если хочешь честный рандом без ГМа и любишь играть один на один.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> без согласия партнёра не бросай за его персонажа и не меняй ставки после броска.</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Соло с кубиками">Выбрать формат</button>
+      </article>
+
+      <article class="card format-card reveal" data-gm="none" data-dice="none" data-fight="consent">
+        <div class="format-card__head"><span class="format-card__num">09</span><h3>Соло без кубиков</h3></div>
+        <p class="format-card__lead">Игра один на один с другим соло-игроком, без ГМа, всё словами.</p>
+        <div class="format-card__tags"><span>ГМ: нет</span><span>Кубики: нет</span><span>Бои: по согласию</span></div>
+        <div class="format-card__body">
+          <p class="format-card__label">Как проходит</p>
+          <ol>
+            <li>Ты играешь с другим соло-игроком, без ГМа.</li>
+            <li>Исходы решаются описанием, логикой и согласием.</li>
+            <li>Бросков нет.</li>
+            <li>Бои или опасные сцены можно описывать словами, если оба согласны.</li>
+          </ol>
+          <p><b>Кому подходит:</b> если хочешь спокойный текст, партнёра и полную свободу.</p>
+          <p class="format-card__rule"><b>Главное правило:</b> если нужен честный рандом, бери «Соло с кубиками».</p>
+        </div>
+        <button class="format-card__pick" type="button" data-pick="Соло без кубиков">Выбрать формат</button>
+      </article>
+    </div>
+
+    <p class="format-empty" hidden>Под такие условия формата нет. Сбрось один фильтр.</p>
+    <p class="format-pick-note" id="formatPickNote" role="status" aria-live="polite"></p>
+    <p class="guide-note reveal">Прочитал? Напиши Регистратору или ГМу: «Хочу играть в формате ...». Он подскажет, если формат не подходит под задумку. Менять формат можно между сюжетами. Внутри боя или важной сцены формат не меняется.</p>
+  </div>
+</section>
+
 <section id="pass">
   <div class="wrap">
     <div class="section-head reveal">
@@ -782,6 +971,7 @@
       <span>Deeprealm · тёмное фэнтези-РП</span>
     </div>
     <div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+      <a href="#formats">Форматы</a>
       <a href="short.html">Короткая версия</a>
       <a href="https://deeprealm1.blogspot.com/2026/08/blog-post_927.html" target="_blank" rel="noopener">Блог</a>
       <a href="https://deeprealm1.blogspot.com/2026/08/blog-post_819.html" target="_blank" rel="noopener">Расы</a>
@@ -793,6 +983,6 @@
 </footer>
 
 <script src="assets/config.js"></script>
-<script src="assets/app.js?v=2"></script>
+<script src="assets/app.js?v=3"></script>
 </body>
 </html>

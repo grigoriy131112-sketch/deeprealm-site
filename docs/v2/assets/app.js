@@ -189,4 +189,86 @@
       setTimeout(() => (copyBtn.textContent = label), 1600);
     });
   }
+  /* game formats: filters and pick */
+
+  const copyText = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      ta.remove();
+      return false;
+    }
+  };
+
+  const formatCards = document.querySelectorAll(".format-card");
+  const formatFilters = document.querySelectorAll("[data-format-filter]");
+  const formatEmpty = document.querySelector(".format-empty");
+
+  if (formatCards.length && formatFilters.length) {
+    const activeFilters = new Set();
+
+    const applyFormatFilter = () => {
+      let shown = 0;
+      formatCards.forEach((card) => {
+        const gm = card.dataset.gm;
+        const dice = card.dataset.dice;
+        const fight = card.dataset.fight;
+        const ok =
+          (!activeFilters.has("gm") || gm !== "none") &&
+          (!activeFilters.has("nogm") || gm === "none") &&
+          (!activeFilters.has("dice") || dice !== "none") &&
+          (!activeFilters.has("nodice") || dice === "none") &&
+          (!activeFilters.has("nofight") || fight === "no");
+        card.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (formatEmpty) formatEmpty.hidden = shown !== 0;
+    };
+
+    formatFilters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const filter = btn.dataset.formatFilter;
+        if (filter === "all") activeFilters.clear();
+        else if (activeFilters.has(filter)) activeFilters.delete(filter);
+        else activeFilters.add(filter);
+
+        formatFilters.forEach((b) => {
+          const isAll = b.dataset.formatFilter === "all";
+          const on = isAll ? activeFilters.size === 0 : activeFilters.has(b.dataset.formatFilter);
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        applyFormatFilter();
+      });
+    });
+  }
+
+  const pickNote = document.getElementById("formatPickNote");
+
+  document.querySelectorAll("[data-pick]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const name = btn.dataset.pick;
+      const text = "Хочу играть в формате «" + name + "».";
+      await copyText(text);
+
+      document.querySelectorAll(".format-card.is-picked").forEach((card) => card.classList.remove("is-picked"));
+      const card = btn.closest(".format-card");
+      if (card) card.classList.add("is-picked");
+      if (pickNote) pickNote.textContent = "Скопировано: " + text + " Вставь это сообщение Регистратору или ГМу.";
+
+      const label = btn.textContent;
+      btn.textContent = "Скопировано";
+      setTimeout(() => { btn.textContent = label; }, 1600);
+    });
+  });
+
 })();
