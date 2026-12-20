@@ -506,15 +506,18 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn,body[data-mode=
       seaSrc.start();
 
       // ---- foam: bright hiss riding the crests ----
+      const fb = ctx.createBuffer(1, len, ctx.sampleRate);
+      const fd = fb.getChannelData(0);
+      for (let i = 0; i < len; i++) fd[i] = (Math.random() * 2 - 1) * 0.6;
       const foamSrc = ctx.createBufferSource();
-      foamSrc.buffer = sea;
+      foamSrc.buffer = fb;
       foamSrc.loop = true;
       const foamBp = ctx.createBiquadFilter();
       foamBp.type = 'bandpass';
       foamBp.frequency.value = 2300;
       foamBp.Q.value = 0.55;
       const foamGain = ctx.createGain();
-      foamGain.gain.value = 0.075;
+      foamGain.gain.value = 0.085;
       const swell2 = ctx.createGain();
       swell2.gain.value = 0.5;
       foamSrc.connect(foamBp).connect(foamGain).connect(swell2).connect(this.master);
@@ -965,6 +968,8 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn,body[data-mode=
       const gx = Math.round(cx / this.cell);
       const gy = Math.round(cy / this.cell);
       const rad = Math.round((W < 700 ? 7 : 6) * power);
+      const idx = [], val = [];
+      let sum = 0;
       for (let y = -rad; y <= rad; y++) {
         for (let x = -rad; x <= rad; x++) {
           const d = Math.sqrt(x * x + y * y) / rad;
@@ -972,9 +977,15 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn,body[data-mode=
           const px = gx + x, py = gy + y;
           if (px < 1 || py < 1 || px >= this.gw - 1 || py >= this.gh - 1) continue;
           const f = 1 - d;
-          this.a[py * this.gw + px] -= f * f * 1.85 * power;
+          const v = f * f * 1.85 * power;
+          idx.push(py * this.gw + px);
+          val.push(v);
+          sum += v;
         }
       }
+      // zero-mean impulse: no leftover hump in the middle of the ring
+      const mean = sum / (idx.length || 1);
+      for (let k = 0; k < idx.length; k++) this.a[idx[k]] -= val[k] - mean;
     },
 
     step() {
