@@ -130,6 +130,9 @@ h1 .l2{display:block;padding-left:.06em}
 .btn-primary:hover{background:#fff8e8;box-shadow:0 18px 50px -18px rgba(233,227,213,.85)}
 .btn-primary .key{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;
   border:1px solid rgba(13,22,20,.25);border-radius:2px;padding:2px 6px;opacity:.55}
+.btn-sea{background:rgba(95,157,136,.14);color:var(--sand);border-color:rgba(95,157,136,.42)}
+.btn-sea:hover{background:rgba(95,157,136,.24);border-color:rgba(120,190,166,.7);
+  box-shadow:0 16px 44px -24px rgba(95,157,136,.9)}
 .btn-quiet{background:transparent;color:var(--sand-dim);border-color:var(--line)}
 .btn-quiet:hover{color:var(--sand);border-color:rgba(233,227,213,.34);background:rgba(233,227,213,.035)}
 
@@ -202,7 +205,7 @@ h1 .l2{display:block;padding-left:.06em}
 }
 #backBtn{position:fixed;left:22px;top:66px;z-index:12;opacity:0;visibility:hidden;
   transition:opacity .4s,visibility .4s}
-body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visibility:visible}
+body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn,body[data-mode="tap"] #backBtn{opacity:1;visibility:visible}
 @media (max-width:600px){#backBtn{left:14px;top:60px;padding:8px 11px}}
 
 /* toast */
@@ -247,6 +250,21 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
   min-height:2.6em;transition:opacity .6s}
 @media (max-width:600px){#breath{padding:74px 20px 96px}}
 
+/* ---------- tap water ---------- */
+#tap{overflow:hidden;background:#08131a}
+#water{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.tap-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;
+  font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(1.15rem,2.8vw,1.8rem);color:rgba(233,227,213,.6);letter-spacing:.02em;
+  pointer-events:none;text-shadow:0 8px 50px rgba(0,0,0,.9);
+  transition:opacity 1.4s ease,transform 1.4s ease}
+.tap-hint.gone{opacity:0;transform:translateX(-50%) translateY(10px)}
+.tap-count{position:absolute;left:clamp(24px,7vw,110px);bottom:clamp(26px,6vh,60px);z-index:3;
+  font-family:var(--mono);font-size:9px;letter-spacing:.28em;text-transform:uppercase;
+  color:var(--sand-dim);opacity:0;transition:opacity 1s ease;pointer-events:none}
+.tap-count.show{opacity:.6}
+@media (max-width:600px){.tap-count{left:18px;bottom:74px}}
+
 /* misc */
 .noscript{padding:20px;font-family:var(--sans);color:var(--sand-dim)}
 @media (prefers-reduced-motion:reduce){
@@ -285,6 +303,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
         <button id="goPop" class="btn btn-primary" type="button">
           Растворить вопросы <span class="key">Space</span>
         </button>
+        <button id="goTap" class="btn btn-sea" type="button">Тапать по воде</button>
         <button id="goBreath" class="btn btn-quiet" type="button">Просто подышать</button>
       </div>
     </div>
@@ -318,6 +337,13 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
     </div>
   </div>
   <p class="breath-note" id="breathNote">Не отвечай. Просто дыши.</p>
+</section>
+
+<!-- ============ TAP WATER ============ -->
+<section id="tap" class="screen" aria-label="Вода">
+  <canvas id="water"></canvas>
+  <p class="tap-hint" id="tapHint">тапни по воде</p>
+  <div class="tap-count" id="tapCount">волн · 0</div>
 </section>
 
 <button id="soundBtn" class="ghost" type="button" aria-pressed="false">звук
@@ -425,6 +451,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
 
   /* ---------- audio ---------- */
   const PENTA = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99];
+  const WATER = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25];
   const Sound = {
     ctx: null,
     master: null,
@@ -437,39 +464,75 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
       this.master.gain.value = 0;
       this.master.connect(ctx.destination);
 
-      const len = ctx.sampleRate * 4;
-      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-      const d = buf.getChannelData(0);
+      // ---- sea: brown-noise bed, slowly swelling ----
+      const len = ctx.sampleRate * 5;
+      const sea = ctx.createBuffer(1, len, ctx.sampleRate);
+      const sd = sea.getChannelData(0);
       let last = 0;
       for (let i = 0; i < len; i++) {
         const white = Math.random() * 2 - 1;
         last = (last + 0.02 * white) / 1.02;
-        d[i] = last * 3.2;
+        sd[i] = last * 3.4;
       }
-      const src = ctx.createBufferSource();
-      src.buffer = buf;
-      src.loop = true;
-      const lp = ctx.createBiquadFilter();
-      lp.type = 'lowpass';
-      lp.frequency.value = 460;
-      lp.Q.value = 0.4;
-      const ng = ctx.createGain();
-      ng.gain.value = 0.16;
-      src.connect(lp).connect(ng).connect(this.master);
-      src.start();
 
-      const lfo = ctx.createOscillator();
-      lfo.frequency.value = 0.045;
-      const lfoG = ctx.createGain();
-      lfoG.gain.value = 190;
-      lfo.connect(lfoG).connect(lp.frequency);
-      lfo.start();
+      const seaSrc = ctx.createBufferSource();
+      seaSrc.buffer = sea;
+      seaSrc.loop = true;
+      const seaLp = ctx.createBiquadFilter();
+      seaLp.type = 'lowpass';
+      seaLp.frequency.value = 620;
+      seaLp.Q.value = 0.5;
+      const seaGain = ctx.createGain();
+      seaGain.gain.value = 0.26;
+      seaSrc.connect(seaLp).connect(seaGain);
 
+      const swell = ctx.createGain();
+      swell.gain.value = 0.7;
+      seaGain.connect(swell).connect(this.master);
+
+      const l1 = ctx.createOscillator();
+      l1.frequency.value = 0.071;
+      const l1g = ctx.createGain();
+      l1g.gain.value = 0.34;
+      l1.connect(l1g).connect(swell.gain);
+      l1.start();
+
+      const l2 = ctx.createOscillator();
+      l2.frequency.value = 0.029;
+      const l2g = ctx.createGain();
+      l2g.gain.value = 0.2;
+      l2.connect(l2g).connect(swell.gain);
+      l2.start();
+      seaSrc.start();
+
+      // ---- foam: bright hiss riding the crests ----
+      const foamSrc = ctx.createBufferSource();
+      foamSrc.buffer = sea;
+      foamSrc.loop = true;
+      const foamBp = ctx.createBiquadFilter();
+      foamBp.type = 'bandpass';
+      foamBp.frequency.value = 2300;
+      foamBp.Q.value = 0.55;
+      const foamGain = ctx.createGain();
+      foamGain.gain.value = 0.075;
+      const swell2 = ctx.createGain();
+      swell2.gain.value = 0.5;
+      foamSrc.connect(foamBp).connect(foamGain).connect(swell2).connect(this.master);
+
+      const l3 = ctx.createOscillator();
+      l3.frequency.value = 0.063;
+      const l3g = ctx.createGain();
+      l3g.gain.value = 0.42;
+      l3.connect(l3g).connect(swell2.gain);
+      l3.start();
+      foamSrc.start();
+
+      // ---- distant pad, very quiet ----
       const padBus = ctx.createGain();
-      padBus.gain.value = 0.5;
+      padBus.gain.value = 0.32;
       const padLp = ctx.createBiquadFilter();
       padLp.type = 'lowpass';
-      padLp.frequency.value = 900;
+      padLp.frequency.value = 780;
       padBus.connect(padLp).connect(this.master);
 
       [110, 164.81, 220, 329.63].forEach((f, i) => {
@@ -477,7 +540,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
         o.type = i > 2 ? 'sine' : 'triangle';
         o.frequency.value = f;
         const g = ctx.createGain();
-        g.gain.value = i > 2 ? 0.018 : 0.028;
+        g.gain.value = i > 2 ? 0.014 : 0.022;
         const det = ctx.createOscillator();
         det.frequency.value = 0.07 + i * 0.013;
         const detG = ctx.createGain();
@@ -488,6 +551,101 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
         o.start();
       });
     },
+
+    scheduleGull() {
+      clearTimeout(this.gullT);
+      this.gullT = setTimeout(() => {
+        this.gull();
+        this.scheduleGull();
+      }, rand(8000, 21000));
+    },
+
+    gull() {
+      if (!this.ctx || !S.sound) return;
+      const ctx = this.ctx;
+      const out = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      if (out) {
+        out.pan.value = rand(-0.85, 0.85);
+        out.connect(this.master);
+      }
+      const dest = out || this.master;
+      const t0 = ctx.currentTime + 0.05;
+      const n = 1 + ((Math.random() * 3) | 0);
+      for (let c = 0; c < n; c++) {
+        const t = t0 + c * rand(0.36, 0.54);
+        const dur = rand(0.2, 0.31);
+        const f0 = rand(1250, 1780);
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(f0 * 0.72, t);
+        o.frequency.linearRampToValueAtTime(f0 * 1.14, t + dur * 0.3);
+        o.frequency.exponentialRampToValueAtTime(f0 * 0.54, t + dur);
+        const vib = ctx.createOscillator();
+        vib.frequency.value = rand(16, 26);
+        const vg = ctx.createGain();
+        vg.gain.value = f0 * 0.035;
+        vib.connect(vg).connect(o.frequency);
+        const bp = ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 1350;
+        bp.Q.value = 1.4;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(0.06, t + 0.035);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(bp).connect(g).connect(dest);
+        o.start(t);
+        o.stop(t + dur + 0.03);
+        vib.start(t);
+        vib.stop(t + dur + 0.03);
+      }
+    },
+
+    plip(step) {
+      if (!S.sound || !this.ctx) return;
+      const ctx = this.ctx, t = ctx.currentTime;
+      const f = WATER[step % WATER.length];
+
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(f * 2.4, t);
+      o.frequency.exponentialRampToValueAtTime(f * 0.92, t + 0.11);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.1, t + 0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
+      o.connect(g).connect(this.master);
+      o.start(t);
+      o.stop(t + 0.45);
+
+      const o2 = ctx.createOscillator();
+      o2.type = 'triangle';
+      o2.frequency.setValueAtTime(f, t);
+      const g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(0.045, t + 0.02);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.75);
+      o2.connect(g2).connect(this.master);
+      o2.start(t);
+      o2.stop(t + 0.78);
+
+      const nb = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.12), ctx.sampleRate);
+      const nd = nb.getChannelData(0);
+      for (let i = 0; i < nd.length; i++) {
+        const k = 1 - i / nd.length;
+        nd[i] = (Math.random() * 2 - 1) * k * k;
+      }
+      const src = ctx.createBufferSource();
+      src.buffer = nb;
+      const bp = ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.frequency.value = 1650;
+      bp.Q.value = 0.9;
+      const ng = ctx.createGain();
+      ng.gain.value = 0.05;
+      src.connect(bp).connect(ng).connect(this.master);
+      src.start(t);
+    },
     on() {
       this.init();
       if (!this.ctx) return;
@@ -496,6 +654,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
       this.master.gain.cancelScheduledValues(t);
       this.master.gain.setTargetAtTime(0.5, t, 0.9);
       S.sound = true;
+      this.scheduleGull();
     },
     off() {
       if (!this.ctx) return;
@@ -503,6 +662,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
       this.master.gain.cancelScheduledValues(t);
       this.master.gain.setTargetAtTime(0, t, 0.35);
       S.sound = false;
+      clearTimeout(this.gullT);
     },
     pop(step) {
       if (!S.sound || !this.ctx) return;
@@ -755,8 +915,138 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
     haloEl.style.transform = 'scale(' + (sc * 1.16).toFixed(4) + ')';
   }
 
+  /* ---------- tap water ---------- */
+  const waterCanvas = $('#water');
+  const tapHint = $('#tapHint');
+  const tapCountEl = $('#tapCount');
+  let tapWaves = 0, tapStep = 0, tapStepT = 0, lastTapX = 0, lastTapY = 0, driftAt = 0;
+
+  const Water = {
+    ready: false,
+    cell: 6,
+    gw: 0, gh: 0,
+    a: null, b: null,
+    img: null,
+    acc: 0,
+
+    init(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d', { alpha: false });
+      this.small = document.createElement('canvas');
+      this.sctx = this.small.getContext('2d');
+      this.ready = true;
+      this.resize();
+    },
+
+    resize() {
+      if (!this.ready) return;
+      this.canvas.width = Math.round(W * DPR);
+      this.canvas.height = Math.round(H * DPR);
+      this.canvas.style.width = W + 'px';
+      this.canvas.style.height = H + 'px';
+      this.ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+
+      this.cell = W < 700 ? 3 : 4;
+      if (W / this.cell > 620) this.cell = Math.ceil(W / 620);
+      this.gw = Math.max(32, Math.ceil(W / this.cell));
+      this.gh = Math.max(32, Math.ceil(H / this.cell));
+      this.a = new Float32Array(this.gw * this.gh);
+      this.b = new Float32Array(this.gw * this.gh);
+      this.small.width = this.gw;
+      this.small.height = this.gh;
+      this.img = this.sctx.createImageData(this.gw, this.gh);
+      const d = this.img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        d[i] = 12; d[i + 1] = 30; d[i + 2] = 40; d[i + 3] = 255;
+      }
+    },
+
+    drop(cx, cy, power) {
+      const gx = Math.round(cx / this.cell);
+      const gy = Math.round(cy / this.cell);
+      const rad = Math.round((W < 700 ? 7 : 6) * power);
+      for (let y = -rad; y <= rad; y++) {
+        for (let x = -rad; x <= rad; x++) {
+          const d = Math.sqrt(x * x + y * y) / rad;
+          if (d > 1) continue;
+          const px = gx + x, py = gy + y;
+          if (px < 1 || py < 1 || px >= this.gw - 1 || py >= this.gh - 1) continue;
+          const f = 1 - d;
+          this.a[py * this.gw + px] -= f * f * 1.85 * power;
+        }
+      }
+    },
+
+    step() {
+      const gw = this.gw, gh = this.gh, a = this.a, b = this.b;
+      for (let y = 1; y < gh - 1; y++) {
+        const row = y * gw;
+        for (let x = 1; x < gw - 1; x++) {
+          const i = row + x;
+          b[i] = ((a[i - 1] + a[i + 1] + a[i - gw] + a[i + gw]) * 0.5 - b[i]) * 0.9935;
+        }
+      }
+      this.a = b;
+      this.b = a;
+    },
+
+    render() {
+      const gw = this.gw, gh = this.gh, a = this.a, data = this.img.data;
+      for (let y = 1; y < gh - 1; y++) {
+        const row = y * gw;
+        let p = (row + 1) * 4;
+        const horizon = 1 - y / gh;
+        const base = 11 + horizon * 22;
+        for (let x = 1; x < gw - 1; x++) {
+          const i = row + x;
+          const h = a[i];
+          const slope = (a[i + 1] - a[i - 1]) + (a[i + gw] - a[i - gw]);
+          let light = h * 2.3 + slope * 1.15;
+          if (light < 0) light = 0;
+          if (light > 1.45) light = 1.45;
+          data[p++] = base + light * 214;
+          data[p++] = base + 14 + light * 190;
+          data[p++] = base + 22 + light * 146;
+          data[p++] = 255;
+        }
+      }
+      this.sctx.putImageData(this.img, 0, 0);
+      this.ctx.imageSmoothingEnabled = true;
+      this.ctx.drawImage(this.small, 0, 0, W, H);
+    }
+  };
+
+  function tapWater(x, y, power) {
+    if (!Water.ready) Water.init(waterCanvas);
+    Water.drop(x, y, power);
+    const now = performance.now();
+    if (now - tapStepT > 2600) tapStep = 0;
+    tapStepT = now;
+    Sound.plip(tapStep++);
+    tapWaves++;
+    tapCountEl.textContent = 'волн · ' + tapWaves;
+    if (tapWaves > 2) tapCountEl.classList.add('show');
+    if (tapWaves === 1) tapHint.classList.add('gone');
+    lastTapX = x;
+    lastTapY = y;
+    if (navigator.vibrate) {
+      try { navigator.vibrate(power > 0.8 ? 9 : 4); } catch (e) {}
+    }
+  }
+
+  const tapScreen = $('#tap');
+  tapScreen.addEventListener('pointerdown', e => {
+    if (e.target.closest('button')) return;
+    tapWater(e.clientX, e.clientY, 1);
+  });
+  tapScreen.addEventListener('pointermove', e => {
+    if (!e.buttons) return;
+    const dx = e.clientX - lastTapX, dy = e.clientY - lastTapY;
+    if (dx * dx + dy * dy > 1200) tapWater(e.clientX, e.clientY, 0.6);
+  });
+
   /* ---------- modes ---------- */
-  const screens = { gate: $('#gate'), pop: $('#stage'), breath: $('#breath') };
+  const screens = { gate: $('#gate'), pop: $('#stage'), breath: $('#breath'), tap: $('#tap') };
   function setMode(m) {
     if (S.mode === m) return;
     S.mode = m;
@@ -775,10 +1065,22 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
       startBreath();
       if (!S.sound) setSound(true);
     }
+    if (m === 'tap') {
+      if (!Water.ready) Water.init(waterCanvas);
+      Water.resize();
+      if (!S.sound) setSound(true);
+      driftAt = performance.now() + rand(2600, 6000);
+      setTimeout(() => {
+        if (S.mode !== 'tap') return;
+        Water.drop(W / 2, H * 0.46, 0.8);
+        Sound.plip(0);
+      }, 240);
+    }
   }
 
   $('#goPop').addEventListener('click', () => setMode('pop'));
   $('#goBreath').addEventListener('click', () => setMode('breath'));
+  $('#goTap').addEventListener('click', () => setMode('tap'));
   $('#backBtn').addEventListener('click', () => setMode('gate'));
 
   addEventListener('keydown', e => {
@@ -809,6 +1111,20 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
     drawParticles(dt);
     if (S.mode === 'pop') updateBubbles(dt, now);
     if (S.mode === 'breath') updateBreath(now);
+    if (S.mode === 'tap' && Water.ready) {
+      Water.acc += dt;
+      let n = 0;
+      while (Water.acc >= 1 / 60 && n < 3) {
+        Water.step();
+        Water.acc -= 1 / 60;
+        n++;
+      }
+      Water.render();
+      if (now > driftAt) {
+        driftAt = now + rand(2600, 6500);
+        Water.drop(rand(W * 0.1, W * 0.9), rand(H * 0.15, H * 0.85), 0.42);
+      }
+    }
     if (S.comboT && now > S.comboT && S.combo) {
       S.combo = 0;
       S.comboT = 0;
@@ -826,6 +1142,7 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
     sizeCanvas(fx, fctx);
     seedMotes();
     clampBubbles();
+    Water.resize();
   }
   addEventListener('resize', resize, { passive: true });
   addEventListener('orientationchange', () => setTimeout(resize, 120));
