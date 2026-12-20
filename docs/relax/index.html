@@ -574,11 +574,11 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
   let toastTimer = 0;
 
   function pickSpot(w, h, initial) {
-    let best = { x: rand(26, Math.max(30, W - w - 26)), y: initial ? rand(H * 0.12, H * 0.78) : H + rand(20, 90) };
+    let best = { x: rand(26, Math.max(30, W - w - 26)), y: initial ? rand(H * 0.22, H * 0.78) : H + rand(20, 90) };
     let bestScore = -1;
     for (let i = 0; i < 14; i++) {
       const x = rand(26, Math.max(30, W - w - 26));
-      const y = initial ? rand(H * 0.12, H * 0.78) : H + rand(20, 90);
+      const y = initial ? rand(H * 0.22, H * 0.78) : H + rand(20, 90);
       let score = Infinity;
       for (const b of bubbles) {
         const d = Math.hypot(b.x + b.w / 2 - (x + w / 2), b.y + b.h / 2 - (y + h / 2));
