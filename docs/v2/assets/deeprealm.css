@@ -955,3 +955,60 @@ h2 { font-weight: 600; }
   .member__stats div { padding: 0 4px; }
   .member__stats span { font-size: 8px; letter-spacing: .01em; }
 }
+
+/* ---------- how-to guides ---------- */
+.guide-panel { margin-top: 14px; scroll-margin-top: 84px; }
+.guide-steps {
+  counter-reset: step;
+  display: grid;
+  gap: 16px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.guide-steps > li {
+  position: relative;
+  padding-left: 46px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.guide-steps > li::before {
+  counter-increment: step;
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 1px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel-2);
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--bone);
+}
+.guide-steps b { color: var(--text); }
+.guide-steps ul {
+  display: grid;
+  gap: 6px;
+  margin: 9px 0 0;
+  padding-left: 20px;
+  list-style: disc;
+}
+.guide-steps ul li { padding-left: 2px; }
+.guide-note {
+  margin-top: 20px !important;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--ash) !important;
+  font-size: 14px !important;
+  line-height: 1.65;
+}
+@media (max-width: 620px) {
+  .guide-panel { padding: 22px; }
+  .guide-steps > li { padding-left: 38px; font-size: 14px; }
+  .guide-steps > li::before { width: 26px; height: 26px; font-size: 13px; }
+}
