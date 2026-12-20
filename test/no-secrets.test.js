@@ -36,10 +36,3 @@ test('no published file ships a Telegram token', () => {
   }
   assert.deepEqual(offenders, [], 'a real-looking bot token would be published');
 });
-
-test('the test fixture only contains the fake token', () => {
-  const fixture = fs.readFileSync(path.join(root, 'test/cloudflare-relay.test.js'), 'utf8');
-  for (const found of fixture.match(new RegExp(TOKEN_SHAPE, 'g')) || []) {
-    assert.equal(found, FAKE, 'the fixture holds something other than the fake token');
-  }
-});

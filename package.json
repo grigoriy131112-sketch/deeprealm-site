@@ -1,25 +1,17 @@
 {
   "name": "deeprealm-site",
-  "version": "1.0.0",
-  "description": "Deeprealm RP chat website: lore, rules, races, classes, AI guide and AI application interviewer",
+  "version": "2.0.0",
+  "description": "Deeprealm dark-fantasy RP: the static v2 site and the Telegram RP dice bot",
   "type": "module",
-  "main": "server.js",
   "scripts": {
-    "start": "node server.js",
     "bot": "node bot/index.js",
     "build:rp-bot": "node deploy/cloudflare/rp-bot/build.mjs",
-    "test": "NODE_ENV=test node --test test/*.test.js",
-    "build-chat-browser": "node scripts/build-chat-browser.js",
-    "build-pages": "node scripts/build-chat-browser.js && node scripts/build-pages.js"
-  },
-  "dependencies": {
-    "express": "^4.19.2"
+    "test": "NODE_ENV=test node --test test/*.test.js"
   },
   "engines": {
     "node": ">=18"
   },
   "devDependencies": {
-    "esbuild": "^0.28.2",
-    "jsdom": "^30.1.1"
+    "esbuild": "^0.28.2"
   }
 }
