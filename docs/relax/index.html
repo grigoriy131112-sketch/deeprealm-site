@@ -243,9 +243,6 @@ body[data-mode="pop"] #backBtn,body[data-mode="breath"] #backBtn{opacity:1;visib
 @media (max-width:600px){#breath{padding:74px 20px 96px}}
 
 /* misc */
-.hidden{display:none!important}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-body[data-mode="pop"] .gate-hide{opacity:0;visibility:hidden}
 .noscript{padding:20px;font-family:var(--sans);color:var(--sand-dim)}
 @media (prefers-reduced-motion:reduce){
   #atmos .glow,#grain,.orb-deco .spin,.orb-deco .core,.brand .dot{animation:none!important}
@@ -840,10 +837,6 @@ body[data-mode="pop"] .gate-hide{opacity:0;visibility:hidden}
       clampBubbles();
     });
   }
-
-  try {
-    if (localStorage.getItem('quiet-sound') === '0') soundBtn.setAttribute('data-off', '1');
-  } catch (e) {}
 
   addEventListener('pointerdown', function unlock() {
     if (!Sound.ctx) Sound.init();
