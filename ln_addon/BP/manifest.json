@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-    "description": "Alpha 0.9: народы, фракции, караваны, склепы, небо",
+    "description": "Alpha 1.0: 3D-оружие в руке, новая графика иконок, красивые поселения",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101",
     "version": [
+      1,
       0,
-      9,
       0
     ],
     "min_engine_version": [
@@ -20,8 +20,8 @@
       "type": "data",
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102",
       "version": [
+        1,
         0,
-        9,
         0
       ]
     }
@@ -30,8 +30,8 @@
     {
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
       "version": [
+        1,
         0,
-        9,
         0
       ]
     }

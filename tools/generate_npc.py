@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [0, 9, 0]
+VERSION = [1, 0, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 0.9: народы, фракции, караваны, склепы, небо",
+            "description": "Alpha 1.0: 3D-оружие в руке, новая графика иконок, красивые поселения",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],

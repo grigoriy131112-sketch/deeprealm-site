@@ -5,8 +5,8 @@
     "description": "Alpha 0.9: уровни, народы и фракции, караваны, склепы",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301",
     "version": [
+      1,
       0,
-      9,
       0
     ],
     "min_engine_version": [
@@ -21,8 +21,8 @@
       "language": "javascript",
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302",
       "version": [
+        1,
         0,
-        9,
         0
       ],
       "entry": "scripts/main.js"

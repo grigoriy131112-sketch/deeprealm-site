@@ -85,6 +85,27 @@ function buildSettlement(dim, origin, race) {
   }
   placed += setBlock(dim, ox, oy + 2, oz, cfg.light);
 
+  // gate bell, path, watchtower and decor
+  placed += setBlock(dim, ox, oy + 2, oz - 5, "minecraft:bell");
+  for (let i = -5; i <= 5; i++) {
+    placed += setBlock(dim, ox + i, oy - 1, oz, "minecraft:gravel");
+    placed += setBlock(dim, ox, oy - 1, oz + i, "minecraft:gravel");
+  }
+  for (let y = 1; y <= 3; y++) {
+    for (let x = -1; x <= 1; x++) {
+      for (let z = -1; z <= 1; z++) {
+        const wall = Math.abs(x) === 1 || Math.abs(z) === 1;
+        placed += setBlock(dim, ox + 4 + x, oy + y, oz + 4 + z, wall ? cfg.wall : "minecraft:air");
+      }
+    }
+  }
+  placed += setBlock(dim, ox + 4, oy + 4, oz + 4, cfg.roof);
+  placed += setBlock(dim, ox + 4, oy + 5, oz + 4, cfg.light);
+  for (const c of [[-5, -5], [5, -5], [5, 5]]) {
+    placed += setBlock(dim, ox + c[0], oy, oz + c[1], "minecraft:flower_pot");
+  }
+  placed += setBlock(dim, ox - 4, oy, oz + 4, "minecraft:campfire");
+
   const stalls = [[-3, 0], [3, 0], [0, 3]];
   stalls.forEach((pos, i) => {
     placed += setBlock(dim, ox + pos[0], oy - 1, oz + pos[1], cfg.market[i % cfg.market.length]);

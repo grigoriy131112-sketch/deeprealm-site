@@ -337,27 +337,37 @@ def s_staff(d, p, s, dk, lt):
 
 
 def s_helmet(d, p, s, dk, lt):
-    poly(d, [(4, 2), (11, 2), (12, 6), (12, 11), (3, 11), (3, 6)], dk)
-    poly(d, [(5, 3), (10, 3), (11, 6), (11, 9), (4, 9), (4, 6)], p)
-    rect(d, 6, 7, 9, 8, dk)
-    rect(d, 5, 4, 7, 4, lt)
-    rect(d, 8, 9, 8, 11, s)
-    rect(d, 7, 2, 8, 2, s)
+    # dome with crest, cheek guards and visor slit
+    poly(d, [(3, 4), (12, 4), (13, 8), (13, 12), (2, 12), (2, 8)], dk)
+    poly(d, [(4, 5), (11, 5), (12, 8), (12, 11), (3, 11), (3, 8)], p)
+    rect(d, 4, 5, 11, 5, lt)
+    rect(d, 6, 2, 9, 3, s)
+    rect(d, 7, 0, 8, 2, lt)
+    rect(d, 5, 7, 10, 8, dk)
+    rect(d, 5, 7, 5, 10, s)
+    rect(d, 10, 7, 10, 10, s)
+    rect(d, 7, 13, 8, 14, dk)
 
 
 def s_chestplate(d, p, s, dk, lt):
-    rect(d, 3, 3, 12, 5, dk)
-    rect(d, 4, 3, 11, 4, p)
-    poly(d, [(4, 5), (11, 5), (12, 9), (11, 14), (4, 14), (3, 9)], dk)
-    poly(d, [(5, 5), (10, 5), (11, 9), (10, 13), (5, 13), (4, 9)], p)
-    rect(d, 7, 2, 8, 3, dk)
-    rect(d, 4, 10, 11, 11, s)
-    rect(d, 5, 5, 10, 5, lt)
-    rect(d, 7, 6, 8, 9, s)
+    # cuirass: broad shoulders, waist, belt and a central ridge
+    rect(d, 2, 2, 13, 5, dk)
+    rect(d, 3, 2, 12, 4, s)
+    rect(d, 5, 1, 10, 4, p)
+    poly(d, [(3, 5), (12, 5), (12, 9), (11, 13), (4, 13), (3, 9)], dk)
+    poly(d, [(4, 5), (11, 5), (11, 9), (10, 12), (5, 12), (4, 9)], p)
+    rect(d, 4, 5, 11, 5, lt)
+    rect(d, 6, 5, 9, 6, s)
+    rect(d, 7, 6, 8, 11, s)
+    rect(d, 4, 10, 11, 10, dk)
+    rect(d, 4, 11, 11, 11, s)
+    rect(d, 2, 6, 2, 8, s)
+    rect(d, 13, 6, 13, 8, s)
 
 
 def s_leggings(d, p, s, dk, lt):
-    rect(d, 4, 2, 11, 4, dk)
+    rect(d, 3, 2, 12, 4, dk)
+    rect(d, 4, 2, 11, 3, s)
     rect(d, 5, 3, 10, 3, p)
     rect(d, 4, 4, 7, 15, dk)
     rect(d, 8, 4, 11, 15, dk)
@@ -458,21 +468,42 @@ SHAPES["fang"] = draw_fang
 
 
 def polish(img):
-    """Depth pass: vertical light gradient plus a darker rim on the silhouette."""
+    """Depth pass: vertical gradient, darker silhouette rim, ink outline, spark."""
     w_, h_ = img.size
     px = img.load()
     out = img.copy()
     o = out.load()
     for y in range(h_):
-        k = 1.10 - 0.24 * (y / max(1, h_ - 1))
+        k = 1.12 - 0.26 * (y / max(1, h_ - 1))
         for x in range(w_):
             r, g, b, a = px[x, y]
             if a == 0:
                 continue
             edge = ((x == 0 or px[x - 1, y][3] == 0) or (x == w_ - 1 or px[x + 1, y][3] == 0)
                     or (y == 0 or px[x, y - 1][3] == 0) or (y == h_ - 1 or px[x, y + 1][3] == 0))
-            kk = k * (0.82 if edge else 1.0)
+            kk = k * (0.74 if edge else 1.0)
             o[x, y] = (min(255, int(r * kk)), min(255, int(g * kk)), min(255, int(b * kk)), a)
+
+    ink = (26, 20, 34, 190)
+    for y in range(h_):
+        for x in range(w_):
+            if px[x, y][3] != 0:
+                continue
+            near = ((x > 0 and px[x - 1, y][3] != 0) or (x < w_ - 1 and px[x + 1, y][3] != 0)
+                    or (y > 0 and px[x, y - 1][3] != 0) or (y < h_ - 1 and px[x, y + 1][3] != 0))
+            if near:
+                o[x, y] = ink
+
+    # single bright spark on the upper-left of the sprite
+    for y in range(1, h_ - 1):
+        for x in range(1, w_ - 1):
+            if o[x, y][3] and not o[x - 1, y - 1][3] and o[x + 1, y][3]:
+                r, g, b, a = o[x, y]
+                o[x, y] = (min(255, r + 26), min(255, g + 26), min(255, b + 26), a)
+                break
+        else:
+            continue
+        break
     return out
 
 
