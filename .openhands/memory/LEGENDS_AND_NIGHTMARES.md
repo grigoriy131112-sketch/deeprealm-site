@@ -83,6 +83,9 @@ Raw-ссылки: `https://raw.githubusercontent.com/MicrosoftDocs/minecraft-cre
   `persist_trades`, `convert_trades_economy`.
 - Схемы 1.26.0 строже: неизвестные поля в `look_at_player`, `melee_attack`
   и др. приводят к отказу парсинга — проверять по формам.
+- **Атлас предметов обязан лежать в `RP/textures/item_texture.json`.**
+  В 0.5.0 он оказался в корне RP — все предметы были без иконок («невидимые»).
+  В build.py добавлена проверка, чтобы это не повторилось.
 - Используемые форматы: item 1.20.50, recipe 1.20.10, entity 1.21.0,
   geometry 1.12.0, animations/controllers 1.10.0, manifest 2,
   `min_engine_version [1,21,0]`.
