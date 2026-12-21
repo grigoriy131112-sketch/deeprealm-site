@@ -20,8 +20,43 @@ def hx(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
 
 
+SS = 8
+ICON_OUT = 32
+
+
+class ScaledDraw:
+    """Draws in the classic 16x16 coordinate space onto a supersampled canvas."""
+
+    def __init__(self, img):
+        self._d = ImageDraw.Draw(img)
+
+    def rectangle(self, box, fill=None, **kw):
+        self._d.rectangle([c * SS for c in box], fill=fill, **kw)
+
+    def polygon(self, pts, fill=None, **kw):
+        self._d.polygon([(x * SS, y * SS) for x, y in pts], fill=fill, **kw)
+
+    def ellipse(self, box, fill=None, **kw):
+        self._d.ellipse([c * SS for c in box], fill=fill, **kw)
+
+    def line(self, xy, fill=None, width=1, **kw):
+        pts = [c * SS for c in xy]
+        self._d.line(pts, fill=fill, width=max(1, width * SS), **kw)
+
+    def point(self, xy, fill=None, **kw):
+        self._d.point((xy[0] * SS, xy[1] * SS), fill=fill, **kw)
+
+    def arc(self, box, start, end, fill=None, width=1, **kw):
+        self._d.arc([c * SS for c in box], start, end, fill=fill,
+                    width=max(1, width * SS), **kw)
+
+
 def icon():
-    return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    return Image.new("RGBA", (16 * SS, 16 * SS), (0, 0, 0, 0))
+
+
+def finish(img):
+    return img.resize((ICON_OUT, ICON_OUT), Image.LANCZOS)
 
 
 def rect(d, x0, y0, x1, y1, col):
@@ -584,9 +619,9 @@ def polish(img):
 def make_item_icon(shape, palette):
     p, s, dk, lt = (hx(c) for c in PALETTES[palette])
     img = icon()
-    d = ImageDraw.Draw(img)
+    d = ScaledDraw(img)
     SHAPES[shape](d, p, s, dk, lt)
-    return polish(img)
+    return polish(finish(img))
 
 
 # --- pack icon --------------------------------------------------------------
@@ -698,13 +733,13 @@ def main():
     for iid, ru_name, en_name, colors in SPAWN_EGGS:
         icon_key = f"{NS}_{iid}"
         img = icon()
-        d = ImageDraw.Draw(img)
+        d = ScaledDraw(img)
         base, over = hx(colors[0]), hx(colors[1])
         d.ellipse([3, 1, 12, 14], fill=base)
         d.ellipse([4, 2, 11, 13], fill=over)
         d.ellipse([6, 4, 9, 7], fill=base)
         d.ellipse([5, 9, 8, 12], fill=base)
-        img.save(os.path.join(RP, "textures", "items", f"{iid}.png"))
+        polish(finish(img)).save(os.path.join(RP, "textures", "items", f"{iid}.png"))
         texture_data[icon_key] = {"textures": f"textures/items/{iid}"}
         w(os.path.join(BP, "items", f"{iid}.json"), item_json(
             iid, ru_name, icon_key,

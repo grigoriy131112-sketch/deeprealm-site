@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "BP")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 5, 0]
+VERSION = [1, 6, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -276,6 +276,68 @@ function castBurst(player, school, level) {
   try { dim.spawnParticle(particle, { x: p.x, y: p.y + 1.2, z: p.z }); } catch (err) { }
 }
 
+const SCHOOL_SOUND = {
+  "огонь": "mob.blaze.shoot", "лёд": "random.glass", "молния": "ambient.weather.thunder",
+  "свет": "random.orb", "некромантия": "mob.wither.shoot", "тьма": "mob.endermen.portal",
+  "аркана": "mob.evocation_illager.cast_spell", "природа": "block.grass.place",
+  "яд": "mob.spider.say", "кровь": "mob.wither.shoot",
+};
+
+function spellManifestation(player, school, level, kind) {
+  const dim = player.dimension;
+  const loc = player.location;
+  const front = {
+    x: loc.x - Math.sin((player.getRotation().y * Math.PI) / 180) * 3,
+    y: loc.y + 1.0,
+    z: loc.z + Math.cos((player.getRotation().y * Math.PI) / 180) * 3,
+  };
+  try { player.playSound(SCHOOL_SOUND[school] || "random.orb"); } catch (err) { }
+
+  if (school === "молния" && level >= 3) {
+    for (let i = 0; i < Math.min(3, level - 1); i++) {
+      try {
+        dim.spawnEntity("minecraft:lightning_bolt", {
+          x: front.x + (Math.random() - 0.5) * 4,
+          y: front.y,
+          z: front.z + (Math.random() - 0.5) * 4,
+        });
+      } catch (err) { }
+    }
+  }
+
+  if (school === "огонь" && level >= 2) {
+    try {
+      dim.createExplosion(front, Math.min(3, 0.6 + level * 0.25), {
+        breaksBlocks: false, causesFire: level >= 4, allowUnderwater: true,
+      });
+    } catch (err) { }
+  }
+
+  if (kind === "damage" && (school === "некромантия" || school === "тьма")) {
+    for (const e of dim.getEntities({ location: loc, maxDistance: 8 + level, families: ["ln_monster"] })) {
+      try {
+        e.addEffect("wither", 60 + level * 20, { amplifier: Math.min(2, Math.floor(level / 3)) });
+      } catch (err) { }
+    }
+  }
+
+  if (school === "природа" && kind !== "damage") {
+    try { player.addEffect("regeneration", 80 + level * 30, { amplifier: 0 }); } catch (err) { }
+  }
+
+  for (let i = 0; i < 10 + level * 3; i++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = 0.6 + Math.random() * (1.2 + level * 0.2);
+    try {
+      dim.spawnParticle(SCHOOL_PARTICLE[school] || "ln:magic_arcane", {
+        x: front.x + Math.cos(a) * r,
+        y: front.y + (Math.random() - 0.3) * 1.4,
+        z: front.z + Math.sin(a) * r,
+      });
+    } catch (err) { }
+  }
+}
+
 function castSpell(player, id) {
   const entry = SPELL_SCROLLS[id];
   if (!entry) return;
@@ -284,6 +346,7 @@ function castSpell(player, id) {
   const school = entry[2];
   const power = 3 + level * 2;
   castBurst(player, school, level);
+  spellManifestation(player, school, level, kind);
   if (kind === "damage") {
     aoe(player, power, 4 + Math.min(6, level), level >= 3);
     player.playSound("mob.blaze.shoot");
@@ -459,6 +522,60 @@ system.runInterval(() => {
   if (!world.getAllPlayers().length) return;
   try { caravanTick(); } catch (err) { }
 }, 200);
+
+world.afterEvents.entityHitEntity.subscribe((ev) => {
+  try {
+    const attacker = ev.damagingEntity;
+    if (!attacker || attacker.typeId !== "minecraft:player") return;
+    const target = ev.hitEntity;
+    if (!target || !target.isValid()) return;
+    const held = attacker.getComponent("minecraft:inventory");
+    const item = held && held.container ? held.container.getItem(attacker.selectedSlotIndex) : undefined;
+    const id = item ? item.typeId : "";
+    if (!id.startsWith("ln:")) return;
+    const p = target.location;
+    for (let i = 0; i < 6; i++) {
+      const a = Math.random() * Math.PI * 2;
+      try {
+        attacker.dimension.spawnParticle("ln:spark", {
+          x: p.x + Math.cos(a) * 0.4, y: p.y + 0.9 + Math.random() * 0.5,
+          z: p.z + Math.sin(a) * 0.4,
+        });
+      } catch (err) { }
+    }
+    try {
+      attacker.playSound(id.includes("hammer") || id.includes("maul") || id.includes("axe")
+        ? "random.anvil_use" : "entity.player.attack.sweep");
+    } catch (err) { }
+  } catch (err) { }
+});
+
+world.afterEvents.entityDie.subscribe((ev) => {
+  try {
+    const dead = ev.deadEntity;
+    if (!dead || !dead.typeId) return;
+    const fam = dead.getComponent("minecraft:type_family");
+    if (!fam || fam.hasType("ln_boss") !== true) return;
+    const p = dead.location;
+    for (let i = 0; i < 40; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const r = 0.5 + Math.random() * 2.5;
+      try {
+        dead.dimension.spawnParticle(i % 2 ? "ln:magic_holy" : "ln:magic_fire", {
+          x: p.x + Math.cos(a) * r, y: p.y + 0.4 + Math.random() * 2.4,
+          z: p.z + Math.sin(a) * r,
+        });
+      } catch (err) { }
+    }
+    for (const pl of world.getAllPlayers()) {
+      if (pl.dimension.id !== dead.dimension.id) continue;
+      if (Math.hypot(pl.location.x - p.x, pl.location.z - p.z) < 40) {
+        try { pl.playSound("random.levelup"); } catch (err) { }
+        try { pl.sendMessage("§6Босс повержен: §f" + dead.typeId.replace("ln:", "")); } catch (err) { }
+      }
+    }
+  } catch (err) { }
+});
 
 // passive class effects + horror ambience
 system.runInterval(() => {

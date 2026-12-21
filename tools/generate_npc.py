@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 5, 0]
+VERSION = [1, 6, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -689,6 +689,10 @@ def humanoid_geometry():
                 {"name": "eyes", "parent": "head", "pivot": [0, 28, -4], "cubes": [
                     {"origin": [-3, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]},
                     {"origin": [1, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]}]},
+                {"name": "rightPauldron", "parent": "rightArm", "pivot": [-4, 21, 0], "cubes": [
+                    {"origin": [-5.2, 20.6, -2.2], "size": [2, 2, 4.4], "uv": [32, 0]}]},
+                {"name": "leftPauldron", "parent": "leftArm", "pivot": [4, 21, 0], "cubes": [
+                    {"origin": [3.2, 20.6, -2.2], "size": [2, 2, 4.4], "uv": [32, 0]}]},
                 {"name": "cloak", "parent": "body", "pivot": [0, 22, 2], "cubes": [
                     {"origin": [-4, 8, 1.6], "size": [8, 16, 1], "uv": [44, 32]}]},
                 {"name": "belt", "parent": "body", "pivot": [0, 12, 0], "cubes": [
@@ -1189,6 +1193,9 @@ def skin(style):
     box(57, 17, 58, 17, "#ffffff")
     box(0, 32, 15, 39, skin_tone)
     box(0, 34, 15, 35, shade(skin_tone, 0.9))
+    box(32, 0, 43, 5, trim)
+    box(33, 1, 42, 2, shade(trim, 1.25))
+    box(33, 4, 42, 5, shade(trim, 0.75))
     box(44, 32, 61, 50, cfg["top"])
     box(45, 33, 60, 34, trim)
     box(45, 46, 60, 50, shade(cfg["top"], 0.8))
