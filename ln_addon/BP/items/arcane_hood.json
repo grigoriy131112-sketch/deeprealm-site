@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:arcane_hood",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_arcane_hood"
+      },
+      "minecraft:display_name": {
+        "value": "Арканный капюшон"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -185,6 +185,75 @@
     "ln_coin": {
       "textures": "textures/items/coin"
     },
+    "ln_shadow_fragment": {
+      "textures": "textures/items/shadow_fragment"
+    },
+    "ln_knight_bone": {
+      "textures": "textures/items/knight_bone"
+    },
+    "ln_mimic_tooth": {
+      "textures": "textures/items/mimic_tooth"
+    },
+    "ln_golem_core": {
+      "textures": "textures/items/golem_core"
+    },
+    "ln_lich_crown": {
+      "textures": "textures/items/lich_crown"
+    },
+    "ln_mithril_sword": {
+      "textures": "textures/items/mithril_sword"
+    },
+    "ln_ebony_sword": {
+      "textures": "textures/items/ebony_sword"
+    },
+    "ln_adamantine_sword": {
+      "textures": "textures/items/adamantine_sword"
+    },
+    "ln_rune_dagger": {
+      "textures": "textures/items/rune_dagger"
+    },
+    "ln_war_hammer": {
+      "textures": "textures/items/war_hammer"
+    },
+    "ln_arcane_staff": {
+      "textures": "textures/items/arcane_staff"
+    },
+    "ln_scout_helmet": {
+      "textures": "textures/items/scout_helmet"
+    },
+    "ln_scout_chest": {
+      "textures": "textures/items/scout_chest"
+    },
+    "ln_scout_legs": {
+      "textures": "textures/items/scout_legs"
+    },
+    "ln_scout_boots": {
+      "textures": "textures/items/scout_boots"
+    },
+    "ln_adamantine_helmet": {
+      "textures": "textures/items/adamantine_helmet"
+    },
+    "ln_adamantine_chest": {
+      "textures": "textures/items/adamantine_chest"
+    },
+    "ln_adamantine_legs": {
+      "textures": "textures/items/adamantine_legs"
+    },
+    "ln_adamantine_boots": {
+      "textures": "textures/items/adamantine_boots"
+    },
+    "ln_arcane_hood": {
+      "textures": "textures/items/arcane_hood"
+    },
+    "ln_arcane_robe": {
+      "textures": "textures/items/arcane_robe"
+    },
+    "ln_arcane_legs": {
+      "textures": "textures/items/arcane_legs"
+    },
+    "ln_arcane_boots": {
+      "textures": "textures/items/arcane_boots"
+    },
     "ln_trader_spawn_egg": {
       "textures": "textures/items/trader_spawn_egg"
     },
@@ -193,6 +262,30 @@
     },
     "ln_guild_master_spawn_egg": {
       "textures": "textures/items/guild_master_spawn_egg"
+    },
+    "ln_smith_spawn_egg": {
+      "textures": "textures/items/smith_spawn_egg"
+    },
+    "ln_alchemist_spawn_egg": {
+      "textures": "textures/items/alchemist_spawn_egg"
+    },
+    "ln_healer_spawn_egg": {
+      "textures": "textures/items/healer_spawn_egg"
+    },
+    "ln_skeleton_knight_spawn_egg": {
+      "textures": "textures/items/skeleton_knight_spawn_egg"
+    },
+    "ln_shadow_hunter_spawn_egg": {
+      "textures": "textures/items/shadow_hunter_spawn_egg"
+    },
+    "ln_mimic_spawn_egg": {
+      "textures": "textures/items/mimic_spawn_egg"
+    },
+    "ln_lich_spawn_egg": {
+      "textures": "textures/items/lich_spawn_egg"
+    },
+    "ln_golem_spawn_egg": {
+      "textures": "textures/items/golem_spawn_egg"
     }
   }
 }

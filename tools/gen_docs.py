@@ -17,9 +17,10 @@ def main():
         target = rec[4] if len(rec) > 4 else f"{NS}:{rec[0]}"
         recipe_by_item.setdefault(target, []).append(rec)
 
-    lines = ["# Предметы LEGENDS & NIGHTMARES (Alpha 0.4)", "",
+    lines = ["# Предметы LEGENDS & NIGHTMARES (Alpha 0.5)", "",
              f"Всего предметов: **{len(ITEMS) + len(SPAWN_EGGS)}** "
-             f"(60 из Alpha 0.3 + монета + 3 яйца призыва).", "",
+             f"(60 из Alpha 0.3 + монета + 23 предмета экипировки и трофеев "
+             f"+ 11 яиц призыва).", "",
              "| ID | Название | Как получить |", "|---|---|---|"]
     for iid, ru, en, shape, palette in ITEMS:
         full = f"{NS}:{iid}"
@@ -30,14 +31,14 @@ def main():
             for r in recs) or "торговля / дроп"
         lines.append(f"| `{full}` | {ru} | {how} |")
     for iid, ru, en, colors in SPAWN_EGGS:
-        lines.append(f"| `{NS}:{iid}` | {ru} | рецепт бесформенный (набор найма) |")
+        lines.append(f"| `{NS}:{iid}` | {ru} | рецепт бесформенный |")
     with open(os.path.join(DOCS, "ITEMS.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
     def name(ref):
         return ref.split(":")[1] if ":" in ref else ref
 
-    lines = ["# Рецепты LEGENDS & NIGHTMARES (Alpha 0.4)", "",
+    lines = ["# Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)", "",
              f"Всего рецептов: **{len(RECIPES)}**. Все рецепты доступны на верстаке.",
              ""]
     for rec in RECIPES:
@@ -57,11 +58,14 @@ def main():
     with open(os.path.join(DOCS, "RECIPES.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
 
-    lines = ["# Торговля LEGENDS & NIGHTMARES (Alpha 0.4)", "",
+    lines = ["# Торговля LEGENDS & NIGHTMARES (Alpha 0.5)", "",
              "Цена указана в монетах (`ln:coin`). 1 золотой слиток = 8 монет.", ""]
     for fname, title in (("ln_trader_trades.json", "Странствующий торговец"),
                          ("ln_guard_trades.json", "Стражник"),
-                         ("ln_guild_master_trades.json", "Мастер гильдии")):
+                         ("ln_guild_master_trades.json", "Мастер гильдии"),
+                         ("ln_smith_trades.json", "Кузнец"),
+                         ("ln_alchemist_trades.json", "Алхимик"),
+                         ("ln_healer_trades.json", "Лекарь")):
         with open(os.path.join(BP, "trading", fname), encoding="utf-8") as f:
             data = json.load(f)
         lines += [f"## {title}", "", "| Даёт игрок | Получает игрок | Лимит |", "|---|---|---|"]

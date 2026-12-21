@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ln:recipe_ebony_sword"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "E",
+      "E",
+      "S"
+    ],
+    "key": {
+      "E": {
+        "item": "ln:ebony_ingot"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "ln:ebony_sword",
+      "count": 1
+    }
+  }
+}

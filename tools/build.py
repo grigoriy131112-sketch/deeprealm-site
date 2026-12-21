@@ -1,7 +1,6 @@
-"""LEGENDS & NIGHTMARES - validate sources and build the .mcaddon."""
+"""LEGENDS & NIGHTMARES - validate sources against official schemas, build .mcaddon."""
 import json
 import os
-import re
 import sys
 import zipfile
 
@@ -10,7 +9,11 @@ ADDON = os.path.join(ROOT, "ln_addon")
 BP = os.path.join(ADDON, "BP")
 RP = os.path.join(ADDON, "RP")
 DIST = os.path.join(ROOT, "dist")
-NAME = "Legends_and_Nightmares_RPG_Core_Alpha_0.4"
+NAME = "Legends_and_Nightmares_RPG_Core_Alpha_0.5"
+README = os.path.join(ROOT, "docs", "README_ALPHA_0.5.md")
+
+with open(os.path.join(ROOT, "tools", "allowed.json"), encoding="utf-8") as f:
+    ALLOWED = json.load(f)
 
 VANILLA = {
     "iron_ingot", "gold_ingot", "gold_nugget", "iron_nugget", "copper_ingot",
@@ -22,6 +25,7 @@ VANILLA = {
     "spider_eye", "rotten_flesh", "phantom_membrane", "dragon_breath",
     "prismarine_shard", "slime_ball", "honeycomb", "ender_pearl",
     "ghast_tear", "white_wool", "blue_ice", "green_dye", "red_dye", "blue_dye",
+    "golden_apple", "potion", "arrow",
 }
 
 errors = []
@@ -43,10 +47,23 @@ def walk(root):
             yield os.path.join(base, name)
 
 
-def collect():
+def rel(path):
+    return os.path.relpath(path, ROOT)
+
+
+def check_item_ref(ref, where, items):
+    ns, _, name = ref.partition(":")
+    if ns == "minecraft":
+        if name not in VANILLA:
+            errors.append(f"{where}: unknown vanilla item '{ref}'")
+        return
+    if ref not in items:
+        errors.append(f"{where}: unknown item '{ref}'")
+
+
+def main():
     items, recipes, textures = {}, {}, {}
-    bp_items = os.path.join(BP, "items")
-    for path in sorted(walk(bp_items)):
+    for path in sorted(walk(os.path.join(BP, "items"))):
         data = load(path)
         if not data:
             continue
@@ -64,36 +81,32 @@ def collect():
     for key, val in atlas["texture_data"].items():
         textures[key] = os.path.join(RP, val["textures"] + ".png")
 
-    return items, recipes, textures
-
-
-def check_item_ref(ref, where, items):
-    ns, _, name = ref.partition(":")
-    if ns == "minecraft":
-        if name not in VANILLA:
-            errors.append(f"{where}: unknown vanilla item '{ref}'")
-        return
-    if ref not in items:
-        errors.append(f"{where}: unknown item '{ref}'")
-
-
-def main():
-    items, recipes, textures = collect()
-
-    # icons
+    # --- items -------------------------------------------------------------
+    allowed_items = set(ALLOWED["item_components"])
     for ident, data in items.items():
-        icon = data["minecraft:item"]["components"].get("minecraft:icon")
+        comps = data["minecraft:item"]["components"]
+        for comp in comps:
+            if comp not in allowed_items:
+                errors.append(f"item {ident}: unknown component {comp}")
+        icon = comps.get("minecraft:icon")
         if not icon:
-            errors.append(f"item {ident} has no icon")
-            continue
-        key = icon["texture"] if isinstance(icon, dict) else icon
-        png = textures.get(key)
-        if not png:
-            errors.append(f"item {ident}: icon '{key}' missing in item_texture.json")
-        elif not os.path.exists(png):
-            errors.append(f"item {ident}: texture file missing {png}")
+            errors.append(f"item {ident}: no icon")
+        else:
+            key = icon["texture"] if isinstance(icon, dict) else icon
+            png = textures.get(key)
+            if not png:
+                errors.append(f"item {ident}: icon '{key}' missing in item_texture.json")
+            elif not os.path.exists(png):
+                errors.append(f"item {ident}: texture file missing {png}")
+        wearable = comps.get("minecraft:wearable")
+        if wearable and wearable.get("slot", "").startswith("slot.armor"):
+            if comps.get("minecraft:max_stack_size") != 1:
+                errors.append(f"item {ident}: armor must stack to 1")
+        placer = comps.get("minecraft:entity_placer")
+        if placer and not placer.get("entity"):
+            errors.append(f"item {ident}: entity_placer without entity")
 
-    # recipes
+    # --- recipes -----------------------------------------------------------
     for rid, (kind, body) in recipes.items():
         if kind == "minecraft:recipe_shapeless":
             refs = [i["item"] for i in body["ingredients"]]
@@ -108,13 +121,43 @@ def main():
         for ref in refs:
             check_item_ref(ref, rid, items)
 
-    # entities / trades / loot
+    # --- entities ----------------------------------------------------------
+    allowed_ent = set(ALLOWED["entity_components"])
     ent_ids = set()
     for path in sorted(walk(os.path.join(BP, "entities"))):
         data = load(path)
         if not data:
             continue
-        ent_ids.add(data["minecraft:entity"]["description"]["identifier"])
+        ent = data["minecraft:entity"]
+        ent_ids.add(ent["description"]["identifier"])
+        groups = [ent.get("components", {})] + list(ent.get("component_groups", {}).values())
+        for group in groups:
+            for comp, val in group.items():
+                if comp not in allowed_ent:
+                    errors.append(f"{rel(path)}: unknown component {comp}")
+                if comp == "minecraft:trade_table" and not os.path.exists(
+                        os.path.join(BP, val["table"])):
+                    errors.append(f"{rel(path)}: missing trade table {val['table']}")
+                if comp == "minecraft:loot" and not os.path.exists(
+                        os.path.join(BP, val["table"])):
+                    errors.append(f"{rel(path)}: missing loot table {val['table']}")
+
+    # --- spawn rules -------------------------------------------------------
+    cond_allowed = set(ALLOWED["spawn_conditions"])
+    for path in sorted(walk(os.path.join(BP, "spawn_rules"))):
+        data = load(path)
+        if not data:
+            continue
+        rule = data["minecraft:spawn_rules"]
+        ident = rule["description"]["identifier"]
+        if ident not in ent_ids:
+            errors.append(f"{rel(path)}: spawn rule for unknown entity {ident}")
+        for cond in rule["conditions"]:
+            for key in cond:
+                if key not in cond_allowed:
+                    errors.append(f"{rel(path)}: unknown spawn condition {key}")
+
+    # --- trades / loot -----------------------------------------------------
     for path in sorted(walk(os.path.join(BP, "trading"))):
         data = load(path)
         if not data:
@@ -134,7 +177,26 @@ def main():
                 if entry["type"] == "item":
                     check_item_ref(entry["name"], f"loot {os.path.basename(path)}", items)
 
-    # resource side
+    # --- resource pack -----------------------------------------------------
+    geos = set()
+    for path in sorted(walk(os.path.join(RP, "models"))):
+        data = load(path)
+        if not data:
+            continue
+        for geo in data["minecraft:geometry"]:
+            geos.add(geo["description"]["identifier"])
+
+    anims = set()
+    for path in sorted(walk(os.path.join(RP, "animations"))):
+        data = load(path)
+        if data:
+            anims.update(data.get("animations", {}))
+    controllers = set()
+    for path in sorted(walk(os.path.join(RP, "animation_controllers"))):
+        data = load(path)
+        if data:
+            controllers.update(data.get("animation_controllers", {}))
+
     client_ids = set()
     for path in sorted(walk(os.path.join(RP, "entity"))):
         data = load(path)
@@ -145,19 +207,25 @@ def main():
         for tex in desc["textures"].values():
             if not os.path.exists(os.path.join(RP, tex + ".png")):
                 errors.append(f"client {desc['identifier']}: missing texture {tex}")
-        for anim in desc["animations"].values():
-            name = anim.split(".")[-1]
+        for geo in desc.get("geometry", {}).values():
+            if geo not in geos:
+                errors.append(f"client {desc['identifier']}: unknown geometry {geo}")
+        for name, anim in desc.get("animations", {}).items():
             if anim.startswith("controller."):
-                continue
-            if not re.match(r"animation\.ln_npc\.", anim):
-                warnings.append(f"client {desc['identifier']}: external animation {anim}")
-    missing_client = ent_ids - client_ids
-    if missing_client:
-        errors.append(f"entities without client entity: {sorted(missing_client)}")
-    missing_server = client_ids - ent_ids
-    if missing_server:
-        errors.append(f"client entities without server entity: {sorted(missing_server)}")
+                if anim not in controllers:
+                    errors.append(f"client {desc['identifier']}: unknown controller {anim}")
+            elif anim not in anims:
+                errors.append(f"client {desc['identifier']}: unknown animation {anim}")
+        for script_anim in desc.get("scripts", {}).get("animate", []):
+            if script_anim not in desc.get("animations", {}):
+                errors.append(f"client {desc['identifier']}: animate '{script_anim}' not declared")
 
+    if ent_ids - client_ids:
+        errors.append(f"entities without client entity: {sorted(ent_ids - client_ids)}")
+    if client_ids - ent_ids:
+        errors.append(f"client entities without server entity: {sorted(client_ids - ent_ids)}")
+
+    # --- manifests ---------------------------------------------------------
     for pack in (BP, RP):
         manifest = load(os.path.join(pack, "manifest.json"))
         if manifest and not os.path.exists(os.path.join(pack, "pack_icon.png")):
@@ -167,13 +235,11 @@ def main():
         print("VALIDATION FAILED")
         for e in errors:
             print("  ERROR:", e)
-        for w_ in warnings:
-            print("  warn:", w_)
         sys.exit(1)
-
     for w_ in warnings:
         print("  warn:", w_)
 
+    # --- build -------------------------------------------------------------
     os.makedirs(DIST, exist_ok=True)
     bp_pack = os.path.join(DIST, "LN_RPG_Core_BP.mcpack")
     rp_pack = os.path.join(DIST, "LN_RPG_Core_RP.mcpack")
@@ -182,17 +248,16 @@ def main():
             for path in sorted(walk(src)):
                 z.write(path, os.path.relpath(path, src))
 
-    readme = os.path.join(ROOT, "docs", "README_ALPHA_0.4.md")
     out = os.path.join(DIST, NAME + ".mcaddon")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(bp_pack, "LN_RPG_Core_BP.mcpack")
         z.write(rp_pack, "LN_RPG_Core_RP.mcpack")
-        if os.path.exists(readme):
-            z.write(readme, "README_ALPHA_0.4.md")
+        if os.path.exists(README):
+            z.write(README, os.path.basename(README))
 
-    size = os.path.getsize(out) / 1024
-    print(f"OK  items={len(items)}  recipes={len(recipes)}  entities={len(ent_ids)}")
-    print(f"built {out}  ({size:.0f} KB)")
+    print(f"OK  items={len(items)}  recipes={len(recipes)}  entities={len(ent_ids)}  "
+          f"geometries={len(geos)}")
+    print(f"built {out}  ({os.path.getsize(out) / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

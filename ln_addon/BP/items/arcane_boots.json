@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:arcane_boots",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_arcane_boots"
+      },
+      "minecraft:display_name": {
+        "value": "Арканные сапоги"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:durability": {
+        "max_durability": 450
+      },
+      "minecraft:wearable": {
+        "slot": "slot.armor.feet",
+        "protection": 2
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_feet",
+        "value": 16
+      },
+      "minecraft:glint": true
+    }
+  }
+}

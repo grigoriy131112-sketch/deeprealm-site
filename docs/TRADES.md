@@ -1,4 +1,4 @@
-# Торговля LEGENDS & NIGHTMARES (Alpha 0.4)
+# Торговля LEGENDS & NIGHTMARES (Alpha 0.5)
 
 Цена указана в монетах (`ln:coin`). 1 золотой слиток = 8 монет.
 
@@ -22,6 +22,7 @@
 | 2× arcane_dust | 1× coin | 24 |
 | 1× wyrm_hide | 3× coin | 12 |
 | 2× vampire_dust | 3× coin | 12 |
+| 1× shadow_fragment | 8× coin | 8 |
 
 ## Стражник
 
@@ -36,6 +37,7 @@
 | 2× monster_bone | 1× coin | 24 |
 | 1× giant_fang | 4× coin | 12 |
 | 1× demon_ichor | 6× coin | 8 |
+| 1× knight_bone | 6× coin | 8 |
 
 ## Мастер гильдии
 
@@ -51,4 +53,54 @@
 | 1× ancient_coin | 20× coin | 24 |
 | 2× rune_shard | 6× coin | 24 |
 | 1× dragon_scale | 12× coin | 12 |
+| 1× lich_crown | 60× coin | 4 |
+| 1× golem_core | 45× coin | 4 |
+| 2× mimic_tooth | 10× coin | 12 |
+
+## Кузнец
+
+| Даёт игрок | Получает игрок | Лимит |
+|---|---|---|
+| 35× coin | 1× scout_helmet | 6 |
+| 45× coin | 1× scout_chest | 6 |
+| 40× coin | 1× scout_legs | 6 |
+| 30× coin | 1× scout_boots | 6 |
+| 55× coin | 1× mithril_sword | 4 |
+| 70× coin | 1× war_hammer | 3 |
+| 110× coin | 1× ebony_sword | 3 |
+| 150× coin | 1× adamantine_helmet | 2 |
+| 220× coin | 1× adamantine_chest | 2 |
+| 190× coin | 1× adamantine_legs | 2 |
+| 140× coin | 1× adamantine_boots | 2 |
+| 4× iron_ingot | 1× coin | 32 |
+| 1× mithril_ingot | 12× coin | 16 |
+| 1× adamantine_ingot | 25× coin | 8 |
+| 1× golem_core | 45× coin | 4 |
+
+## Алхимик
+
+| Даёт игрок | Получает игрок | Лимит |
+|---|---|---|
+| 3× coin | 2× alchemical_reagent | 24 |
+| 4× coin | 2× arcane_dust | 24 |
+| 8× coin | 1× moonstone | 12 |
+| 12× coin | 1× holy_essence | 10 |
+| 14× coin | 1× frost_crystal | 8 |
+| 18× coin | 1× arcane_crystal | 6 |
+| 1× mimic_tooth | 5× coin | 12 |
+| 2× vampire_dust | 3× coin | 16 |
+| 1× shadow_fragment | 8× coin | 8 |
+| 1× giant_fang | 4× coin | 12 |
+
+## Лекарь
+
+| Даёт игрок | Получает игрок | Лимит |
+|---|---|---|
+| 10× coin | 1× holy_essence | 12 |
+| 20× coin | 1× healers_satchel | 6 |
+| 15× coin | 4× alchemical_reagent | 12 |
+| 25× coin | 2× moonstone | 8 |
+| 2× monster_bone | 1× coin | 24 |
+| 1× knight_bone | 6× coin | 8 |
+| 1× wyrm_hide | 3× coin | 12 |
 

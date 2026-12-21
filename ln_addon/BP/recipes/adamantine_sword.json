@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_adamantine_sword"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:ebony_ingot"
+      },
+      {
+        "item": "ln:golem_core"
+      }
+    ],
+    "result": {
+      "item": "ln:adamantine_sword",
+      "count": 1
+    }
+  }
+}

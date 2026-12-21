@@ -1,6 +1,6 @@
-# Рецепты LEGENDS & NIGHTMARES (Alpha 0.4)
+# Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **86**. Все рецепты доступны на верстаке.
+Всего рецептов: **112**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -283,4 +283,118 @@ gold_ingot iron_ingot gold_ingot
 
 ### book → 1 шт.
 Бесформенный: trade_ledger
+
+### mithril_sword → 1 шт.
+```
+mithril_ingot
+mithril_ingot
+stick
+```
+
+### ebony_sword → 1 шт.
+```
+ebony_ingot
+ebony_ingot
+stick
+```
+
+### adamantine_sword → 1 шт.
+Бесформенный: adamantine_ingot + adamantine_ingot + ebony_ingot + golem_core
+
+### rune_dagger → 1 шт.
+Бесформенный: rune_shard + rune_shard + ebony_ingot + shadow_fragment
+
+### war_hammer → 1 шт.
+Бесформенный: iron_ingot + iron_ingot + knight_bone + reinforced_plank + stick
+
+### arcane_staff → 1 шт.
+Бесформенный: enchanted_wood + enchanted_wood + arcane_crystal + arcane_crystal + lich_crown
+
+### scout_helmet → 1 шт.
+```
+wyrm_hide wyrm_hide wyrm_hide
+wyrm_hide . wyrm_hide
+```
+
+### scout_chest → 1 шт.
+```
+wyrm_hide . wyrm_hide
+wyrm_hide wyrm_hide wyrm_hide
+wyrm_hide wyrm_hide wyrm_hide
+```
+
+### scout_legs → 1 шт.
+```
+wyrm_hide wyrm_hide wyrm_hide
+wyrm_hide . wyrm_hide
+wyrm_hide . wyrm_hide
+```
+
+### scout_boots → 1 шт.
+```
+wyrm_hide . wyrm_hide
+wyrm_hide . wyrm_hide
+```
+
+### adamantine_helmet → 1 шт.
+```
+adamantine_ingot adamantine_ingot adamantine_ingot
+adamantine_ingot . adamantine_ingot
+```
+
+### adamantine_chest → 1 шт.
+```
+adamantine_ingot . adamantine_ingot
+adamantine_ingot adamantine_ingot adamantine_ingot
+adamantine_ingot adamantine_ingot adamantine_ingot
+```
+
+### adamantine_legs → 1 шт.
+```
+adamantine_ingot adamantine_ingot adamantine_ingot
+adamantine_ingot . adamantine_ingot
+adamantine_ingot . adamantine_ingot
+```
+
+### adamantine_boots → 1 шт.
+```
+adamantine_ingot . adamantine_ingot
+adamantine_ingot . adamantine_ingot
+```
+
+### arcane_hood → 1 шт.
+Бесформенный: arcane_crystal + arcane_crystal + enchanted_wood + enchanted_wood
+
+### arcane_robe → 1 шт.
+Бесформенный: arcane_crystal + arcane_crystal + arcane_crystal + enchanted_wood + enchanted_wood + enchanted_wood
+
+### arcane_legs → 1 шт.
+Бесформенный: arcane_crystal + arcane_crystal + arcane_crystal + enchanted_wood + enchanted_wood
+
+### arcane_boots → 1 шт.
+Бесформенный: arcane_crystal + arcane_crystal + enchanted_wood
+
+### smith_spawn_egg → 1 шт.
+Бесформенный: smithing_hammer + iron_ingot + coin + coin + coin + coin + coin + coin + coin
+
+### alchemist_spawn_egg → 1 шт.
+Бесформенный: alchemist_kit + alchemical_reagent + coin + coin + coin + coin + coin + coin + coin
+
+### healer_spawn_egg → 1 шт.
+Бесформенный: healers_satchel + holy_essence + coin + coin + coin + coin + coin + coin + coin
+
+### skeleton_knight_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + iron_ingot + iron_ingot + coin + coin + coin + coin + coin
+
+### shadow_hunter_spawn_egg → 1 шт.
+Бесформенный: shadow_essence + shadow_essence + arcane_dust + coin + coin + coin + coin + coin
+
+### mimic_spawn_egg → 1 шт.
+Бесформенный: supply_manifest + iron_fittings + coin + coin + coin + coin + coin
+
+### lich_spawn_egg → 1 шт.
+Бесформенный: arcane_crystal + arcane_crystal + rune_shard + rune_shard + coin + coin + coin + coin + coin
+
+### golem_spawn_egg → 1 шт.
+Бесформенный: stone_foundation + stone_foundation + ember_essence + ember_essence + coin + coin + coin + coin + coin
 

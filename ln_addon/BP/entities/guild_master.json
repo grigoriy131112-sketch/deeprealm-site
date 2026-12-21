@@ -52,12 +52,12 @@
         "display_name": "Гильдия"
       },
       "minecraft:behavior.look_at_player": {
-        "priority": 4,
-        "look_distance": 10,
-        "probability": 0.1
+        "priority": 5,
+        "look_distance": 8,
+        "probability": 0.06
       },
       "minecraft:behavior.random_look_around": {
-        "priority": 5
+        "priority": 7
       }
     },
     "events": {}

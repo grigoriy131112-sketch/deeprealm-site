@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ln:recipe_scout_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "HHH",
+      "H H"
+    ],
+    "key": {
+      "H": {
+        "item": "ln:wyrm_hide"
+      }
+    },
+    "result": {
+      "item": "ln:scout_helmet",
+      "count": 1
+    }
+  }
+}

@@ -225,3 +225,180 @@ RECIPES = [
     ("dungeon_map_salvage", "shapeless", ["dungeon_map"], 3, V + "paper"),
     ("trade_ledger_salvage", "shapeless", ["trade_ledger"], 1, V + "book"),
 ]
+
+# ===========================================================================
+# Alpha 0.5 - экипировка, профессии, существа и боссы
+# ===========================================================================
+
+PALETTES.update({
+    "leather": ("#8a5a34", "#b07a4a", "#4a2c14", "#e0b888"),
+    "steel": ("#b8c0c8", "#8a929c", "#4a525c", "#f0f4f8"),
+    "lich": ("#4a2a6a", "#7a4aa0", "#1e0e30", "#c8a0f0"),
+    "bone_dark": ("#cfc8b0", "#9a927c", "#5a5444", "#f0ecd8"),
+})
+
+ITEMS += [
+    # --- трофеи существ и боссов -------------------------------------------
+    ("shadow_fragment", "Осколок тени", "Shadow Fragment", "shard", "shadow"),
+    ("knight_bone", "Кость рыцаря", "Knight Bone", "bone", "bone_dark"),
+    ("mimic_tooth", "Зуб мимика", "Mimic Tooth", "fang", "bone"),
+    ("golem_core", "Ядро голема", "Golem Core", "core", "ember"),
+    ("lich_crown", "Корона лича", "Lich Crown", "crown", "lich"),
+
+    # --- оружие -------------------------------------------------------------
+    ("mithril_sword", "Мифриловый меч", "Mithril Sword", "sword", "mithril"),
+    ("ebony_sword", "Эбеновый меч", "Ebony Sword", "sword", "ebony"),
+    ("adamantine_sword", "Адамантиновый меч", "Adamantine Sword", "sword", "adamantine"),
+    ("rune_dagger", "Рунный кинжал", "Rune Dagger", "dagger", "rune"),
+    ("war_hammer", "Боевой молот", "War Hammer", "warhammer", "steel"),
+    ("arcane_staff", "Арканный посох", "Arcane Staff", "staff", "arcane"),
+
+    # --- броня: разведчик (лёгкая) -----------------------------------------
+    ("scout_helmet", "Шлем разведчика", "Scout Helmet", "helmet", "leather"),
+    ("scout_chest", "Куртка разведчика", "Scout Jacket", "chestplate", "leather"),
+    ("scout_legs", "Штаны разведчика", "Scout Legs", "leggings", "leather"),
+    ("scout_boots", "Сапоги разведчика", "Scout Boots", "boots", "leather"),
+
+    # --- броня: адамантин (тяжёлая) ----------------------------------------
+    ("adamantine_helmet", "Адамантиновый шлем", "Adamantine Helmet", "helmet", "adamantine"),
+    ("adamantine_chest", "Адамантиновая кираса", "Adamantine Chestplate", "chestplate", "adamantine"),
+    ("adamantine_legs", "Адамантиновые поножи", "Adamantine Legs", "leggings", "adamantine"),
+    ("adamantine_boots", "Адамантиновые сапоги", "Adamantine Boots", "boots", "adamantine"),
+
+    # --- броня: аркана (магическая) ----------------------------------------
+    ("arcane_hood", "Арканный капюшон", "Arcane Hood", "helmet", "arcane"),
+    ("arcane_robe", "Арканная мантия", "Arcane Robe", "chestplate", "arcane"),
+    ("arcane_legs", "Арканные поножи", "Arcane Legs", "leggings", "arcane"),
+    ("arcane_boots", "Арканные сапоги", "Arcane Boots", "boots", "arcane"),
+]
+
+SPAWN_EGGS += [
+    ("smith_spawn_egg", "Яйцо призыва: кузнец", "Spawn Egg: Smith", ("#4a3020", "#e0a060")),
+    ("alchemist_spawn_egg", "Яйцо призыва: алхимик", "Spawn Egg: Alchemist", ("#204030", "#8fd0b8")),
+    ("healer_spawn_egg", "Яйцо призыва: лекарь", "Spawn Egg: Healer", ("#404048", "#f0f0f0")),
+    ("skeleton_knight_spawn_egg", "Яйцо призыва: скелет-рыцарь", "Spawn Egg: Skeleton Knight", ("#3a3a44", "#cfc8b0")),
+    ("shadow_hunter_spawn_egg", "Яйцо призыва: теневой охотник", "Spawn Egg: Shadow Hunter", ("#14101c", "#8a5ac0")),
+    ("mimic_spawn_egg", "Яйцо призыва: мимик", "Spawn Egg: Mimic", ("#3a2a18", "#c8a060")),
+    ("lich_spawn_egg", "Яйцо призыва: древний лич", "Spawn Egg: Ancient Lich", ("#1e0e30", "#c8a0f0")),
+    ("golem_spawn_egg", "Яйцо призыва: пепельный голем", "Spawn Egg: Ash Golem", ("#2a2622", "#e07f20")),
+]
+
+# компоненты экипировки: id -> dict
+EXTRA_COMPONENTS = {
+    "mithril_sword": {
+        "minecraft:damage": 8, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 1200},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 18},
+    },
+    "ebony_sword": {
+        "minecraft:damage": 7, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 900},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 14},
+    },
+    "adamantine_sword": {
+        "minecraft:damage": 11, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 2000},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 22},
+    },
+    "rune_dagger": {
+        "minecraft:damage": 5, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 600},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 25},
+    },
+    "war_hammer": {
+        "minecraft:damage": 10, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 1400},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 12},
+    },
+    "arcane_staff": {
+        "minecraft:damage": 4, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 500},
+        "minecraft:hand_equipped": True,
+        "minecraft:glint": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 20},
+    },
+}
+
+_ARMOR = {
+    "scout": ("leather", (2, 4, 3, 1), (180, 240, 220, 160)),
+    "adamantine": ("adamantine", (4, 9, 6, 4), (900, 1200, 1000, 800)),
+    "arcane": ("arcane", (3, 6, 5, 2), (500, 700, 600, 450)),
+}
+_SLOTS = ("head", "chest", "legs", "feet")
+_ENCH = ("armor_head", "armor_torso", "armor_legs", "armor_feet")
+
+for _set, (_pal, _prot, _dur) in _ARMOR.items():
+    for _i, _piece in enumerate(("helmet", "chest", "legs", "boots")):
+        _id = f"{_set}_{_piece}"
+        EXTRA_COMPONENTS[_id] = {
+            "minecraft:max_stack_size": 1,
+            "minecraft:durability": {"max_durability": _dur[_i]},
+            "minecraft:wearable": {
+                "slot": f"slot.armor.{_SLOTS[_i]}",
+                "protection": _prot[_i],
+            },
+            "minecraft:enchantable": {"slot": _ENCH[_i], "value": 10 + 2 * _i},
+        }
+        if _set == "arcane":
+            EXTRA_COMPONENTS[_id]["minecraft:glint"] = True
+
+RECIPES += [
+    # оружие
+    ("mithril_sword", "shaped", (["M", "M", "S"], {"M": "mithril_ingot", "S": V + "stick"}), 1),
+    ("ebony_sword", "shaped", (["E", "E", "S"], {"E": "ebony_ingot", "S": V + "stick"}), 1),
+    ("adamantine_sword", "shapeless",
+     ["adamantine_ingot", "adamantine_ingot", "ebony_ingot", "golem_core"], 1),
+    ("rune_dagger", "shapeless", ["rune_shard", "rune_shard", "ebony_ingot", "shadow_fragment"], 1),
+    ("war_hammer", "shapeless",
+     [V + "iron_ingot", V + "iron_ingot", "knight_bone", "reinforced_plank", V + "stick"], 1),
+    ("arcane_staff", "shapeless",
+     ["enchanted_wood", "enchanted_wood", "arcane_crystal", "arcane_crystal", "lich_crown"], 1),
+
+    # броня: разведчик
+    ("scout_helmet", "shaped", (["HHH", "H H"], {"H": "wyrm_hide"}), 1),
+    ("scout_chest", "shaped", (["H H", "HHH", "HHH"], {"H": "wyrm_hide"}), 1),
+    ("scout_legs", "shaped", (["HHH", "H H", "H H"], {"H": "wyrm_hide"}), 1),
+    ("scout_boots", "shaped", (["H H", "H H"], {"H": "wyrm_hide"}), 1),
+
+    # броня: адамантин
+    ("adamantine_helmet", "shaped", (["AAA", "A A"], {"A": "adamantine_ingot"}), 1),
+    ("adamantine_chest", "shaped", (["A A", "AAA", "AAA"], {"A": "adamantine_ingot"}), 1),
+    ("adamantine_legs", "shaped", (["AAA", "A A", "A A"], {"A": "adamantine_ingot"}), 1),
+    ("adamantine_boots", "shaped", (["A A", "A A"], {"A": "adamantine_ingot"}), 1),
+
+    # броня: аркана
+    ("arcane_hood", "shapeless", ["arcane_crystal", "arcane_crystal", "enchanted_wood", "enchanted_wood"], 1),
+    ("arcane_robe", "shapeless",
+     ["arcane_crystal", "arcane_crystal", "arcane_crystal", "enchanted_wood", "enchanted_wood", "enchanted_wood"], 1),
+    ("arcane_legs", "shapeless",
+     ["arcane_crystal", "arcane_crystal", "arcane_crystal", "enchanted_wood", "enchanted_wood"], 1),
+    ("arcane_boots", "shapeless", ["arcane_crystal", "arcane_crystal", "enchanted_wood"], 1),
+
+    # наборы найма новых NPC
+    ("smith_spawn_egg", "shapeless",
+     ["smithing_hammer", V + "iron_ingot", "coin", "coin", "coin", "coin", "coin", "coin", "coin"], 1),
+    ("alchemist_spawn_egg", "shapeless",
+     ["alchemist_kit", "alchemical_reagent", "coin", "coin", "coin", "coin", "coin", "coin", "coin"], 1),
+    ("healer_spawn_egg", "shapeless",
+     ["healers_satchel", "holy_essence", "coin", "coin", "coin", "coin", "coin", "coin", "coin"], 1),
+
+    # яйца существ и боссов
+    ("skeleton_knight_spawn_egg", "shapeless",
+     ["monster_bone", "monster_bone", V + "iron_ingot", V + "iron_ingot",
+      "coin", "coin", "coin", "coin", "coin"], 1),
+    ("shadow_hunter_spawn_egg", "shapeless",
+     ["shadow_essence", "shadow_essence", "arcane_dust", "coin", "coin", "coin", "coin", "coin"], 1),
+    ("mimic_spawn_egg", "shapeless",
+     ["supply_manifest", "iron_fittings", "coin", "coin", "coin", "coin", "coin"], 1),
+    ("lich_spawn_egg", "shapeless",
+     ["arcane_crystal", "arcane_crystal", "rune_shard", "rune_shard",
+      "coin", "coin", "coin", "coin", "coin"], 1),
+    ("golem_spawn_egg", "shapeless",
+     ["stone_foundation", "stone_foundation", "ember_essence", "ember_essence",
+      "coin", "coin", "coin", "coin", "coin"], 1),
+]

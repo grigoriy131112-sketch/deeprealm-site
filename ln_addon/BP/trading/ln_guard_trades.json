@@ -157,6 +157,22 @@
               ],
               "max_uses": 8,
               "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:knight_bone",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
             }
           ]
         }

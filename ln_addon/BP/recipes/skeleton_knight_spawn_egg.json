@@ -1,0 +1,47 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_skeleton_knight_spawn_egg"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:monster_bone"
+      },
+      {
+        "item": "ln:monster_bone"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      },
+      {
+        "item": "minecraft:iron_ingot"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      }
+    ],
+    "result": {
+      "item": "ln:skeleton_knight_spawn_egg",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "ln:recipe_adamantine_helmet"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "pattern": [
+      "AAA",
+      "A A"
+    ],
+    "key": {
+      "A": {
+        "item": "ln:adamantine_ingot"
+      }
+    },
+    "result": {
+      "item": "ln:adamantine_helmet",
+      "count": 1
+    }
+  }
+}

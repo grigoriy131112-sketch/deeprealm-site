@@ -173,6 +173,54 @@
               ],
               "max_uses": 12,
               "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:lich_crown",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 60
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 10
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:golem_core",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 45
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 8
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:mimic_tooth",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
             }
           ]
         }

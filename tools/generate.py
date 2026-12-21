@@ -6,7 +6,7 @@ import shutil
 
 from PIL import Image, ImageDraw
 
-from spec import ITEMS, PALETTES, RECIPES, SPAWN_EGGS, NS
+from spec import EXTRA_COMPONENTS, ITEMS, PALETTES, RECIPES, SPAWN_EGGS, NS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
@@ -299,6 +299,106 @@ def s_egg(d, p, s, dk, lt):
     rect(d, 6, 3, 6, 3, lt)
 
 
+def s_sword(d, p, s, dk, lt):
+    rect(d, 7, 1, 8, 9, p)
+    rect(d, 7, 1, 7, 3, lt)
+    rect(d, 4, 10, 11, 10, s)
+    rect(d, 4, 11, 11, 11, dk)
+    rect(d, 7, 11, 8, 13, dk)
+    rect(d, 6, 14, 9, 14, s)
+    rect(d, 8, 1, 8, 1, lt)
+
+
+def s_dagger(d, p, s, dk, lt):
+    rect(d, 7, 3, 8, 9, p)
+    rect(d, 7, 3, 7, 4, lt)
+    rect(d, 5, 10, 10, 10, s)
+    rect(d, 7, 11, 8, 12, dk)
+    rect(d, 6, 13, 9, 13, s)
+
+
+def s_warhammer(d, p, s, dk, lt):
+    rect(d, 3, 2, 12, 6, dk)
+    rect(d, 4, 3, 11, 5, p)
+    rect(d, 4, 3, 11, 3, lt)
+    rect(d, 5, 4, 5, 4, s)
+    rect(d, 10, 4, 10, 4, s)
+    rect(d, 7, 6, 8, 14, dk)
+    rect(d, 7, 13, 8, 14, s)
+
+
+def s_staff(d, p, s, dk, lt):
+    rect(d, 7, 5, 8, 15, s)
+    rect(d, 7, 5, 7, 15, lt)
+    disc(d, 8, 3, 3, dk)
+    disc(d, 8, 3, 2, p)
+    rect(d, 8, 2, 8, 2, lt)
+    rect(d, 6, 6, 9, 6, dk)
+
+
+def s_helmet(d, p, s, dk, lt):
+    poly(d, [(4, 2), (11, 2), (12, 6), (12, 11), (3, 11), (3, 6)], dk)
+    poly(d, [(5, 3), (10, 3), (11, 6), (11, 9), (4, 9), (4, 6)], p)
+    rect(d, 6, 7, 9, 8, dk)
+    rect(d, 5, 4, 7, 4, lt)
+    rect(d, 8, 9, 8, 11, s)
+    rect(d, 7, 2, 8, 2, s)
+
+
+def s_chestplate(d, p, s, dk, lt):
+    rect(d, 3, 3, 12, 5, dk)
+    rect(d, 4, 3, 11, 4, p)
+    poly(d, [(4, 5), (11, 5), (12, 9), (11, 14), (4, 14), (3, 9)], dk)
+    poly(d, [(5, 5), (10, 5), (11, 9), (10, 13), (5, 13), (4, 9)], p)
+    rect(d, 7, 2, 8, 3, dk)
+    rect(d, 4, 10, 11, 11, s)
+    rect(d, 5, 5, 10, 5, lt)
+    rect(d, 7, 6, 8, 9, s)
+
+
+def s_leggings(d, p, s, dk, lt):
+    rect(d, 4, 2, 11, 4, dk)
+    rect(d, 5, 3, 10, 3, p)
+    rect(d, 4, 4, 7, 15, dk)
+    rect(d, 8, 4, 11, 15, dk)
+    rect(d, 5, 5, 6, 14, p)
+    rect(d, 9, 5, 10, 14, p)
+    rect(d, 5, 5, 6, 5, lt)
+    rect(d, 9, 5, 10, 5, lt)
+    rect(d, 4, 12, 7, 12, s)
+    rect(d, 8, 12, 11, 12, s)
+
+
+def s_boots(d, p, s, dk, lt):
+    for x in (3, 9):
+        rect(d, x, 6, x + 3, 12, dk)
+        rect(d, x + 1, 7, x + 2, 11, p)
+        rect(d, x + 1, 7, x + 2, 7, lt)
+        rect(d, x, 12, x + 3, 13, s)
+        rect(d, x, 13, x + 3, 13, dk)
+
+
+def s_core(d, p, s, dk, lt):
+    disc(d, 8, 8, 6, dk)
+    disc(d, 8, 8, 5, p)
+    disc(d, 8, 8, 3, s)
+    disc(d, 8, 8, 1, lt)
+    for (x, y) in [(8, 1), (8, 15), (1, 8), (15, 8)]:
+        rect(d, x, y, x, y, s)
+
+
+def s_crown(d, p, s, dk, lt):
+    rect(d, 3, 8, 12, 12, dk)
+    rect(d, 4, 9, 11, 11, p)
+    poly(d, [(3, 8), (5, 3), (6, 8)], p)
+    poly(d, [(7, 8), (8, 2), (9, 8)], p)
+    poly(d, [(10, 8), (11, 3), (12, 8)], p)
+    rect(d, 5, 10, 5, 10, lt)
+    rect(d, 8, 10, 8, 10, lt)
+    rect(d, 11, 10, 11, 10, lt)
+    rect(d, 4, 11, 11, 11, s)
+
+
 SHAPES = {
     "ingot": s_ingot, "gem": s_gem, "scale": s_scale, "orb": s_orb,
     "dust": s_dust, "bone": s_bone, "feather": s_feather, "shard": s_shard,
@@ -307,7 +407,10 @@ SHAPES = {
     "gear": s_gear, "badge": s_badge, "bag": s_bag, "hammer": s_hammer,
     "trophy": s_trophy, "map": s_map, "lantern": s_lantern, "rope": s_rope,
     "trap": s_trap, "bell": s_bell, "banner": s_banner,
-    "scale_tool": s_scale_tool, "hide": s_hide, "coin": None, "fang": None,
+    "scale_tool": s_scale_tool, "hide": s_hide, "sword": s_sword, "dagger": s_dagger,
+    "warhammer": s_warhammer, "staff": s_staff, "helmet": s_helmet,
+    "chestplate": s_chestplate, "leggings": s_leggings, "boots": s_boots,
+    "core": s_core, "crown": s_crown, "coin": None, "fang": None,
 }
 
 
@@ -437,7 +540,9 @@ def main():
         icon_key = f"{NS}_{iid}"
         make_item_icon(shape, palette).save(os.path.join(RP, "textures", "items", f"{iid}.png"))
         texture_data[icon_key] = {"textures": f"textures/items/{iid}"}
-        w(os.path.join(BP, "items", f"{iid}.json"), item_json(iid, ru_name, icon_key))
+        w(os.path.join(BP, "items", f"{iid}.json"),
+          item_json(iid, ru_name, icon_key, EXTRA_COMPONENTS.get(iid),
+                    "equipment" if iid in EXTRA_COMPONENTS else "items"))
         ru.append(f"item.{NS}:{iid}={ru_name}")
         en.append(f"item.{NS}:{iid}={en_name}")
 

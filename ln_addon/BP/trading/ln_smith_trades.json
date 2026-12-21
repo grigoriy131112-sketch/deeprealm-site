@@ -1,0 +1,271 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 4,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 35
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_helmet",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 45
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_chest",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 40
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_legs",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 30
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_boots",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 55
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:mithril_sword",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 70
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:war_hammer",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 3,
+              "trader_exp": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 110
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:ebony_sword",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 3,
+              "trader_exp": 8
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 150
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_helmet",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2,
+              "trader_exp": 10
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 220
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_chest",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2,
+              "trader_exp": 12
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 190
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_legs",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2,
+              "trader_exp": 11
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 140
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_boots",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2,
+              "trader_exp": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 32,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:mithril_ingot",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:adamantine_ingot",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 25
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:golem_core",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 45
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 6
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
