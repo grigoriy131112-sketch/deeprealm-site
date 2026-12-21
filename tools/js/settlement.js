@@ -279,12 +279,32 @@ function bossPhases() {
             bossPhase.set(b.id, 3);
             b.triggerEvent("ln:phase3");
             try { b.addEffect("speed", 400, { amplifier: 0 }); } catch (err) { }
+            for (let i = 0; i < 14; i++) {
+              const a = (Math.PI * 2 * i) / 14;
+              try {
+                player.dimension.spawnParticle("ln:magic_fire", {
+                  x: b.location.x + Math.cos(a) * 1.4,
+                  y: b.location.y + 1.2,
+                  z: b.location.z + Math.sin(a) * 1.4,
+                });
+              } catch (err) { }
+            }
             tellNear(player.dimension, b.location, 40,
               `§4${BOSS_NAME[type]} впадает в бешенство!`);
             player.playSound("mob.enderdragon.growl");
           } else if (ratio <= 0.66 && phase < 2) {
             bossPhase.set(b.id, 2);
             b.triggerEvent("ln:phase2");
+            for (let i = 0; i < 14; i++) {
+              const a = (Math.PI * 2 * i) / 14;
+              try {
+                player.dimension.spawnParticle("ln:magic_fire", {
+                  x: b.location.x + Math.cos(a) * 1.4,
+                  y: b.location.y + 1.2,
+                  z: b.location.z + Math.sin(a) * 1.4,
+                });
+              } catch (err) { }
+            }
             tellNear(player.dimension, b.location, 40,
               `§c${BOSS_NAME[type]} переходит во вторую фазу.`);
             player.playSound("mob.warden.roar");

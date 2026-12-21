@@ -18,9 +18,12 @@
         "look_at_target": "animation.ln_npc.look_at_target",
         "hair": "animation.ln_npc.hair",
         "cloak": "animation.ln_npc.cloak",
+        "gesture": "animation.ln_npc.gesture",
+        "attack": "animation.ln_npc.attack",
         "blink": "animation.ln_npc.blink",
         "eyes": "animation.ln_npc.eyes",
-        "move": "controller.animation.ln_npc.move"
+        "move": "controller.animation.ln_npc.move",
+        "roar": "animation.ln_boss.roar"
       },
       "scripts": {
         "animate": [
@@ -29,7 +32,10 @@
           "hair",
           "blink",
           "eyes",
-          "cloak"
+          "cloak",
+          "gesture",
+          "attack",
+          "roar"
         ]
       },
       "render_controllers": [

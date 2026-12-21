@@ -92,9 +92,11 @@ def quad_assets(eid, dims, palette, detail, opts=None):
                     "idle": "animation.ln_quad.idle",
                     "walk": "animation.ln_quad.walk",
                     "look_at_target": "animation.ln_npc.look_at_target",
+                    "attack": "animation.ln_quad.attack",
+                    "roar": "animation.ln_boss.roar",
                     "move": "controller.animation.ln_quad.move",
                 },
-                "scripts": {"animate": ["look_at_target", "move"]},
+                "scripts": {"animate": ["look_at_target", "move", "attack", "roar"]},
                 "render_controllers": ["controller.render.ln_npc"],
                 "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
             },
@@ -153,6 +155,16 @@ def animations():
                     "head": {"rotation": {"0": [0, 0, 0], "2": [-4, 0, 0], "4": [0, 0, 0]}},
                     "rightWing": {"rotation": {"0": [0, 0, 18], "2": [0, 0, 26], "4": [0, 0, 18]}},
                     "leftWing": {"rotation": {"0": [0, 0, -18], "2": [0, 0, -26], "4": [0, 0, -18]}},
+                },
+            },
+            "animation.ln_quad.attack": {
+                "loop": True,
+                "animation_length": 0.7,
+                "bones": {
+                    "head": {"rotation": [
+                        "14 * query.is_delayed_attacking * math.sin(query.anim_time * 500)", 0, 0]},
+                    "body": {"rotation": [
+                        "-6 * query.is_delayed_attacking * math.sin(query.anim_time * 500)", 0, 0]},
                 },
             },
             "animation.ln_quad.walk": {

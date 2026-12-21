@@ -14,6 +14,14 @@
       "geometry": {
         "default": "geometry.ln_item_sword"
       },
+      "animations": {
+        "wield": "animation.ln_item.wield"
+      },
+      "scripts": {
+        "animate": [
+          "wield"
+        ]
+      },
       "render_controllers": [
         "controller.render.item_default"
       ]

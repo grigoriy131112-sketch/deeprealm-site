@@ -117,6 +117,8 @@ def attachable(item_id, model, palette):
                     "enchanted": "textures/misc/enchanted_item_glint",
                 },
                 "geometry": {"default": f"geometry.ln_item_{model}"},
+                "animations": {"wield": "animation.ln_item.wield"},
+                "scripts": {"animate": ["wield"]},
                 "render_controllers": ["controller.render.item_default"],
             },
         },
@@ -143,6 +145,20 @@ def main():
         attachable(iid, model, palette)
         written += 1
 
+    w(f"{RP}/animations/ln_item.animation.json", {
+        "format_version": "1.8.0",
+        "animations": {
+            "animation.ln_item.wield": {
+                "loop": True,
+                "animation_length": 3.0,
+                "bones": {
+                    "root": {"rotation": [
+                        "math.sin(query.anim_time * 120) * 1.5", 0,
+                        "math.sin(query.anim_time * 90) * 2"]},
+                },
+            },
+        },
+    })
     print(f"3d items: {written} attachables, {len(MODELS)} models")
 
 

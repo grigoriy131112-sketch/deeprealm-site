@@ -16,12 +16,16 @@
         "idle": "animation.ln_quad.idle",
         "walk": "animation.ln_quad.walk",
         "look_at_target": "animation.ln_npc.look_at_target",
+        "attack": "animation.ln_quad.attack",
+        "roar": "animation.ln_boss.roar",
         "move": "controller.animation.ln_quad.move"
       },
       "scripts": {
         "animate": [
           "look_at_target",
-          "move"
+          "move",
+          "attack",
+          "roar"
         ]
       },
       "render_controllers": [

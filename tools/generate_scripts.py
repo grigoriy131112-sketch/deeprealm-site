@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "BP")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 4, 0]
+VERSION = [1, 5, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -254,6 +254,28 @@ function castScroll(player, id) {
 
 /*__SPELL_TABLE__*/
 
+const SCHOOL_PARTICLE = {
+  "огонь": "ln:magic_fire", "лёд": "ln:magic_ice", "молния": "ln:magic_ice",
+  "свет": "ln:magic_holy", "некромантия": "ln:magic_arcane", "тьма": "ln:magic_arcane",
+  "аркана": "ln:magic_arcane", "природа": "ln:magic_holy", "яд": "ln:magic_arcane",
+};
+
+function castBurst(player, school, level) {
+  const dim = player.dimension;
+  const p = player.location;
+  const particle = SCHOOL_PARTICLE[school] || "ln:magic_arcane";
+  const count = 6 + level * 2;
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count;
+    try {
+      dim.spawnParticle(particle, {
+        x: p.x + Math.cos(a) * 0.9, y: p.y + 1.0, z: p.z + Math.sin(a) * 0.9,
+      });
+    } catch (err) { }
+  }
+  try { dim.spawnParticle(particle, { x: p.x, y: p.y + 1.2, z: p.z }); } catch (err) { }
+}
+
 function castSpell(player, id) {
   const entry = SPELL_SCROLLS[id];
   if (!entry) return;
@@ -261,6 +283,7 @@ function castSpell(player, id) {
   const level = entry[1];
   const school = entry[2];
   const power = 3 + level * 2;
+  castBurst(player, school, level);
   if (kind === "damage") {
     aoe(player, power, 4 + Math.min(6, level), level >= 3);
     player.playSound("mob.blaze.shoot");

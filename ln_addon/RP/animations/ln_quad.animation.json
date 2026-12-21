@@ -83,6 +83,26 @@
         }
       }
     },
+    "animation.ln_quad.attack": {
+      "loop": true,
+      "animation_length": 0.7,
+      "bones": {
+        "head": {
+          "rotation": [
+            "14 * query.is_delayed_attacking * math.sin(query.anim_time * 500)",
+            0,
+            0
+          ]
+        },
+        "body": {
+          "rotation": [
+            "-6 * query.is_delayed_attacking * math.sin(query.anim_time * 500)",
+            0,
+            0
+          ]
+        }
+      }
+    },
     "animation.ln_quad.walk": {
       "loop": true,
       "animation_length": 1.0,

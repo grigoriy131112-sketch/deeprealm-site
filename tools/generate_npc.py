@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 4, 0]
+VERSION = [1, 5, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -43,8 +43,8 @@ def manifests():
     w(os.path.join(BP, "manifest.json"), {
         "format_version": 2,
         "header": {
-            "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 1.4: все заклинания SRD, 539 существ, туман, рост по расам",
+            "name": "LEGENDS & NIGHTMARES",
+            "description": "Alpha 1.5: один мод — 334 заклинания, 341 существо, анимации всех",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -59,8 +59,8 @@ def manifests():
     w(os.path.join(RP, "manifest.json"), {
         "format_version": 2,
         "header": {
-            "name": "LEGENDS & NIGHTMARES — Ресурсы (Resource)",
-            "description": "Alpha 0.8: иконки и модели для всего бестиария SRD",
+            "name": "LEGENDS & NIGHTMARES",
+            "description": "Alpha 1.5: иконки, модели и анимации всего бестиария",
             "uuid": RP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -188,6 +188,11 @@ def hostile_entity(eid, health, speed, damage, loot, attack_range=16, families=N
             "events": {},
         },
     }
+
+
+BOSS_ANIMS = {
+    "roar": "animation.ln_boss.roar",
+}
 
 
 def boss_entity(eid, health, speed, damage, loot, name, box, enraged_damage,
@@ -860,6 +865,60 @@ def animations():
                     "leftArm": {"rotation": {"0": [26, 0, 0], "0.5": [-26, 0, 0], "1": [26, 0, 0]}},
                 },
             },
+            "animation.ln_npc.gesture": {
+                "loop": True,
+                "animation_length": 7.0,
+                "bones": {
+                    "rightArm": {"rotation": {
+                        "0": [0, 0, 2], "1.5": [-58, 0, 12], "2.2": [-48, 0, 10],
+                        "3.0": [0, 0, 2], "4.5": [-40, 0, 16], "5.2": [0, 0, 2],
+                        "7.0": [0, 0, 2],
+                    }},
+                    "leftArm": {"rotation": {
+                        "0": [0, 0, -2], "1.5": [-20, 0, -8], "3.0": [0, 0, -2],
+                        "4.5": [-30, 0, -12], "5.2": [0, 0, -2], "7.0": [0, 0, -2],
+                    }},
+                    "head": {"rotation": {
+                        "0": [0, 0, 0], "1.5": [-6, 8, 0], "2.6": [2, -6, 0],
+                        "4.5": [-4, 4, 0], "5.6": [0, 0, 0], "7.0": [0, 0, 0],
+                    }},
+                },
+            },
+            "animation.ln_npc.attack": {
+                "loop": True,
+                "animation_length": 0.6,
+                "bones": {
+                    "rightArm": {"rotation": [
+                        "-90 * query.is_delayed_attacking + 20 * query.is_delayed_attacking * math.sin(query.anim_time * 700)",
+                        0, 0]},
+                    "body": {"rotation": [
+                        "6 * query.is_delayed_attacking * math.sin(query.anim_time * 700)", 0, 0]},
+                },
+            },
+            "animation.ln_boss.roar": {
+                "loop": True,
+                "animation_length": 5.0,
+                "bones": {
+                    "body": {"scale": {
+                        "0": [1, 1, 1], "0.4": [1.06, 1.06, 1.06], "0.9": [1, 1, 1],
+                        "3.2": [1, 1, 1], "3.6": [1.05, 1.05, 1.05], "4.2": [1, 1, 1],
+                        "5.0": [1, 1, 1],
+                    }},
+                    "head": {"rotation": {
+                        "0": [0, 0, 0], "0.4": [-16, 0, 0], "0.9": [0, 0, 0],
+                        "3.2": [0, 0, 0], "3.6": [-12, 6, 0], "4.2": [0, 0, 0],
+                        "5.0": [0, 0, 0],
+                    }},
+                    "rightArm": {"rotation": {
+                        "0": [0, 0, 2], "0.4": [-30, 0, 26], "0.9": [0, 0, 2],
+                        "5.0": [0, 0, 2],
+                    }},
+                    "leftArm": {"rotation": {
+                        "0": [0, 0, -2], "0.4": [-30, 0, -26], "0.9": [0, 0, -2],
+                        "5.0": [0, 0, -2],
+                    }},
+                },
+            },
             "animation.ln_npc.hair": {
                 "loop": True,
                 "animation_length": 2.0,
@@ -963,11 +1022,14 @@ def client_entities():
                         "look_at_target": "animation.ln_npc.look_at_target",
                         "hair": "animation.ln_npc.hair",
                         "cloak": "animation.ln_npc.cloak",
+                        "gesture": "animation.ln_npc.gesture",
+                        "attack": "animation.ln_npc.attack",
                         "blink": "animation.ln_npc.blink",
                         "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak",
+                                      "gesture", "attack"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
@@ -988,16 +1050,32 @@ def client_entities():
                         "look_at_target": "animation.ln_npc.look_at_target",
                         "hair": "animation.ln_npc.hair",
                         "cloak": "animation.ln_npc.cloak",
+                        "gesture": "animation.ln_npc.gesture",
+                        "attack": "animation.ln_npc.attack",
                         "blink": "animation.ln_npc.blink",
                         "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak",
+                                      "gesture", "attack"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
             },
         })
+
+
+    for eid in ("demon_lord", "lich", "golem", "wyrm", "minotaur", "skeleton_knight"):
+        path = os.path.join(RP, "entity", f"{eid}.entity.json")
+        if not os.path.exists(path):
+            continue
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        desc = data["minecraft:client_entity"]["description"]
+        desc["animations"]["roar"] = "animation.ln_boss.roar"
+        if "roar" not in desc["scripts"]["animate"]:
+            desc["scripts"]["animate"].append("roar")
+        w(path, data)
 
 
 # --- humanoid skins ---------------------------------------------------------
