@@ -68,10 +68,11 @@
 
 ## LEGENDS & NIGHTMARES (Minecraft Bedrock RPG, add-on)
 
-- Alpha 1.0: 254 предмета, 263 рецепта, 94 сущности, 31 3D-attachable
-  (мечи/молоты/посохи/щиты), 13 таблиц торговли, 6 народов с поселениями.
-  Всё в одном .mcaddon (BP + RP + Scripts). Небо: sun.png/moon_phases.png.
-  Осталось: осады, туман/биомы, 3D-броня на теле, свои звуки. Исходники: `/workspace/project`; в GitHub —
+- Alpha 1.1: 254 предмета, 263 рецепта, 94 сущности, 31 3D-attachable,
+  13 таблиц торговли, 6 народов, живые NPC (волосы/зрачки/веки через кости
+  hair/eyes/eyelids), осады с выламыванием дерева, частицы (firefly/dust/ash/
+  spark), небо (sun/moon_phases). Всё в одном .mcaddon (BP+RP+Scripts).
+  Не сделано: 3D-броня на теле (нужен тест), туман/биомы, свои звуки. Исходники: `/workspace/project`; в GitHub —
   `grigoriy131112-sketch/deeprealm-site`, ветка `legends-and-nightmares`.
   Детали и команды — `LEGENDS_AND_NIGHTMARES.md` в этой папке.
 - Игра пользователя: Bedrock 26.45 (линейка 1.26.x). `minecraft:pushable`
