@@ -9,11 +9,13 @@ import json
 import os
 import shutil
 
+HERE = os.path.dirname(os.path.abspath(__file__))
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [0, 6, 0]
+VERSION = [0, 7, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -24,7 +26,7 @@ MANIFEST = {
     "format_version": 2,
     "header": {
         "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 0.6: уровни, классы, свитки, контракты, репутация, режим кошмара",
+        "description": "Alpha 0.7: уровни, классы, свитки, контракты, поселения, рейды, фазы боссов",
         "uuid": SERVER_UUID,
         "version": VERSION,
         "min_engine_version": [1, 21, 0],
@@ -50,6 +52,7 @@ MAIN_JS = r'''
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import "./settlement.js";
 
 const MOB_XP = {
   "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,
@@ -353,6 +356,9 @@ def main():
         f.write("\n")
     with open(os.path.join(SCRIPTS, "scripts", "main.js"), "w", encoding="utf-8") as f:
         f.write(MAIN_JS.lstrip())
+    extra = os.path.join(HERE, "js", "settlement.js")
+    if os.path.exists(extra):
+        shutil.copy(extra, os.path.join(SCRIPTS, "scripts", "settlement.js"))
     icon = os.path.join(BP, "pack_icon.png")
     if os.path.exists(icon):
         shutil.copy(icon, os.path.join(SCRIPTS, "pack_icon.png"))

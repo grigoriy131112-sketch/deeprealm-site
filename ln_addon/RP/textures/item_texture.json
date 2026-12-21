@@ -361,6 +361,12 @@
     },
     "ln_wyrm_spawn_egg": {
       "textures": "textures/items/wyrm_spawn_egg"
+    },
+    "ln_builder_spawn_egg": {
+      "textures": "textures/items/builder_spawn_egg"
+    },
+    "ln_captain_spawn_egg": {
+      "textures": "textures/items/captain_spawn_egg"
     }
   }
 }

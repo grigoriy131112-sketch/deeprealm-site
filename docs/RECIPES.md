@@ -1,6 +1,6 @@
 # Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **129**. Все рецепты доступны на верстаке.
+Всего рецептов: **131**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -448,4 +448,10 @@ adamantine_ingot . adamantine_ingot
 
 ### wyrm_spawn_egg → 1 шт.
 Бесформенный: dragon_scale + dragon_scale + ember_essence + ember_essence + coin + coin + coin + coin + coin
+
+### builder_spawn_egg → 1 шт.
+Бесформенный: reinforced_plank + reinforced_plank + stone_brick_bundle + coin + coin + coin + coin
+
+### captain_spawn_egg → 1 шт.
+Бесформенный: guard_insignia + iron_fittings + coin + coin + coin + coin + coin + coin + coin
 

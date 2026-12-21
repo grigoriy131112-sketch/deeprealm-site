@@ -1,6 +1,7 @@
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import "./settlement.js";
 
 const MOB_XP = {
   "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,

@@ -508,3 +508,17 @@ RECIPES += [
      ["dragon_scale", "dragon_scale", "ember_essence", "ember_essence",
       "coin", "coin", "coin", "coin", "coin"], 1),
 ]
+
+# --- Alpha 0.7: строитель и капитан стражи ---------------------------------
+SPAWN_EGGS += [
+    ("builder_spawn_egg", "Яйцо призыва: строитель", "Spawn Egg: Builder", ("#5a4a30", "#e0c090")),
+    ("captain_spawn_egg", "Яйцо призыва: капитан стражи", "Spawn Egg: Guard Captain", ("#1a1a26", "#e0b84a")),
+]
+
+RECIPES += [
+    ("builder_spawn_egg", "shapeless",
+     ["reinforced_plank", "reinforced_plank", "stone_brick_bundle",
+      "coin", "coin", "coin", "coin"], 1),
+    ("captain_spawn_egg", "shapeless",
+     ["guard_insignia", "iron_fittings", "coin", "coin", "coin", "coin", "coin", "coin", "coin"], 1),
+]

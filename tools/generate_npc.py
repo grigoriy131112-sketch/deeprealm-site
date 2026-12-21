@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [0, 6, 0]
+VERSION = [0, 7, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 0.6: бестиарий, оружие, профессии, торговля",
+            "description": "Alpha 0.7: поселения, рейды, диалоги, фазы боссов",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -60,7 +60,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ресурсы (Resource)",
-            "description": "Alpha 0.6: иконки, модели и скины бестиария",
+            "description": "Alpha 0.7: иконки, модели и скины бестиария и поселений",
             "uuid": RP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -202,9 +202,20 @@ def boss_entity(eid, health, speed, damage, loot, name, box, enraged_damage,
             "minecraft:attack": {"damage": enraged_damage},
             "minecraft:movement": {"value": enraged_speed},
         },
+        "ln:phase2": {
+            "minecraft:attack": {"damage": damage + 3},
+            "minecraft:movement": {"value": round(speed + 0.02, 3)},
+        },
+        "ln:phase3": {
+            "minecraft:attack": {"damage": damage + 6},
+            "minecraft:movement": {"value": round(speed + 0.04, 3)},
+            "minecraft:knockback_resistance": {"value": 1.0, "max": 1.0},
+        },
     }
     data["minecraft:entity"]["events"] = {
         "ln:enrage": {"add": {"component_groups": ["ln:enraged"]}},
+        "ln:phase2": {"add": {"component_groups": ["ln:phase2"]}},
+        "ln:phase3": {"add": {"component_groups": ["ln:phase3"]}},
     }
     return data
 
@@ -216,6 +227,8 @@ NPCS = [
     ("smith", 30, 0.24, "trading/ln_smith_trades.json", "Кузнец", True, True),
     ("alchemist", 24, 0.24, "trading/ln_alchemist_trades.json", "Алхимик", True, True),
     ("healer", 24, 0.24, "trading/ln_healer_trades.json", "Лекарь", True, True),
+    ("builder", 28, 0.24, "trading/ln_builder_trades.json", "Строитель", True, True),
+    ("captain", 55, 0.30, "trading/ln_captain_trades.json", "Капитан", True, False),
 ]
 
 MOBS = [
@@ -387,6 +400,35 @@ TRADES = {
             trade([("wyrm_hide", 1)], [("coin", 3)], 12, 2),
         ]}]},
     ],
+    "ln_builder_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 6)], [("reinforced_plank", 4)], 16, 2),
+            trade([("coin", 8)], [("stone_brick_bundle", 4)], 16, 2),
+            trade([("coin", 10)], [("wooden_gate_parts", 1)], 8, 3),
+            trade([("coin", 12)], [("stone_foundation", 2)], 8, 3),
+            trade([("coin", 18)], [("watchtower_lantern", 1)], 6, 4),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("monster_bone", 3)], [("coin", 1)], 24, 1),
+            trade([("reinforced_plank", 2)], [("coin", 1)], 24, 1),
+            trade([("stone_brick_bundle", 2)], [("coin", 1)], 24, 1),
+        ]}]},
+    ],
+    "ln_captain_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 12)], [("guard_insignia", 1)], 12, 3),
+            trade([("coin", 18)], [("guard_shield_core", 1)], 8, 4),
+            trade([("coin", 24)], [("barricade_kit", 1)], 6, 4),
+            trade([("coin", 30)], [("defense_parts", 1)], 6, 5),
+            trade([("coin", 40)], [("banner_cloth", 2)], 6, 5),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("vampire_fang", 1)], [("coin", 8)], 12, 3),
+            trade([("knight_bone", 1)], [("coin", 6)], 12, 3),
+            trade([("demon_ichor", 1)], [("coin", 6)], 8, 3),
+            trade([("coin", 60)], [("warden_badge", 1)], 2, 8),
+        ]}]},
+    ],
 }
 
 
@@ -414,6 +456,10 @@ def loot():
         "ln_smith": [[item("coin", 1, 3)], chance("iron_fittings", 3)],
         "ln_alchemist": [[item("coin", 1, 3)], chance("alchemical_reagent", 3)],
         "ln_healer": [[item("coin", 1, 3)], chance("healers_satchel", 2)],
+        "ln_builder": [[item("coin", 1, 3)], chance("reinforced_plank", 4),
+                       chance("stone_brick_bundle", 3)],
+        "ln_captain": [[item("coin", 2, 5)], chance("guard_insignia", 4),
+                       chance("coin", 2, 3)],
         "ln_skeleton_knight": [[item("knight_bone", 1, 2)], [item("coin", 1, 3)],
                                chance("iron_fittings", 4, 6)],
         "ln_shadow_hunter": [[item("shadow_fragment", 1, 1)], [item("coin", 1, 2)]],
@@ -747,7 +793,7 @@ def client_entities():
     humanoid = [
         "trader", "guard", "guild_master", "smith", "alchemist", "healer",
         "skeleton_knight", "shadow_hunter", "lich", "vampire", "werewolf",
-        "wraith", "minotaur", "demon", "fey", "demon_lord",
+        "wraith", "minotaur", "demon", "fey", "demon_lord", "builder", "captain",
     ]
     for eid in humanoid:
         w(os.path.join(RP, "entity", f"{eid}.entity.json"), {
@@ -829,6 +875,10 @@ SKIN_STYLES = {
                 pants="#a0e0c0", boots="#5a2a48", eyes="#205040"),
     "demon_lord": dict(skin="#c03030", hair="#200404", top="#400808", trim="#ffb040",
                        pants="#300606", boots="#100202", eyes="#ff8020", horned=True),
+    "builder": dict(skin="#c99a6a", hair="#3a2a18", top="#8a6a3a", trim="#e0c090",
+                    pants="#5a4a30", boots="#3a2a18", eyes="#2a2a33", apron=True),
+    "captain": dict(skin="#c99a6a", hair="#8a8a92", top="#2a3a5a", trim="#e0b84a",
+                    pants="#2a3050", boots="#1a1a26", eyes="#2a2a33"),
 }
 
 

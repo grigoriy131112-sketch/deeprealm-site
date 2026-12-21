@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-    "description": "Alpha 0.6: бестиарий, оружие, профессии, торговля",
+    "description": "Alpha 0.7: поселения, рейды, диалоги, фазы боссов",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101",
     "version": [
       0,
-      6,
+      7,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102",
       "version": [
         0,
-        6,
+        7,
         0
       ]
     }
@@ -31,7 +31,7 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
       "version": [
         0,
-        6,
+        7,
         0
       ]
     }

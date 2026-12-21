@@ -1,0 +1,357 @@
+// LEGENDS & NIGHTMARES - Alpha 0.7: settlements, raids, builders, patrols,
+// NPC dialogue and boss phases. Loaded from main.js as a side-effect module.
+import { world, system } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+
+const NPC_IDS = [
+  "ln:trader", "ln:guard", "ln:guild_master", "ln:smith", "ln:alchemist",
+  "ln:healer", "ln:builder", "ln:captain"
+];
+
+const NPC_TITLES = {
+  "ln:trader": "Странствующий торговец",
+  "ln:guard": "Стражник",
+  "ln:guild_master": "Мастер гильдии",
+  "ln:smith": "Кузнец",
+  "ln:alchemist": "Алхимик",
+  "ln:healer": "Лекарь",
+  "ln:builder": "Строитель",
+  "ln:captain": "Капитан стражи"
+};
+
+const NPC_LINES = [
+  "Дороги нынче неспокойные. Держите меч под рукой.",
+  "Слыхал, в подземельях видели кости в доспехах.",
+  "Гильдия платит за головы чудовищ. Загляните к мастеру.",
+  "Ночью лучше не выходить за частокол.",
+  "Кузнец говорит, мифрил опять подорожал.",
+  "Говорят, лич вернулся в свои катакомбы.",
+  "Хороший клинок стоит монет, но жизнь дороже.",
+  "Раньше на этом месте была деревня. Теперь пепел.",
+  "Слышал вой в холмах. Оборотень, не иначе.",
+  "Строители латают стену, но рук не хватает."
+];
+
+const BOSS_TYPES = ["ln:lich", "ln:golem", "ln:demon_lord", "ln:wyrm"];
+const BOSS_NAME = {
+  "ln:lich": "Древний лич",
+  "ln:golem": "Пепельный голем",
+  "ln:demon_lord": "Владыка Бездны",
+  "ln:wyrm": "Пепельный Вирм"
+};
+
+const BUILD_PLAN = [];
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  BUILD_PLAN.push({ x: Math.cos(a) * 8, y: 0, z: Math.sin(a) * 8, block: "minecraft:oak_fence" });
+}
+for (const c of [[8, 8], [-8, 8], [8, -8], [-8, -8]]) {
+  BUILD_PLAN.push({ x: c[0], y: 1, z: c[1], block: "minecraft:lantern" });
+}
+
+const settlements = [];
+const patrols = [];
+const bossPhase = new Map();
+let loaded = false;
+
+function loadSettlements() {
+  if (loaded) return;
+  loaded = true;
+  try {
+    const raw = world.getDynamicProperty("ln:settlements");
+    if (typeof raw === "string" && raw.length > 1) {
+      for (const s of JSON.parse(raw)) settlements.push(s);
+    }
+  } catch (err) { }
+}
+
+function saveSettlements() {
+  try {
+    world.setDynamicProperty("ln:settlements", JSON.stringify(settlements.slice(0, 24)));
+  } catch (err) { }
+}
+
+function nearestSettlement(loc, maxDist) {
+  let best;
+  let bestD = maxDist * maxDist;
+  for (const s of settlements) {
+    const dx = s.x - loc.x;
+    const dz = s.z - loc.z;
+    const d = dx * dx + dz * dz;
+    if (d < bestD) { bestD = d; best = s; }
+  }
+  return best;
+}
+
+function tellNear(dim, loc, radius, text) {
+  for (const p of world.getAllPlayers()) {
+    if (p.dimension.id !== dim.id) continue;
+    const dx = p.location.x - loc.x;
+    const dz = p.location.z - loc.z;
+    if (dx * dx + dz * dz <= radius * radius) p.sendMessage(text);
+  }
+}
+
+function playerNear(dim, loc, radius) {
+  for (const p of world.getAllPlayers()) {
+    if (p.dimension.id !== dim.id) continue;
+    const dx = p.location.x - loc.x;
+    const dz = p.location.z - loc.z;
+    if (dx * dx + dz * dz <= radius * radius) return p;
+  }
+  return undefined;
+}
+
+function discoverSettlements() {
+  loadSettlements();
+  for (const player of world.getAllPlayers()) {
+    try {
+      const villagers = player.dimension.getEntities({
+        location: player.location, maxDistance: 48, type: "minecraft:villager_v2"
+      });
+      if (villagers.length < 3) continue;
+      let sx = 0, sy = 0, sz = 0;
+      for (const v of villagers) { sx += v.location.x; sy += v.location.y; sz += v.location.z; }
+      const center = { x: sx / villagers.length, y: sy / villagers.length, z: sz / villagers.length };
+      const known = nearestSettlement(center, 40);
+      if (known) {
+        known.p = Math.min(100, (known.p || 0) + 1);
+        known.pop = villagers.length;
+      } else if (settlements.length < 12) {
+        settlements.push({ x: center.x, y: center.y, z: center.z, p: 5, pop: villagers.length, raid: 0, site: 0 });
+        saveSettlements();
+        tellNear(player.dimension, center, 64, "§6Новое поселение взято под опеку гильдии.");
+      }
+    } catch (err) { }
+  }
+}
+
+function maintainGuards() {
+  for (const player of world.getAllPlayers()) {
+    const s = nearestSettlement(player.location, 80);
+    if (!s) continue;
+    try {
+      const guards = player.dimension.getEntities({
+        location: { x: s.x, y: s.y, z: s.z }, maxDistance: 28, type: "ln:guard"
+      });
+      if (guards.length >= 3) continue;
+      const angle = Math.random() * Math.PI * 2;
+      player.dimension.spawnEntity("ln:guard", {
+        x: s.x + Math.cos(angle) * 8, y: s.y + 1, z: s.z + Math.sin(angle) * 8
+      });
+    } catch (err) { }
+  }
+}
+
+function startRaid() {
+  const now = system.currentTick;
+  for (const s of settlements) {
+    if (now - (s.raid || 0) < 6000) continue;
+    const watcher = playerNear({ id: "minecraft:overworld" }, s, 60);
+    if (!watcher) continue;
+    s.raid = now;
+    const count = Math.min(6, 2 + Math.floor((s.p || 0) / 20));
+    const pool = (s.p || 0) > 40
+      ? ["ln:skeleton_knight", "ln:werewolf", "ln:demon"]
+      : ["ln:skeleton_knight", "ln:shadow_hunter"];
+    let spawned = 0;
+    for (let i = 0; i < count; i++) {
+      try {
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 22 + Math.random() * 8;
+        watcher.dimension.spawnEntity(pool[i % pool.length], {
+          x: s.x + Math.cos(angle) * dist, y: s.y + 1, z: s.z + Math.sin(angle) * dist
+        });
+        spawned += 1;
+      } catch (err) { }
+    }
+    if (spawned > 0) {
+      tellNear(watcher.dimension, s, 70,
+        `§4Рейд! §rНа поселение идут чудовища (${spawned}). Защитите жителей.`);
+      watcher.playSound("mob.raid.horn");
+      saveSettlements();
+    }
+  }
+}
+
+function startBuild(s) {
+  if (s.site) return;
+  s.site = 1;
+  saveSettlements();
+  const watcher = playerNear({ id: "minecraft:overworld" }, s, 64);
+  if (watcher) {
+    watcher.sendMessage("§6Строители начали укреплять поселение: частокол и фонари.");
+  }
+}
+
+function runBuilder(s) {
+  const watcher = playerNear({ id: "minecraft:overworld" }, s, 64);
+  if (!watcher) return;
+  if ((s.p || 0) < 10) return;
+  const step = BUILD_PLAN[s.site - 1];
+  if (!step) { s.site = 0; saveSettlements(); return; }
+  const dim = watcher.dimension;
+  const pos = {
+    x: Math.floor(s.x + step.x), y: Math.floor(s.y + step.y), z: Math.floor(s.z + step.z)
+  };
+  try {
+    const block = dim.getBlock(pos);
+    if (block && block.typeId === "minecraft:air") {
+      block.setType(step.block);
+      dim.spawnParticle("minecraft:basic_crit_particle",
+        { x: pos.x + 0.5, y: pos.y + 1, z: pos.z + 0.5 });
+    }
+  } catch (err) { }
+  s.site += 1;
+  if (s.site > BUILD_PLAN.length) s.site = 0;
+  saveSettlements();
+}
+
+function dispatchPatrol() {
+  if (settlements.length < 2) return;
+  const from = settlements[0];
+  const to = settlements[1];
+  const starter = world.getAllPlayers()[0];
+  if (!starter) return;
+  const dim = starter.dimension;
+  const dx = to.x - from.x;
+  const dz = to.z - from.z;
+  const len = Math.sqrt(dx * dx + dz * dz);
+  if (len < 24 || len > 400) return;
+  const stepX = dx / len;
+  const stepZ = dz / len;
+  let sent = 0;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const e = dim.spawnEntity("ln:guard", {
+        x: from.x + stepX * 4 + i, y: from.y + 1, z: from.z + stepZ * 4 + i
+      });
+      patrols.push({ entity: e, target: to, stepX, stepZ, left: Math.floor(len) });
+      sent += 1;
+    } catch (err) { }
+  }
+  if (sent > 0) {
+    tellNear(dim, from, 70, "§6Патруль вышел из поселения на помощь соседям.");
+  }
+}
+
+function marchPatrols() {
+  for (let i = patrols.length - 1; i >= 0; i--) {
+    const p = patrols[i];
+    try {
+      if (p.left <= 0) {
+        p.target.p = Math.min(100, (p.target.p || 0) + 5);
+        saveSettlements();
+        patrols.splice(i, 1);
+        continue;
+      }
+      const loc = p.entity.location;
+      p.entity.teleport({ x: loc.x + p.stepX, y: loc.y, z: loc.z + p.stepZ });
+      p.left -= 1;
+    } catch (err) {
+      patrols.splice(i, 1);
+    }
+  }
+}
+
+function bossPhases() {
+  for (const player of world.getAllPlayers()) {
+    for (const type of BOSS_TYPES) {
+      let bosses = [];
+      try { bosses = player.dimension.getEntities({ type }); } catch (err) { continue; }
+      for (const b of bosses) {
+        try {
+          const hp = b.getComponent("minecraft:health");
+          if (!hp || !hp.effectiveMax) continue;
+          const ratio = hp.currentValue / hp.effectiveMax;
+          const phase = bossPhase.get(b.id) || 1;
+          if (ratio <= 0.33 && phase < 3) {
+            bossPhase.set(b.id, 3);
+            b.triggerEvent("ln:phase3");
+            try { b.addEffect("speed", 400, { amplifier: 0 }); } catch (err) { }
+            tellNear(player.dimension, b.location, 40,
+              `§4${BOSS_NAME[type]} впадает в бешенство!`);
+            player.playSound("mob.enderdragon.growl");
+          } else if (ratio <= 0.66 && phase < 2) {
+            bossPhase.set(b.id, 2);
+            b.triggerEvent("ln:phase2");
+            tellNear(player.dimension, b.location, 40,
+              `§c${BOSS_NAME[type]} переходит во вторую фазу.`);
+            player.playSound("mob.warden.roar");
+          }
+        } catch (err) { }
+      }
+    }
+  }
+}
+
+function dialogue(player, entity) {
+  const title = NPC_TITLES[entity.typeId] || "Житель";
+  const line = NPC_LINES[Math.floor(Math.random() * NPC_LINES.length)];
+  let honor = 0;
+  try {
+    const v = player.getDynamicProperty("ln:honor");
+    if (typeof v === "number") honor = v;
+  } catch (err) { }
+  const greet = honor >= 20
+    ? "§6Вас здесь знают и уважают."
+    : honor > 0 ? "§7Вас уже приметили." : "§7Вы здесь новичок.";
+
+  new ActionFormData()
+    .title(title)
+    .body(`${greet}\n\n§f«${line}»`)
+    .button("О поселении")
+    .button("Слух о землях")
+    .button("Закрыть")
+    .show(player)
+    .then((res) => {
+      if (res.canceled) return;
+      if (res.selection === 0) {
+        const s = nearestSettlement(entity.location, 80);
+        const text = s
+          ? `§6Поселение§r\nПроцветание: ${s.p || 0}/100\nЖителей рядом: ${s.pop || "?"}\n` +
+            `Стройка: ${s.site ? "идёт" : "не начата"}\nРейд: ${s.raid ? "был" : "не было"}`
+          : "§7Поблизости нет поселений под опекой гильдии.";
+        new ActionFormData().title(title).body(text).button("Понятно").show(player);
+        return;
+      }
+      if (res.selection === 1) {
+        const rumor = NPC_LINES[Math.floor(Math.random() * NPC_LINES.length)];
+        new ActionFormData().title("Слухи").body(`§f«${rumor}»`).button("Спасибо").show(player);
+      }
+    });
+}
+
+world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
+  const player = ev.player;
+  const target = ev.target;
+  if (!player || !target) return;
+  if (NPC_IDS.indexOf(target.typeId) < 0) return;
+  system.run(() => {
+    try { dialogue(player, target); } catch (err) { }
+  });
+});
+
+system.runInterval(() => {
+  try { discoverSettlements(); } catch (err) { }
+  try { bossPhases(); } catch (err) { }
+}, 200);
+
+system.runInterval(() => {
+  try { maintainGuards(); } catch (err) { }
+  try { startRaid(); } catch (err) { }
+}, 400);
+
+system.runInterval(() => {
+  for (const s of settlements) {
+    try {
+      if (s.site) runBuilder(s);
+      else if ((s.p || 0) >= 10 && Math.random() < 0.3) startBuild(s);
+    } catch (err) { }
+  }
+}, 100);
+
+system.runInterval(() => {
+  try { marchPatrols(); } catch (err) { }
+  if (Math.random() < 0.02) { try { dispatchPatrol(); } catch (err) { } }
+}, 300);

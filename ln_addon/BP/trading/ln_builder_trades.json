@@ -1,0 +1,150 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:reinforced_plank",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:stone_brick_bundle",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:wooden_gate_parts",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:stone_foundation",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 18
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:watchtower_lantern",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 3
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:reinforced_plank",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:stone_brick_bundle",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
