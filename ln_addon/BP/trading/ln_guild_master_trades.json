@@ -221,6 +221,134 @@
               ],
               "max_uses": 12,
               "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:vampire_fang",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:werewolf_pelt",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:wraith_veil",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "max_uses": 10,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:minotaur_horn",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:demon_horn",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 14
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:basilisk_eye",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 16
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:griffin_talon",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 7
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:wyrm_heart",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 30
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 6
             }
           ]
         }

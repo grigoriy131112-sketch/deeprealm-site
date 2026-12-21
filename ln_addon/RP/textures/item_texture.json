@@ -254,6 +254,51 @@
     "ln_arcane_boots": {
       "textures": "textures/items/arcane_boots"
     },
+    "ln_griffin_talon": {
+      "textures": "textures/items/griffin_talon"
+    },
+    "ln_basilisk_eye": {
+      "textures": "textures/items/basilisk_eye"
+    },
+    "ln_vampire_fang": {
+      "textures": "textures/items/vampire_fang"
+    },
+    "ln_werewolf_pelt": {
+      "textures": "textures/items/werewolf_pelt"
+    },
+    "ln_wraith_veil": {
+      "textures": "textures/items/wraith_veil"
+    },
+    "ln_demon_horn": {
+      "textures": "textures/items/demon_horn"
+    },
+    "ln_wyrm_heart": {
+      "textures": "textures/items/wyrm_heart"
+    },
+    "ln_minotaur_horn": {
+      "textures": "textures/items/minotaur_horn"
+    },
+    "ln_scroll_fire": {
+      "textures": "textures/items/scroll_fire"
+    },
+    "ln_scroll_frost": {
+      "textures": "textures/items/scroll_frost"
+    },
+    "ln_scroll_heal": {
+      "textures": "textures/items/scroll_heal"
+    },
+    "ln_demon_blade": {
+      "textures": "textures/items/demon_blade"
+    },
+    "ln_wyrm_glaive": {
+      "textures": "textures/items/wyrm_glaive"
+    },
+    "ln_codex": {
+      "textures": "textures/items/codex"
+    },
+    "ln_horror_talisman": {
+      "textures": "textures/items/horror_talisman"
+    },
     "ln_trader_spawn_egg": {
       "textures": "textures/items/trader_spawn_egg"
     },
@@ -286,6 +331,36 @@
     },
     "ln_golem_spawn_egg": {
       "textures": "textures/items/golem_spawn_egg"
+    },
+    "ln_griffin_spawn_egg": {
+      "textures": "textures/items/griffin_spawn_egg"
+    },
+    "ln_basilisk_spawn_egg": {
+      "textures": "textures/items/basilisk_spawn_egg"
+    },
+    "ln_vampire_spawn_egg": {
+      "textures": "textures/items/vampire_spawn_egg"
+    },
+    "ln_werewolf_spawn_egg": {
+      "textures": "textures/items/werewolf_spawn_egg"
+    },
+    "ln_wraith_spawn_egg": {
+      "textures": "textures/items/wraith_spawn_egg"
+    },
+    "ln_minotaur_spawn_egg": {
+      "textures": "textures/items/minotaur_spawn_egg"
+    },
+    "ln_demon_spawn_egg": {
+      "textures": "textures/items/demon_spawn_egg"
+    },
+    "ln_fey_spawn_egg": {
+      "textures": "textures/items/fey_spawn_egg"
+    },
+    "ln_demon_lord_spawn_egg": {
+      "textures": "textures/items/demon_lord_spawn_egg"
+    },
+    "ln_wyrm_spawn_egg": {
+      "textures": "textures/items/wyrm_spawn_egg"
     }
   }
 }

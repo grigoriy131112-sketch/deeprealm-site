@@ -56,6 +56,14 @@
 | 1× lich_crown | 60× coin | 4 |
 | 1× golem_core | 45× coin | 4 |
 | 2× mimic_tooth | 10× coin | 12 |
+| 1× vampire_fang | 8× coin | 12 |
+| 1× werewolf_pelt | 6× coin | 12 |
+| 1× wraith_veil | 10× coin | 10 |
+| 1× minotaur_horn | 12× coin | 8 |
+| 1× demon_horn | 14× coin | 8 |
+| 1× basilisk_eye | 16× coin | 6 |
+| 1× griffin_talon | 7× coin | 12 |
+| 1× wyrm_heart | 30× coin | 4 |
 
 ## Кузнец
 

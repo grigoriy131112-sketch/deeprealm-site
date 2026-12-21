@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_codex"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:book"
+      },
+      {
+        "item": "minecraft:paper"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:guild_archive_page"
+      }
+    ],
+    "result": {
+      "item": "ln:codex",
+      "count": 1
+    }
+  }
+}

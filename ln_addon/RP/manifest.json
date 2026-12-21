@@ -2,12 +2,12 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Ресурсы (Resource)",
-    "description": "Alpha 0.5: иконки, модели и скины NPC, монстров и боссов",
+    "description": "Alpha 0.6: иконки, модели и скины бестиария",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
     "version": [
       0,
-      5,
-      1
+      6,
+      0
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,8 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1202",
       "version": [
         0,
-        5,
-        1
+        6,
+        0
       ]
     }
   ],

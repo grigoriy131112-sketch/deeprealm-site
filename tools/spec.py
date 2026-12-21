@@ -402,3 +402,109 @@ RECIPES += [
      ["stone_foundation", "stone_foundation", "ember_essence", "ember_essence",
       "coin", "coin", "coin", "coin", "coin"], 1),
 ]
+
+# --- Alpha 0.6: бестиарий, свитки, легендарное оружие ----------------------
+PALETTES.update({
+    "minotaur": ("#8a5a34", "#b07a4a", "#3f2412", "#d8a878"),
+    "wyrm": ("#5a2a24", "#8a4034", "#2a100c", "#c87060"),
+    "wraith": ("#8a94b0", "#b8c4e0", "#3a4260", "#e0e8ff"),
+    "fey": ("#d07ab0", "#f0a8d8", "#5a2a48", "#ffe0f4"),
+})
+
+ITEMS += [
+    # трофеи бестиария
+    ("griffin_talon", "Коготь грифона", "Griffin Talon", "fang", "griffin"),
+    ("basilisk_eye", "Око василиска", "Basilisk Eye", "gem", "basilisk"),
+    ("vampire_fang", "Клык вампира", "Vampire Fang", "fang", "vampire"),
+    ("werewolf_pelt", "Шкура оборотня", "Werewolf Pelt", "hide", "hide"),
+    ("wraith_veil", "Покров призрака", "Wraith Veil", "cloth", "wraith"),
+    ("demon_horn", "Рог демона", "Demon Horn", "fang", "demon"),
+    ("wyrm_heart", "Сердце вирма", "Wyrm Heart", "orb", "ember"),
+    ("minotaur_horn", "Рог минотавра", "Minotaur Horn", "fang", "minotaur"),
+    # свитки заклинаний (работают через скриптовое ядро)
+    ("scroll_fire", "Свиток огненного копья", "Scroll of Fire Lance", "scroll", "ember"),
+    ("scroll_frost", "Свиток ледяных осколков", "Scroll of Ice Shards", "scroll", "frost"),
+    ("scroll_heal", "Свиток исцеления", "Scroll of Healing", "scroll", "holy"),
+    # легендарное оружие
+    ("demon_blade", "Клинок Бездны", "Abyss Blade", "sword", "demon"),
+    ("wyrm_glaive", "Глефа Вирма", "Wyrm Glaive", "warhammer", "wyrm"),
+    # инструменты скриптового ядра
+    ("codex", "Кодекс приключенца", "Adventurer's Codex", "book", "arcane"),
+    ("horror_talisman", "Талисман кошмара", "Nightmare Talisman", "orb", "shadow"),
+]
+
+SPAWN_EGGS += [
+    ("griffin_spawn_egg", "Яйцо призыва: грифон", "Spawn Egg: Griffin", ("#6a4a20", "#f0d090")),
+    ("basilisk_spawn_egg", "Яйцо призыва: василиск", "Spawn Egg: Basilisk", ("#1f4a28", "#7fc088")),
+    ("vampire_spawn_egg", "Яйцо призыва: вампир", "Spawn Egg: Vampire", ("#3a0a10", "#c04a5a")),
+    ("werewolf_spawn_egg", "Яйцо призыва: оборотень", "Spawn Egg: Werewolf", ("#2a2018", "#8a6a4a")),
+    ("wraith_spawn_egg", "Яйцо призыва: призрак", "Spawn Egg: Wraith", ("#3a4260", "#b8c4e0")),
+    ("minotaur_spawn_egg", "Яйцо призыва: минотавр", "Spawn Egg: Minotaur", ("#3f2412", "#b07a4a")),
+    ("demon_spawn_egg", "Яйцо призыва: демон", "Spawn Egg: Demon", ("#400808", "#d04040")),
+    ("fey_spawn_egg", "Яйцо призыва: фея", "Spawn Egg: Fey", ("#5a2a48", "#f0a8d8")),
+    ("demon_lord_spawn_egg", "Яйцо призыва: Владыка Бездны", "Spawn Egg: Abyss Lord", ("#200404", "#ff6050")),
+    ("wyrm_spawn_egg", "Яйцо призыва: Пепельный Вирм", "Spawn Egg: Ash Wyrm", ("#2a100c", "#c87060")),
+]
+
+EXTRA_COMPONENTS.update({
+    "demon_blade": {
+        "minecraft:damage": 13, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 2200},
+        "minecraft:hand_equipped": True, "minecraft:glint": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 20},
+    },
+    "wyrm_glaive": {
+        "minecraft:damage": 12, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 1800},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 16},
+    },
+    "codex": {"minecraft:max_stack_size": 1, "minecraft:glint": True},
+    "horror_talisman": {"minecraft:max_stack_size": 1},
+})
+for _sid in ("scroll_fire", "scroll_frost", "scroll_heal"):
+    EXTRA_COMPONENTS[_sid] = {"minecraft:max_stack_size": 16}
+
+RECIPES += [
+    # свитки
+    ("scroll_fire", "shapeless",
+     [V + "paper", V + "paper", "ember_essence", "arcane_dust"], 1),
+    ("scroll_frost", "shapeless",
+     [V + "paper", V + "paper", "frost_crystal", "arcane_dust"], 1),
+    ("scroll_heal", "shapeless",
+     [V + "paper", V + "paper", "holy_essence", "arcane_dust"], 1),
+    # легендарное оружие
+    ("demon_blade", "shapeless",
+     ["demon_horn", "demon_horn", "adamantine_ingot", "ebony_ingot", "demon_ichor"], 1),
+    ("wyrm_glaive", "shapeless",
+     ["wyrm_heart", "adamantine_ingot", "adamantine_ingot", "ebony_ingot"], 1),
+    # кодекс и талисман
+    ("codex", "shapeless",
+     [V + "book", V + "paper", "arcane_dust", "arcane_dust", "guild_archive_page"], 1),
+    ("horror_talisman", "shapeless",
+     ["shadow_essence", "shadow_essence", "monster_bone", "rune_shard"], 1),
+    # яйца бестиария
+    ("griffin_spawn_egg", "shapeless",
+     ["griffin_feather", "griffin_feather", "monster_bone", "coin", "coin", "coin", "coin"], 1),
+    ("basilisk_spawn_egg", "shapeless",
+     ["basilisk_scale", "basilisk_scale", "monster_bone", "coin", "coin", "coin", "coin"], 1),
+    ("vampire_spawn_egg", "shapeless",
+     ["vampire_dust", "vampire_dust", "monster_bone", "coin", "coin", "coin", "coin"], 1),
+    ("werewolf_spawn_egg", "shapeless",
+     ["wyrm_hide", "monster_bone", "monster_bone", "coin", "coin", "coin", "coin"], 1),
+    ("wraith_spawn_egg", "shapeless",
+     ["shadow_essence", "shadow_fragment", "monster_bone", "coin", "coin", "coin"], 1),
+    ("minotaur_spawn_egg", "shapeless",
+     ["monster_bone", "monster_bone", "monster_bone", V + "leather",
+      "coin", "coin", "coin"], 1),
+    ("demon_spawn_egg", "shapeless",
+     ["demon_ichor", "demon_ichor", "ember_essence", "coin", "coin", "coin", "coin"], 1),
+    ("fey_spawn_egg", "shapeless",
+     ["arcane_dust", "moonstone", V + "poppy", "coin", "coin"], 1),
+    ("demon_lord_spawn_egg", "shapeless",
+     ["demon_horn", "demon_ichor", "ember_essence", "ember_essence",
+      "coin", "coin", "coin", "coin", "coin"], 1),
+    ("wyrm_spawn_egg", "shapeless",
+     ["dragon_scale", "dragon_scale", "ember_essence", "ember_essence",
+      "coin", "coin", "coin", "coin", "coin"], 1),
+]

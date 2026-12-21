@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_wyrm_glaive"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:wyrm_heart"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:ebony_ingot"
+      }
+    ],
+    "result": {
+      "item": "ln:wyrm_glaive",
+      "count": 1
+    }
+  }
+}

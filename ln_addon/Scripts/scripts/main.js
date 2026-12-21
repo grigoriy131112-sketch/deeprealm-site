@@ -1,0 +1,296 @@
+// LEGENDS & NIGHTMARES - Alpha 0.6 script core
+import { world, system, ItemStack } from "@minecraft/server";
+import { ActionFormData } from "@minecraft/server-ui";
+
+const MOB_XP = {
+  "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,
+  "ln:vampire": 30, "ln:werewolf": 35, "ln:wraith": 25, "ln:minotaur": 45,
+  "ln:demon": 45, "ln:fey": 15, "ln:griffin": 50, "ln:basilisk": 55,
+  "ln:lich": 150, "ln:golem": 250, "ln:demon_lord": 300, "ln:wyrm": 400
+};
+
+const CLASSES = [
+  { id: "warrior", name: "Воин", hint: "Сила и стойкость", effect: "strength" },
+  { id: "mage", name: "Маг", hint: "Сила свитков и регенерация", effect: "regeneration" },
+  { id: "rogue", name: "Разбойник", hint: "Скорость и прыгучесть", effect: "speed" },
+  { id: "paladin", name: "Паладин", hint: "Сопротивление урону", effect: "resistance" },
+  { id: "necromancer", name: "Некромант", hint: "Ночное зрение и тьма", effect: "night_vision" },
+  { id: "druid", name: "Друид", hint: "Регенерация в пути", effect: "regeneration" }
+];
+
+const CLASS_NAME = {};
+for (const c of CLASSES) CLASS_NAME[c.id] = c.name;
+
+function num(player, key, fallback) {
+  const v = player.getDynamicProperty(key);
+  return typeof v === "number" ? v : fallback;
+}
+
+function setNum(player, key, value) {
+  player.setDynamicProperty(key, Math.round(value));
+}
+
+function needFor(level) {
+  return 80 + level * 40;
+}
+
+function bar(player) {
+  const level = num(player, "ln:level", 1);
+  const xp = num(player, "ln:xp", 0);
+  const need = needFor(level);
+  const cls = player.getDynamicProperty("ln:class") || "нет";
+  player.onScreenDisplay.setActionBar(
+    `§6Lv ${level}§r §7${xp}/${need} XP§r  §b${CLASS_NAME[cls] || "Путь не выбран"}§r`
+  );
+}
+
+function addXp(player, amount) {
+  let level = num(player, "ln:level", 1);
+  let xp = num(player, "ln:xp", 0) + amount;
+  let need = needFor(level);
+  let leveled = 0;
+  while (xp >= need && level < 100) {
+    xp -= need;
+    level += 1;
+    leveled += 1;
+    need = needFor(level);
+  }
+  setNum(player, "ln:level", level);
+  setNum(player, "ln:xp", xp);
+  if (leveled > 0) {
+    player.onScreenDisplay.setTitle(`§6Уровень ${level}`, {
+      subtitle: "§7Сила растёт", fadeInDuration: 5, stayDuration: 40, fadeOutDuration: 10
+    });
+    player.playSound("random.levelup");
+    player.addEffect("absorption", 200, { amplifier: 0, showParticles: true });
+  }
+  bar(player);
+}
+
+function classEffect(player) {
+  const cls = player.getDynamicProperty("ln:class");
+  if (!cls) return;
+  const def = CLASSES.find((c) => c.id === cls);
+  if (!def) return;
+  const level = num(player, "ln:level", 1);
+  const amp = level >= 50 ? 1 : 0;
+  try {
+    player.addEffect(def.effect, 140, { amplifier: amp, showParticles: false });
+  } catch (err) {
+    // effect id missing on this engine version - ignore
+  }
+}
+
+function closePlayer(player) {
+  return num(player, "ln:level", 1);
+}
+
+function menu(player) {
+  const level = num(player, "ln:level", 1);
+  const xp = num(player, "ln:xp", 0);
+  const cls = player.getDynamicProperty("ln:class") || "";
+  const honor = num(player, "ln:honor", 0);
+  const quest = player.getDynamicProperty("ln:quest") || "";
+  const horror = num(player, "ln:horror", 0) === 1;
+
+  let questText = "нет";
+  if (quest) {
+    const parts = quest.split(":");
+    questText = `убить ${parts[1]} существ (${parts[2]}/${parts[1]})`;
+  }
+
+  const form = new ActionFormData()
+    .title("Кодекс приключенца")
+    .body(
+      `§6Уровень:§r ${level}   §7XP:§r ${xp}/${needFor(level)}\n` +
+      `§6Путь:§r ${CLASS_NAME[cls] || "не выбран"}\n` +
+      `§6Репутация:§r ${honor}\n` +
+      `§6Контракт:§r ${questText}\n` +
+      `§6Режим кошмара:§r ${horror ? "включён" : "выключен"}`
+    )
+    .button("Выбрать путь", "textures/items/ln_codex")
+    .button("Взять контракт гильдии", "textures/items/ln_guild_contract")
+    .button(horror ? "Выключить режим кошмара" : "Включить режим кошмара",
+      "textures/items/ln_horror_talisman")
+    .button("Закрыть");
+
+  return form.show(player).then((res) => {
+    if (res.canceled) return;
+    if (res.selection === 0) chooseClass(player);
+    if (res.selection === 1) startQuest(player);
+    if (res.selection === 2) toggleHorror(player);
+  });
+}
+
+function chooseClass(player) {
+  const form = new ActionFormData().title("Выбор пути");
+  for (const c of CLASSES) form.button(`${c.name} — ${c.hint}`);
+  form.button("Отмена");
+  form.show(player).then((res) => {
+    if (res.canceled || res.selection >= CLASSES.length) return;
+    const c = CLASSES[res.selection];
+    player.setDynamicProperty("ln:class", c.id);
+    player.sendMessage(`§6Путь выбран: ${c.name}. §7${c.hint}`);
+    player.playSound("random.orb");
+    classEffect(player);
+  });
+}
+
+function startQuest(player) {
+  const active = player.getDynamicProperty("ln:quest");
+  if (active) {
+    player.sendMessage("§cКонтракт уже взят: сначала закройте его.");
+    return;
+  }
+  const level = num(player, "ln:level", 1);
+  const need = 5 + Math.min(15, Math.floor(level / 5) * 2);
+  player.setDynamicProperty("ln:quest", `kills:${need}:0`);
+  player.sendMessage(`§6Контракт гильдии:§r истребите ${need} чудовищ. Награда: монеты и опыт.`);
+}
+
+function toggleHorror(player) {
+  const on = num(player, "ln:horror", 0) === 1;
+  setNum(player, "ln:horror", on ? 0 : 1);
+  player.sendMessage(on
+    ? "§7Режим кошмара выключен. Мир снова спокоен."
+    : "§5Режим кошмара включён. Не оставайтесь в темноте.");
+  if (!on) player.playSound("ambient.cave");
+}
+
+function castScroll(player, id) {
+  const origin = player.location;
+  const targets = player.dimension.getEntities({
+    location: origin, maxDistance: 8, excludeTypes: ["minecraft:player"]
+  });
+  let hit = 0;
+  for (const e of targets) {
+    try {
+      if (!e.matches({ families: ["monster"] }) && !e.typeId.startsWith("ln:")) continue;
+    } catch (err) {
+      if (!e.typeId.startsWith("ln:")) continue;
+    }
+    if (id === "ln:scroll_fire") {
+      e.applyDamage(7);
+      try { e.setOnFire(5, true); } catch (err) { /* older engines */ }
+    } else if (id === "ln:scroll_frost") {
+      e.applyDamage(4);
+      try { e.addEffect("slowness", 100, { amplifier: 1 }); } catch (err) { /* ignore */ }
+    }
+    hit += 1;
+  }
+  if (id === "ln:scroll_heal") {
+    player.addEffect("regeneration", 120, { amplifier: 1 });
+    player.addEffect("absorption", 200, { amplifier: 0 });
+  }
+  if (id === "ln:scroll_fire") player.playSound("mob.blaze.shoot");
+  if (id === "ln:scroll_frost") player.playSound("random.glass");
+  if (id === "ln:scroll_heal") player.playSound("random.orb");
+  if (id !== "ln:scroll_heal" && hit === 0) {
+    player.sendMessage("§7Заклинание ушло в пустоту.");
+  }
+  addXp(player, 2);
+}
+
+world.afterEvents.itemUse.subscribe((ev) => {
+  const player = ev.source;
+  const id = ev.itemStack ? ev.itemStack.typeId : "";
+  if (!player || !id.startsWith("ln:")) return;
+  try {
+    if (id === "ln:codex") {
+      system.run(() => menu(player));
+      return;
+    }
+    if (id === "ln:horror_talisman") {
+      toggleHorror(player);
+      return;
+    }
+    if (id === "ln:scroll_fire" || id === "ln:scroll_frost" || id === "ln:scroll_heal") {
+      castScroll(player, id);
+      system.run(() => {
+        try { player.runCommand("clear @s " + id + " 1"); } catch (err) { /* ignore */ }
+      });
+    }
+  } catch (err) {
+    try { player.sendMessage("§cОшибка заклинания: " + err); } catch (e) { }
+  }
+});
+
+world.afterEvents.entityDie.subscribe((ev) => {
+  const dead = ev.deadEntity;
+  const killer = ev.damageSource ? ev.damageSource.damagingEntity : undefined;
+  if (!dead || !killer) return;
+  if (killer.typeId !== "minecraft:player") return;
+  const player = killer;
+  try {
+    const xp = MOB_XP[dead.typeId] || (dead.typeId.startsWith("ln:") ? 10 : 0);
+    if (xp > 0) addXp(player, xp);
+    const quest = player.getDynamicProperty("ln:quest");
+    if (quest) {
+      const parts = quest.split(":");
+      let got = parseInt(parts[2], 10) + 1;
+      const need = parseInt(parts[1], 10);
+      if (got >= need) {
+        player.setDynamicProperty("ln:quest", "");
+        setNum(player, "ln:honor", num(player, "ln:honor", 0) + 5);
+        const reward = 10 + need * 2;
+        system.run(() => {
+          try { player.runCommand("give @s ln:coin " + reward); } catch (err) { }
+        });
+        addXp(player, 40);
+        player.sendMessage(`§6Контракт закрыт!§r +${reward} монет, +5 репутации.`);
+        player.playSound("random.levelup");
+      } else {
+        player.setDynamicProperty("ln:quest", `kills:${need}:${got}`);
+      }
+    }
+  } catch (err) { }
+});
+
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  if (!ev.initialSpawn) return;
+  const player = ev.player;
+  try {
+    if (player.getDynamicProperty("ln:init") === true) return;
+    player.setDynamicProperty("ln:init", true);
+    setNum(player, "ln:level", 1);
+    setNum(player, "ln:xp", 0);
+    setNum(player, "ln:honor", 0);
+    system.run(() => {
+      try {
+        const inv = player.getComponent("minecraft:inventory") || player.getComponent("inventory");
+        if (inv && inv.container) inv.container.addItem(new ItemStack("ln:codex", 1));
+        player.sendMessage("§6LEGENDS & NIGHTMARES§r: возьмите §fКодекс приключенца§r — там путь, контракты и режим кошмара.");
+      } catch (err) { }
+    });
+  } catch (err) { }
+});
+
+// passive class effects + horror ambience
+system.runInterval(() => {
+  for (const player of world.getAllPlayers()) {
+    try {
+      classEffect(player);
+      if (num(player, "ln:horror", 0) === 1) {
+        const night = world.getTimeOfDay ? world.getTimeOfDay() : 14000;
+        if (night >= 13000 && night <= 23000) {
+          const dim = player.dimension;
+          const near = dim.getEntities({ location: player.location, maxDistance: 24 });
+          const watchers = near.filter((e) => e.typeId === "ln:shadow_hunter").length;
+          if (watchers < 3 && Math.random() < 0.35) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = 8 + Math.random() * 8;
+            const pos = {
+              x: player.location.x + Math.cos(angle) * dist,
+              y: player.location.y,
+              z: player.location.z + Math.sin(angle) * dist
+            };
+            try { dim.spawnEntity("ln:shadow_hunter", pos); } catch (err) { }
+            player.playSound("ambient.cave");
+          }
+        } else if (Math.random() < 0.1) {
+          player.playSound("random.orb");
+        }
+      }
+    } catch (err) { }
+  }
+}, 100);

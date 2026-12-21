@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:griffin_talon",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_griffin_talon"
+      },
+      "minecraft:display_name": {
+        "value": "Коготь грифона"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

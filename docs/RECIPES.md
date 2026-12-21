@@ -1,6 +1,6 @@
 # Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **112**. Все рецепты доступны на верстаке.
+Всего рецептов: **129**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -397,4 +397,55 @@ adamantine_ingot . adamantine_ingot
 
 ### golem_spawn_egg → 1 шт.
 Бесформенный: stone_foundation + stone_foundation + ember_essence + ember_essence + coin + coin + coin + coin + coin
+
+### scroll_fire → 1 шт.
+Бесформенный: paper + paper + ember_essence + arcane_dust
+
+### scroll_frost → 1 шт.
+Бесформенный: paper + paper + frost_crystal + arcane_dust
+
+### scroll_heal → 1 шт.
+Бесформенный: paper + paper + holy_essence + arcane_dust
+
+### demon_blade → 1 шт.
+Бесформенный: demon_horn + demon_horn + adamantine_ingot + ebony_ingot + demon_ichor
+
+### wyrm_glaive → 1 шт.
+Бесформенный: wyrm_heart + adamantine_ingot + adamantine_ingot + ebony_ingot
+
+### codex → 1 шт.
+Бесформенный: book + paper + arcane_dust + arcane_dust + guild_archive_page
+
+### horror_talisman → 1 шт.
+Бесформенный: shadow_essence + shadow_essence + monster_bone + rune_shard
+
+### griffin_spawn_egg → 1 шт.
+Бесформенный: griffin_feather + griffin_feather + monster_bone + coin + coin + coin + coin
+
+### basilisk_spawn_egg → 1 шт.
+Бесформенный: basilisk_scale + basilisk_scale + monster_bone + coin + coin + coin + coin
+
+### vampire_spawn_egg → 1 шт.
+Бесформенный: vampire_dust + vampire_dust + monster_bone + coin + coin + coin + coin
+
+### werewolf_spawn_egg → 1 шт.
+Бесформенный: wyrm_hide + monster_bone + monster_bone + coin + coin + coin + coin
+
+### wraith_spawn_egg → 1 шт.
+Бесформенный: shadow_essence + shadow_fragment + monster_bone + coin + coin + coin
+
+### minotaur_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + monster_bone + leather + coin + coin + coin
+
+### demon_spawn_egg → 1 шт.
+Бесформенный: demon_ichor + demon_ichor + ember_essence + coin + coin + coin + coin
+
+### fey_spawn_egg → 1 шт.
+Бесформенный: arcane_dust + moonstone + poppy + coin + coin
+
+### demon_lord_spawn_egg → 1 шт.
+Бесформенный: demon_horn + demon_ichor + ember_essence + ember_essence + coin + coin + coin + coin + coin
+
+### wyrm_spawn_egg → 1 шт.
+Бесформенный: dragon_scale + dragon_scale + ember_essence + ember_essence + coin + coin + coin + coin + coin
 

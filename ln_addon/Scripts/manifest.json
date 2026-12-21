@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
+    "description": "Alpha 0.6: уровни, классы, свитки, контракты, репутация, режим кошмара",
+    "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301",
+    "version": [
+      0,
+      6,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302",
+      "version": [
+        0,
+        6,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.2.0"
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "LEGENDS & NIGHTMARES"
+    ],
+    "license": "Original code, no third-party content"
+  }
+}

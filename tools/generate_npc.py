@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [0, 5, 1]
+VERSION = [0, 6, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 0.5: NPC-профессии, монстры, боссы, оружие и броня",
+            "description": "Alpha 0.6: бестиарий, оружие, профессии, торговля",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -60,7 +60,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ресурсы (Resource)",
-            "description": "Alpha 0.5: иконки, модели и скины NPC, монстров и боссов",
+            "description": "Alpha 0.6: иконки, модели и скины бестиария",
             "uuid": RP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -222,11 +222,18 @@ MOBS = [
     ("skeleton_knight", 45, 0.30, 6, 12, (0.6, 1.95), False),
     ("shadow_hunter", 30, 0.38, 4, 16, (0.6, 1.9), False),
     ("mimic", 55, 0.22, 8, 5, (0.9, 1.0), False),
+    ("vampire", 55, 0.34, 6, 16, (0.6, 1.95), False),
+    ("werewolf", 65, 0.42, 7, 18, (0.7, 1.95), False),
+    ("wraith", 40, 0.30, 5, 14, (0.6, 1.9), False),
+    ("minotaur", 95, 0.28, 10, 18, (0.9, 2.3), False),
+    ("demon", 85, 0.30, 9, 18, (0.7, 2.1), False),
+    ("fey", 25, 0.40, 3, 12, (0.5, 1.4), False),
 ]
 
 BOSSES = [
     ("lich", 220, 0.28, 10, "Древний лич", (0.7, 2.1), 15, 0.34, 150),
     ("golem", 320, 0.22, 12, "Пепельный голем", (1.4, 2.6), 18, 0.26, 250),
+    ("demon_lord", 400, 0.26, 14, "Владыка Бездны", (1.0, 2.4), 20, 0.30, 300),
 ]
 
 
@@ -318,6 +325,14 @@ TRADES = {
             trade([("lich_crown", 1)], [("coin", 60)], 4, 10),
             trade([("golem_core", 1)], [("coin", 45)], 4, 8),
             trade([("mimic_tooth", 2)], [("coin", 10)], 12, 3),
+            trade([("vampire_fang", 1)], [("coin", 8)], 12, 3),
+            trade([("werewolf_pelt", 1)], [("coin", 6)], 12, 2),
+            trade([("wraith_veil", 1)], [("coin", 10)], 10, 3),
+            trade([("minotaur_horn", 1)], [("coin", 12)], 8, 4),
+            trade([("demon_horn", 1)], [("coin", 14)], 8, 4),
+            trade([("basilisk_eye", 1)], [("coin", 16)], 6, 5),
+            trade([("griffin_talon", 1)], [("coin", 7)], 12, 2),
+            trade([("wyrm_heart", 1)], [("coin", 30)], 4, 6),
         ]}]},
     ],
     "ln_smith_trades.json": [
@@ -408,6 +423,17 @@ def loot():
                     [item("arcane_crystal", 1, 2)]],
         "ln_golem": [[item("golem_core", 1, 1)], [item("coin", 8, 15)],
                      [item("ember_essence", 1, 3)]],
+        "ln_vampire": [[item("vampire_fang", 1, 1)], [item("coin", 1, 3)],
+                       chance("vampire_dust", 3)],
+        "ln_werewolf": [[item("werewolf_pelt", 1, 1)], [item("coin", 1, 2)]],
+        "ln_wraith": [[item("wraith_veil", 1, 1)], [item("coin", 1, 3)]],
+        "ln_minotaur": [[item("minotaur_horn", 1, 1)], [item("coin", 2, 4)],
+                        chance("monster_bone", 4)],
+        "ln_demon": [[item("demon_horn", 1, 2)], [item("demon_ichor", 1, 2)],
+                     [item("coin", 2, 5)]],
+        "ln_fey": [[item("moonstone", 1, 2)], chance("arcane_dust", 5)],
+        "ln_demon_lord": [[item("demon_horn", 2, 4)], [item("demon_ichor", 2, 4)],
+                          [item("coin", 20, 40)]],
     }
     for name, pools in tables.items():
         w(os.path.join(BP, "loot_tables", "entities", f"{name}.json"),
@@ -461,7 +487,24 @@ def spawn_rules():
             "minecraft:biome_filter": overworld,
         }
 
+    def bright_surface(weight, cap=2):
+        return {
+            "minecraft:spawns_on_surface": {},
+            "minecraft:brightness_filter": {"min": 8, "max": 15, "adjust_for_weather": False},
+            "minecraft:difficulty_filter": {"min": "easy", "max": "hard"},
+            "minecraft:weight": {"default": weight},
+            "minecraft:herd": {"min_size": 1, "max_size": 2},
+            "minecraft:density_limit": {"surface": cap},
+            "minecraft:biome_filter": overworld,
+        }
+
     rules("shadow_hunter", [dark_surface(6, 3)])
+    rules("werewolf", [dark_surface(4, 2)])
+    rules("vampire", [dark_surface(3, 2)])
+    rules("wraith", [dark_underground(3, 2)])
+    rules("minotaur", [dark_underground(2, 1)])
+    rules("demon", [dark_underground(2, 1)])
+    rules("fey", [bright_surface(4, 2)])
     rules("mimic", [dark_underground(3, 2)])
     rules("skeleton_knight", [dark_underground(4, 3)])
     rules("guard", [village(8, 4, 32)], population="animal")
@@ -703,7 +746,8 @@ def animations():
 def client_entities():
     humanoid = [
         "trader", "guard", "guild_master", "smith", "alchemist", "healer",
-        "skeleton_knight", "shadow_hunter", "lich",
+        "skeleton_knight", "shadow_hunter", "lich", "vampire", "werewolf",
+        "wraith", "minotaur", "demon", "fey", "demon_lord",
     ]
     for eid in humanoid:
         w(os.path.join(RP, "entity", f"{eid}.entity.json"), {
@@ -771,6 +815,20 @@ SKIN_STYLES = {
                           pants="#1e1a28", boots="#14101c", eyes="#c8a0f0"),
     "lich": dict(skin="#8a8a78", hair="#d8d8e0", top="#3a1e5a", trim="#c8a0f0",
                  pants="#2a1440", boots="#1e0e30", eyes="#a0f0c0", crown=True),
+    "vampire": dict(skin="#d8d0e0", hair="#1a1420", top="#2a1420", trim="#8a1f2f",
+                    pants="#1a1420", boots="#0e0a12", eyes="#c03040"),
+    "werewolf": dict(skin="#6a5040", hair="#3a2a1e", top="#4a3a2a", trim="#7a5a3a",
+                     pants="#3a2a1e", boots="#2a1e14", eyes="#e0b030"),
+    "wraith": dict(skin="#8a94b0", hair="#c8d0e8", top="#3a4260", trim="#b8c4e0",
+                   pants="#2a3048", boots="#1e2438", eyes="#a0e0ff"),
+    "minotaur": dict(skin="#8a5a34", hair="#3f2412", top="#5a3a20", trim="#b07a4a",
+                     pants="#4a3018", boots="#2a1a10", eyes="#e04030"),
+    "demon": dict(skin="#a02020", hair="#400808", top="#601010", trim="#e06040",
+                  pants="#400808", boots="#200404", eyes="#ffd040"),
+    "fey": dict(skin="#f0c8e0", hair="#d07ab0", top="#7ad0a0", trim="#ffffff",
+                pants="#a0e0c0", boots="#5a2a48", eyes="#205040"),
+    "demon_lord": dict(skin="#c03030", hair="#200404", top="#400808", trim="#ffb040",
+                       pants="#300606", boots="#100202", eyes="#ff8020", horned=True),
 }
 
 
@@ -808,6 +866,9 @@ def skin(style):
     box(16, 30, 39, 31, pants)
     if cfg.get("apron"):
         box(20, 20, 27, 31, "#8a6238")
+    if cfg.get("horned"):
+        box(2, 1, 4, 6, trim)
+        box(27, 1, 29, 6, trim)
     if cfg.get("cross"):
         box(23, 20, 24, 26, "#b03030")
         box(21, 22, 26, 23, "#b03030")

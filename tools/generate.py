@@ -432,12 +432,31 @@ SHAPES["coin"] = draw_coin
 SHAPES["fang"] = draw_fang
 
 
+def polish(img):
+    """Depth pass: vertical light gradient plus a darker rim on the silhouette."""
+    w_, h_ = img.size
+    px = img.load()
+    out = img.copy()
+    o = out.load()
+    for y in range(h_):
+        k = 1.10 - 0.24 * (y / max(1, h_ - 1))
+        for x in range(w_):
+            r, g, b, a = px[x, y]
+            if a == 0:
+                continue
+            edge = ((x == 0 or px[x - 1, y][3] == 0) or (x == w_ - 1 or px[x + 1, y][3] == 0)
+                    or (y == 0 or px[x, y - 1][3] == 0) or (y == h_ - 1 or px[x, y + 1][3] == 0))
+            kk = k * (0.82 if edge else 1.0)
+            o[x, y] = (min(255, int(r * kk)), min(255, int(g * kk)), min(255, int(b * kk)), a)
+    return out
+
+
 def make_item_icon(shape, palette):
     p, s, dk, lt = (hx(c) for c in PALETTES[palette])
     img = icon()
     d = ImageDraw.Draw(img)
     SHAPES[shape](d, p, s, dk, lt)
-    return img
+    return polish(img)
 
 
 # --- pack icon --------------------------------------------------------------

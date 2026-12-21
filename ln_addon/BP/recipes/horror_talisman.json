@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_horror_talisman"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:shadow_essence"
+      },
+      {
+        "item": "ln:shadow_essence"
+      },
+      {
+        "item": "ln:monster_bone"
+      },
+      {
+        "item": "ln:rune_shard"
+      }
+    ],
+    "result": {
+      "item": "ln:horror_talisman",
+      "count": 1
+    }
+  }
+}
