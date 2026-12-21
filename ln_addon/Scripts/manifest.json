@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-    "description": "Alpha 0.7: уровни, классы, свитки, контракты, поселения, рейды, фазы боссов",
+    "description": "Alpha 0.8: уровни, классы, зелья и свитки SRD, поселения, рейды",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301",
     "version": [
       0,
-      7,
+      8,
       0
     ],
     "min_engine_version": [
@@ -22,7 +22,7 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302",
       "version": [
         0,
-        7,
+        8,
         0
       ],
       "entry": "scripts/main.js"

@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [0, 7, 0]
+VERSION = [0, 8, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -26,7 +26,7 @@ MANIFEST = {
     "format_version": 2,
     "header": {
         "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 0.7: уровни, классы, свитки, контракты, поселения, рейды, фазы боссов",
+        "description": "Alpha 0.8: уровни, классы, зелья и свитки SRD, поселения, рейды",
         "uuid": SERVER_UUID,
         "version": VERSION,
         "min_engine_version": [1, 21, 0],
@@ -52,7 +52,7 @@ MAIN_JS = r'''
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import "./settlement.js";
+import { foundOutpost } from "./settlement.js";
 
 const MOB_XP = {
   "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,
@@ -243,6 +243,44 @@ function castScroll(player, id) {
   addXp(player, 2);
 }
 
+const WANDS = {
+  "ln:wand_magic_missile": 60, "ln:wand_fireballs": 60, "ln:wand_lightning": 60
+};
+const wandCooldown = new Map();
+
+function aoe(player, damage, radius, burn) {
+  let hit = 0;
+  for (const e of player.dimension.getEntities({
+    location: player.location, maxDistance: radius, excludeTypes: ["minecraft:player"]
+  })) {
+    if (!e.typeId.startsWith("ln:")) continue;
+    try {
+      e.applyDamage(damage);
+      if (burn) e.setOnFire(5, true);
+      hit += 1;
+    } catch (err) { }
+  }
+  return hit;
+}
+
+const SRD_USE = {
+  "ln:potion_healing": (p) => { p.addEffect("regeneration", 100, { amplifier: 1 }); p.playSound("random.drink"); },
+  "ln:potion_greater_healing": (p) => { p.addEffect("regeneration", 180, { amplifier: 2 }); p.playSound("random.drink"); },
+  "ln:potion_superior_healing": (p) => { p.addEffect("regeneration", 260, { amplifier: 2 }); p.playSound("random.drink"); },
+  "ln:potion_supreme_healing": (p) => { p.addEffect("regeneration", 340, { amplifier: 3 }); p.playSound("random.drink"); },
+  "ln:potion_heroism": (p) => { p.addEffect("absorption", 600, { amplifier: 2 }); p.addEffect("strength", 600, { amplifier: 0 }); },
+  "ln:potion_invisibility": (p) => { p.addEffect("invisibility", 600, { amplifier: 0 }); },
+  "ln:potion_fire_breath": (p) => { p.addEffect("fire_resistance", 600, { amplifier: 0 }); aoe(p, 6, 6, true); },
+  "ln:potion_poison": (p) => { p.addEffect("poison", 200, { amplifier: 1 }); },
+  "ln:scroll_magic_missile": (p) => { aoe(p, 6, 14, false); p.playSound("random.orb"); },
+  "ln:scroll_lightning": (p) => { aoe(p, 9, 5, false); p.playSound("ambient.weather.thunder"); },
+  "ln:scroll_fireball": (p) => { aoe(p, 10, 6, true); p.playSound("mob.ghast.fireball"); },
+  "ln:scroll_revive": (p) => { p.removeEffect("poison"); p.removeEffect("wither"); p.addEffect("instant_health", 1, { amplifier: 2 }); },
+  "ln:wand_magic_missile": (p) => { aoe(p, 5, 14, false); p.playSound("random.orb"); },
+  "ln:wand_fireballs": (p) => { aoe(p, 9, 6, true); p.playSound("mob.ghast.fireball"); },
+  "ln:wand_lightning": (p) => { aoe(p, 8, 5, false); p.playSound("ambient.weather.thunder"); }
+};
+
 world.afterEvents.itemUse.subscribe((ev) => {
   const player = ev.source;
   const id = ev.itemStack ? ev.itemStack.typeId : "";
@@ -261,6 +299,33 @@ world.afterEvents.itemUse.subscribe((ev) => {
       system.run(() => {
         try { player.runCommand("clear @s " + id + " 1"); } catch (err) { /* ignore */ }
       });
+      return;
+    }
+    if (id === "ln:settlement_charter") {
+      system.run(() => {
+        try {
+          foundOutpost(player);
+          player.runCommand("clear @s ln:settlement_charter 1");
+        } catch (err) { player.sendMessage("§cНе удалось основать поселение: " + err); }
+      });
+      return;
+    }
+    const srd = SRD_USE[id];
+    if (srd) {
+      if (WANDS[id]) {
+        const last = wandCooldown.get(player.id) || 0;
+        if (system.currentTick - last < WANDS[id]) {
+          player.sendMessage("§7Предмет ещё не восстановился.");
+          return;
+        }
+        wandCooldown.set(player.id, system.currentTick);
+      }
+      srd(player, id);
+      if (!WANDS[id]) {
+        system.run(() => {
+          try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
+        });
+      }
     }
   } catch (err) {
     try { player.sendMessage("§cОшибка заклинания: " + err); } catch (e) { }

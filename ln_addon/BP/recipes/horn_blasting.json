@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_horn_blasting"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:silver_ingot"
+      },
+      {
+        "item": "minecraft:paper"
+      },
+      {
+        "item": "ln:arcane_dust"
+      }
+    ],
+    "result": {
+      "item": "ln:horn_blasting",
+      "count": 1
+    }
+  }
+}

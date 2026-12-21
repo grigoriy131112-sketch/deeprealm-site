@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:armor_plate_plus3",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_armor_plate_plus3"
+      },
+      "minecraft:display_name": {
+        "value": "Латы +3"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 14
+      },
+      "minecraft:durability": {
+        "max_durability": 900
+      },
+      "minecraft:enchantable": {
+        "slot": "armor_torso",
+        "value": 10
+      }
+    }
+  }
+}

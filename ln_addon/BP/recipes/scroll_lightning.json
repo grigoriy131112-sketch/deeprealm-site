@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_scroll_lightning"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:frost_crystal"
+      },
+      {
+        "item": "minecraft:paper"
+      },
+      {
+        "item": "ln:arcane_dust"
+      }
+    ],
+    "result": {
+      "item": "ln:scroll_lightning",
+      "count": 1
+    }
+  }
+}

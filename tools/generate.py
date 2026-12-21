@@ -399,6 +399,29 @@ def s_crown(d, p, s, dk, lt):
     rect(d, 4, 11, 11, 11, s)
 
 
+def s_potion(d, p, s, dk, lt):
+    rect(d, 6, 2, 9, 3, "#8a6a4a")
+    rect(d, 6, 4, 9, 5, lt)
+    poly(d, [(6, 5), (9, 5), (10, 7), (11, 11), (10, 14), (5, 14), (4, 11), (5, 7)], s)
+    poly(d, [(6, 8), (9, 8), (10, 11), (9, 13), (6, 13), (5, 11)], p)
+    rect(d, 6, 9, 7, 10, lt)
+    rect(d, 5, 14, 10, 14, dk)
+
+
+def s_ring(d, p, s, dk, lt):
+    rect(d, 4, 5, 11, 6, s)
+    rect(d, 4, 11, 11, 12, s)
+    rect(d, 4, 6, 5, 11, s)
+    rect(d, 10, 6, 11, 11, s)
+    rect(d, 5, 6, 10, 7, p)
+    rect(d, 5, 10, 10, 11, p)
+    rect(d, 5, 7, 6, 10, p)
+    rect(d, 9, 7, 10, 10, p)
+    rect(d, 6, 3, 9, 4, lt)
+    rect(d, 6, 2, 9, 2, dk)
+    rect(d, 4, 5, 5, 5, lt)
+
+
 SHAPES = {
     "ingot": s_ingot, "gem": s_gem, "scale": s_scale, "orb": s_orb,
     "dust": s_dust, "bone": s_bone, "feather": s_feather, "shard": s_shard,
@@ -429,6 +452,8 @@ def draw_fang(d, p, s, dk, lt):
 
 
 SHAPES["coin"] = draw_coin
+SHAPES["potion"] = s_potion
+SHAPES["ring"] = s_ring
 SHAPES["fang"] = draw_fang
 
 

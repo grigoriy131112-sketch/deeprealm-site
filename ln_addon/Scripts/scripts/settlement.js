@@ -118,9 +118,11 @@ function discoverSettlements() {
         known.p = Math.min(100, (known.p || 0) + 1);
         known.pop = villagers.length;
       } else if (settlements.length < 12) {
-        settlements.push({ x: center.x, y: center.y, z: center.z, p: 5, pop: villagers.length, raid: 0, site: 0 });
+        const fresh = { x: center.x, y: center.y, z: center.z, p: 5, pop: villagers.length, raid: 0, site: 0, conv: 0 };
+        settlements.push(fresh);
         saveSettlements();
         tellNear(player.dimension, center, 64, "§6Новое поселение взято под опеку гильдии.");
+        try { convertSettlement(fresh, player); } catch (err) { }
       }
     } catch (err) { }
   }
@@ -355,3 +357,134 @@ system.runInterval(() => {
   try { marchPatrols(); } catch (err) { }
   if (Math.random() < 0.02) { try { dispatchPatrol(); } catch (err) { } }
 }, 300);
+
+system.runInterval(() => {
+  for (const s of settlements) {
+    try { if (s.conv) keepSettlementClean(s); } catch (err) { }
+  }
+}, 600);
+
+// ===== Alpha 0.8: замена жителей, рынки, новые поселения =====
+
+const RESIDENTS = ["ln:trader", "ln:guard", "ln:builder", "ln:smith", "ln:alchemist", "ln:healer"];
+const MARKET = [
+  { x: -3, y: 0, z: 0, block: "minecraft:barrel" },
+  { x: -3, y: 0, z: 1, block: "minecraft:barrel" },
+  { x: 3, y: 0, z: 0, block: "minecraft:cartography_table" },
+  { x: 3, y: 0, z: 1, block: "minecraft:lectern" },
+  { x: 0, y: 0, z: -3, block: "minecraft:smithing_table" },
+  { x: 1, y: 0, z: -3, block: "minecraft:brewing_stand" },
+  { x: -3, y: 1, z: 0, block: "minecraft:lantern" },
+  { x: 3, y: 1, z: 0, block: "minecraft:lantern" },
+  { x: 0, y: 1, z: -3, block: "minecraft:lantern" }
+];
+
+function removeVanillaVillagers(dim, center, radius) {
+  let removed = 0;
+  try {
+    const list = dim.getEntities({
+      location: { x: center.x, y: center.y, z: center.z }, maxDistance: radius,
+      type: "minecraft:villager_v2"
+    });
+    for (const v of list) {
+      try { v.remove(); removed += 1; }
+      catch (err) { try { v.kill(); removed += 1; } catch (e2) { } }
+    }
+  } catch (err) { }
+  return removed;
+}
+
+function buildMarket(dim, s) {
+  let placed = 0;
+  for (const part of MARKET) {
+    try {
+      const block = dim.getBlock({ x: Math.floor(s.x + part.x), y: Math.floor(s.y + part.y), z: Math.floor(s.z + part.z) });
+      if (block) { block.setType(part.block); placed += 1; }
+    } catch (err) { }
+  }
+  return placed;
+}
+
+function populate(dim, s, count) {
+  let made = 0;
+  for (let i = 0; i < count; i++) {
+    try {
+      const a = (i / count) * Math.PI * 2;
+      const id = RESIDENTS[i % RESIDENTS.length];
+      dim.spawnEntity(id, { x: s.x + Math.cos(a) * 5, y: s.y + 1, z: s.z + Math.sin(a) * 5 });
+      made += 1;
+    } catch (err) { }
+  }
+  return made;
+}
+
+function convertSettlement(s, player) {
+  if (s.conv) return;
+  s.conv = 1;
+  const dim = player.dimension;
+  const removed = removeVanillaVillagers(dim, s, 34);
+  const market = buildMarket(dim, s);
+  const made = populate(dim, s, 6);
+  try {
+    dim.spawnEntity("ln:captain", { x: s.x + 4, y: s.y + 1, z: s.z + 4 });
+    dim.spawnEntity("ln:guild_master", { x: s.x - 4, y: s.y + 1, z: s.z - 4 });
+  } catch (err) { }
+  saveSettlements();
+  player.sendMessage(`§6Поселение перешло под руку гильдии:§r жителей заменено ${removed}, ` +
+    `новых поселенцев ${made}, торговых мест ${market}.`);
+  player.playSound("random.levelup");
+}
+
+function keepSettlementClean(s) {
+  const watcher = playerNear({ id: "minecraft:overworld" }, s, 48);
+  if (!watcher) return;
+  const dim = watcher.dimension;
+  if (Math.random() < 0.5) removeVanillaVillagers(dim, s, 28);
+  try {
+    const npcs = dim.getEntities({
+      location: { x: s.x, y: s.y, z: s.z }, maxDistance: 30,
+      families: ["ln_npc"]
+    });
+    if (npcs.length < 4) populate(dim, s, 4 - npcs.length);
+  } catch (err) { }
+}
+
+const OUTPOST_WALL = [];
+for (let i = -4; i <= 4; i++) {
+  OUTPOST_WALL.push({ x: i, y: 0, z: -4, block: "minecraft:oak_fence" });
+  OUTPOST_WALL.push({ x: i, y: 0, z: 4, block: "minecraft:oak_fence" });
+  if (i !== 0) {
+    OUTPOST_WALL.push({ x: -4, y: 0, z: i, block: "minecraft:oak_fence" });
+    OUTPOST_WALL.push({ x: 4, y: 0, z: i, block: "minecraft:oak_fence" });
+  }
+  OUTPOST_WALL.push({ x: i, y: 1, z: -4, block: i % 3 === 0 ? "minecraft:lantern" : "minecraft:air" });
+}
+for (let i = -2; i <= 2; i++) {
+  for (let j = -2; j <= 2; j++) {
+    OUTPOST_WALL.push({ x: i, y: 0, z: j, block: "minecraft:stone_bricks" });
+    if (Math.abs(i) === 2 || Math.abs(j) === 2) {
+      OUTPOST_WALL.push({ x: i, y: 1, z: j, block: "minecraft:oak_planks" });
+      OUTPOST_WALL.push({ x: i, y: 2, z: j, block: "minecraft:oak_planks" });
+    }
+  }
+}
+OUTPOST_WALL.push({ x: 0, y: 3, z: 0, block: "minecraft:lantern" });
+
+export function foundOutpost(player) {
+  const loc = player.location;
+  const dim = player.dimension;
+  const s = { x: Math.floor(loc.x), y: Math.floor(loc.y), z: Math.floor(loc.z), p: 20, conv: 1, site: 0, raid: 0 };
+  let placed = 0;
+  for (const part of OUTPOST_WALL) {
+    try {
+      const block = dim.getBlock({ x: s.x + part.x, y: s.y + part.y, z: s.z + part.z });
+      if (block) { if (part.block === "minecraft:air") continue; block.setType(part.block); placed += 1; }
+    } catch (err) { }
+  }
+  settlements.push(s);
+  saveSettlements();
+  const made = populate(dim, s, 4);
+  try { dim.spawnEntity("ln:captain", { x: s.x + 2, y: s.y + 1, z: s.z + 2 }); } catch (err) { }
+  player.sendMessage(`§6Основано поселение LEGENDS & NIGHTMARES:§r блоков ${placed}, поселенцев ${made}.`);
+  player.playSound("random.levelup");
+}

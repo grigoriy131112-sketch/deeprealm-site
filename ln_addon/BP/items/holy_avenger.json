@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:holy_avenger",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_holy_avenger"
+      },
+      "minecraft:display_name": {
+        "value": "Мститель света"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 14,
+      "minecraft:durability": {
+        "max_durability": 1860
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 22
+      }
+    }
+  }
+}

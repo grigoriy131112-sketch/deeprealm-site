@@ -1,6 +1,6 @@
 # Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **131**. Все рецепты доступны на верстаке.
+Всего рецептов: **263**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -454,4 +454,400 @@ adamantine_ingot . adamantine_ingot
 
 ### captain_spawn_egg → 1 шт.
 Бесформенный: guard_insignia + iron_fittings + coin + coin + coin + coin + coin + coin + coin
+
+### potion_healing → 1 шт.
+Бесформенный: alchemical_reagent + glass_bottle + arcane_dust
+
+### potion_greater_healing → 1 шт.
+Бесформенный: alchemical_reagent + glass_bottle + arcane_dust
+
+### potion_superior_healing → 1 шт.
+Бесформенный: alchemical_reagent + glass_bottle + arcane_dust
+
+### potion_supreme_healing → 1 шт.
+Бесформенный: alchemical_reagent + glass_bottle + arcane_dust
+
+### potion_heroism → 1 шт.
+Бесформенный: ember_essence + glass_bottle + arcane_dust
+
+### potion_invisibility → 1 шт.
+Бесформенный: moonstone + glass_bottle + arcane_dust
+
+### potion_fire_breath → 1 шт.
+Бесформенный: ember_essence + glass_bottle + arcane_dust
+
+### potion_poison → 1 шт.
+Бесформенный: alchemical_reagent + glass_bottle + arcane_dust
+
+### scroll_magic_missile → 1 шт.
+Бесформенный: arcane_crystal + paper + arcane_dust
+
+### scroll_lightning → 1 шт.
+Бесформенный: frost_crystal + paper + arcane_dust
+
+### scroll_fireball → 1 шт.
+Бесформенный: ember_essence + paper + arcane_dust
+
+### scroll_revive → 1 шт.
+Бесформенный: holy_essence + paper + arcane_dust
+
+### wand_magic_missile → 1 шт.
+Бесформенный: arcane_crystal + paper + arcane_dust
+
+### wand_fireballs → 1 шт.
+Бесформенный: ember_essence + paper + arcane_dust
+
+### wand_lightning → 1 шт.
+Бесформенный: frost_crystal + paper + arcane_dust
+
+### staff_power → 1 шт.
+Бесформенный: arcane_crystal + ebony_ingot + enchanted_wood + rune_shard
+
+### staff_healing → 1 шт.
+Бесформенный: holy_essence + ebony_ingot + enchanted_wood + rune_shard
+
+### staff_frost → 1 шт.
+Бесформенный: frost_crystal + ebony_ingot + enchanted_wood + rune_shard
+
+### staff_swarming → 1 шт.
+Бесформенный: alchemical_reagent + ebony_ingot + enchanted_wood + rune_shard
+
+### amulet_health → 1 шт.
+Бесформенный: holy_essence + gold_ingot + arcane_crystal + rune_shard
+
+### amulet_proof_detection → 1 шт.
+Бесформенный: shadow_essence + gold_ingot + arcane_crystal + rune_shard
+
+### amulet_planes → 1 шт.
+Бесформенный: arcane_crystal + gold_ingot + arcane_crystal + rune_shard
+
+### ring_protection → 1 шт.
+Бесформенный: gold_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### ring_regeneration → 1 шт.
+Бесформенный: alchemical_reagent + gold_ingot + arcane_crystal + rune_shard
+
+### ring_invisibility → 1 шт.
+Бесформенный: moonstone + gold_ingot + arcane_crystal + rune_shard
+
+### ring_spell_storing → 1 шт.
+Бесформенный: arcane_crystal + gold_ingot + arcane_crystal + rune_shard
+
+### ring_free_action → 1 шт.
+Бесформенный: frost_crystal + gold_ingot + arcane_crystal + rune_shard
+
+### ring_warmth → 1 шт.
+Бесформенный: ember_essence + gold_ingot + arcane_crystal + rune_shard
+
+### cloak_elvenkind → 1 шт.
+Бесформенный: alchemical_reagent + gold_ingot + arcane_crystal + rune_shard
+
+### cloak_protection → 1 шт.
+Бесформенный: silver_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### cloak_invisibility → 1 шт.
+Бесформенный: moonstone + gold_ingot + arcane_crystal + rune_shard
+
+### boots_elvenkind → 1 шт.
+Бесформенный: alchemical_reagent + adamantine_ingot + rune_shard + iron_fittings
+
+### boots_speed → 1 шт.
+Бесформенный: frost_crystal + adamantine_ingot + rune_shard + iron_fittings
+
+### boots_levitation → 1 шт.
+Бесформенный: arcane_crystal + adamantine_ingot + rune_shard + iron_fittings
+
+### gloves_ogre_power → 1 шт.
+Бесформенный: iron_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### belt_giant_strength → 1 шт.
+Бесформенный: silver_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### bracers_defense → 1 шт.
+Бесформенный: silver_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### headband_intellect → 1 шт.
+Бесформенный: arcane_crystal + gold_ingot + arcane_crystal + rune_shard
+
+### armor_leather_plus1 → 1 шт.
+Бесформенный: leather + adamantine_ingot + rune_shard + iron_fittings
+
+### armor_chain_plus1 → 1 шт.
+Бесформенный: iron_ingot + adamantine_ingot + rune_shard + iron_fittings
+
+### armor_plate_plus1 → 1 шт.
+Бесформенный: silver_ingot + adamantine_ingot + rune_shard + iron_fittings
+
+### armor_plate_plus3 → 1 шт.
+Бесформенный: mithril_ingot + adamantine_ingot + rune_shard + iron_fittings
+
+### shield_plus1 → 1 шт.
+Бесформенный: iron_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### shield_plus2 → 1 шт.
+Бесформенный: silver_ingot + gold_ingot + arcane_crystal + rune_shard
+
+### helmet_plus1 → 1 шт.
+Бесформенный: iron_ingot + adamantine_ingot + rune_shard + iron_fittings
+
+### helmet_plus2 → 1 шт.
+Бесформенный: silver_ingot + adamantine_ingot + rune_shard + iron_fittings
+
+### sword_plus1 → 1 шт.
+Бесформенный: silver_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### sword_plus2 → 1 шт.
+Бесформенный: mithril_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### sword_plus3 → 1 шт.
+Бесформенный: adamantine_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### dagger_plus1 → 1 шт.
+Бесформенный: silver_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### mace_plus1 → 1 шт.
+Бесформенный: iron_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### greataxe_plus1 → 1 шт.
+Бесформенный: ebony_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### longbow_plus1 → 1 шт.
+Бесформенный: enchanted_wood + ebony_ingot + enchanted_wood + rune_shard
+
+### flaming_sword → 1 шт.
+Бесформенный: ember_essence + ebony_ingot + enchanted_wood + rune_shard
+
+### frost_brand → 1 шт.
+Бесформенный: frost_crystal + ebony_ingot + enchanted_wood + rune_shard
+
+### holy_avenger → 1 шт.
+Бесформенный: holy_essence + ebony_ingot + enchanted_wood + rune_shard
+
+### vorpal_sword → 1 шт.
+Бесформенный: arcane_crystal + ebony_ingot + enchanted_wood + rune_shard
+
+### dwarven_thrower → 1 шт.
+Бесформенный: silver_ingot + ebony_ingot + enchanted_wood + rune_shard
+
+### sun_blade → 1 шт.
+Бесформенный: sunstone + ebony_ingot + enchanted_wood + rune_shard
+
+### bag_holding → 1 шт.
+Бесформенный: arcane_crystal + paper + arcane_dust
+
+### bag_tricks → 1 шт.
+Бесформенный: alchemical_reagent + paper + arcane_dust
+
+### rope_climbing → 1 шт.
+Бесформенный: enchanted_wood + paper + arcane_dust
+
+### immovable_rod → 1 шт.
+Бесформенный: iron_ingot + paper + arcane_dust
+
+### driftglobe → 1 шт.
+Бесформенный: moonstone + paper + arcane_dust
+
+### gem_seeing → 1 шт.
+Бесформенный: frost_crystal + paper + arcane_dust
+
+### decanter_water → 1 шт.
+Бесформенный: silver_ingot + paper + arcane_dust
+
+### horn_blasting → 1 шт.
+Бесформенный: silver_ingot + paper + arcane_dust
+
+### deck_many_things → 1 шт.
+Бесформенный: arcane_crystal + paper + arcane_dust
+
+### orb_dragonkind → 1 шт.
+Бесформенный: dragon_scale + paper + arcane_dust
+
+### crystal_ball → 1 шт.
+Бесформенный: frost_crystal + paper + arcane_dust
+
+### figurine_silver_raven → 1 шт.
+Бесформенный: silver_ingot + paper + arcane_dust
+
+### goblin_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hobgoblin_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### bugbear_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### kobold_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### gnoll_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### lizardfolk_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### troglodyte_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### orc_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### drow_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### duergar_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ogre_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### troll_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ettin_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### cyclops_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hill_giant_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### frost_giant_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### fire_giant_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### dire_wolf_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### worg_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### owlbear_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### winter_wolf_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### manticore_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### wyvern_srd_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hippogriff_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### peryton_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### medusa_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ghoul_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ghast_srd_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### mummy_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### specter_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### wight_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### minotaur_srd_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### imp_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### quasit_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hell_hound_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### vrock_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hezrou_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### bone_devil_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### erinyes_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### couatl_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### pegasi_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### unicorn_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### satyr_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### dryad_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### pixie_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### animated_armor_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### flying_sword_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### clay_golem_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### flesh_golem_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### iron_golem_srd_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### gargoyle_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### air_elemental_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### fire_elemental_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### water_elemental_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### earth_elemental_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### azer_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### red_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### blue_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### green_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### white_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### black_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
 

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_helmet_plus2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:silver_ingot"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:rune_shard"
+      },
+      {
+        "item": "ln:iron_fittings"
+      }
+    ],
+    "result": {
+      "item": "ln:helmet_plus2",
+      "count": 1
+    }
+  }
+}

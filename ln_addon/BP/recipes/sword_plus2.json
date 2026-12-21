@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_sword_plus2"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:mithril_ingot"
+      },
+      {
+        "item": "ln:ebony_ingot"
+      },
+      {
+        "item": "ln:enchanted_wood"
+      },
+      {
+        "item": "ln:rune_shard"
+      }
+    ],
+    "result": {
+      "item": "ln:sword_plus2",
+      "count": 1
+    }
+  }
+}

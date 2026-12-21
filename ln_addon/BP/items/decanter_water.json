@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:decanter_water",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_decanter_water"
+      },
+      "minecraft:display_name": {
+        "value": "Кувшин воды"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

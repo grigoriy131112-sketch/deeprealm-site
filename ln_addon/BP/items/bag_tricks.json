@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:bag_tricks",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_bag_tricks"
+      },
+      "minecraft:display_name": {
+        "value": "Сумка фокусов"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_sword_plus3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:ebony_ingot"
+      },
+      {
+        "item": "ln:enchanted_wood"
+      },
+      {
+        "item": "ln:rune_shard"
+      }
+    ],
+    "result": {
+      "item": "ln:sword_plus3",
+      "count": 1
+    }
+  }
+}

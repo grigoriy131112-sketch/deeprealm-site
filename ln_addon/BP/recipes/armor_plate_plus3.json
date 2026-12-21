@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_armor_plate_plus3"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:mithril_ingot"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:rune_shard"
+      },
+      {
+        "item": "ln:iron_fittings"
+      }
+    ],
+    "result": {
+      "item": "ln:armor_plate_plus3",
+      "count": 1
+    }
+  }
+}

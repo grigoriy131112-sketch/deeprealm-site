@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:staff_healing",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_staff_healing"
+      },
+      "minecraft:display_name": {
+        "value": "Посох исцеления"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 6,
+      "minecraft:durability": {
+        "max_durability": 1140
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 14
+      }
+    }
+  }
+}

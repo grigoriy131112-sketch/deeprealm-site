@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_boots_elvenkind"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:alchemical_reagent"
+      },
+      {
+        "item": "ln:adamantine_ingot"
+      },
+      {
+        "item": "ln:rune_shard"
+      },
+      {
+        "item": "ln:iron_fittings"
+      }
+    ],
+    "result": {
+      "item": "ln:boots_elvenkind",
+      "count": 1
+    }
+  }
+}

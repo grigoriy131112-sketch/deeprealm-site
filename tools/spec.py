@@ -522,3 +522,72 @@ RECIPES += [
     ("captain_spawn_egg", "shapeless",
      ["guard_insignia", "iron_fittings", "coin", "coin", "coin", "coin", "coin", "coin", "coin"], 1),
 ]
+
+# --- Alpha 0.8: контент SRD 5.1 (CC BY 4.0) --------------------------------
+from srd import CREATURES as SRD_CREATURES, ITEMS as SRD_ITEMS  # noqa: E402
+from srd import PALETTES as SRD_PALETTES  # noqa: E402
+
+_MATERIAL_BY_PALETTE = {
+    "silver": "silver_ingot", "mithril": "mithril_ingot", "adamantine": "adamantine_ingot",
+    "iron": V + "iron_ingot", "steel": V + "iron_ingot", "bronze": "silver_ingot",
+    "gold": V + "gold_ingot", "wood": "enchanted_wood", "ebony": "ebony_ingot",
+    "leather": V + "leather", "ember": "ember_essence", "frost": "frost_crystal",
+    "holy": "holy_essence", "shadow": "shadow_essence", "arcane": "arcane_crystal",
+    "purple": "arcane_crystal", "cyan": "frost_crystal", "white": "moonstone",
+    "green": "alchemical_reagent", "red": "alchemical_reagent", "orange": "ember_essence",
+    "sun": "sunstone", "dragon": "dragon_scale",
+}
+
+_WEAPON_RECIPE = ["ebony_ingot", "enchanted_wood", "rune_shard"]
+
+for _iid, _ru, _en, _shape, _pal, _kind in SRD_ITEMS:
+    ITEMS.append((_iid, _ru, _en, _shape, _pal))
+    if _kind.startswith("weapon:"):
+        _dmg = int(_kind.split(":")[1])
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:damage": _dmg, "minecraft:max_stack_size": 1,
+            "minecraft:durability": {"max_durability": 600 + _dmg * 90},
+            "minecraft:hand_equipped": True,
+            "minecraft:enchantable": {"slot": "sword", "value": 8 + _dmg},
+        }
+        RECIPES.append((_iid, "shapeless",
+                        [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot")] + _WEAPON_RECIPE, 1))
+    elif _kind.startswith("armor:"):
+        _, _slot, _prot = _kind.split(":")
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1,
+            "minecraft:wearable": {"slot": f"slot.armor.{_slot}", "protection": int(_prot)},
+            "minecraft:durability": {"max_durability": 900},
+            "minecraft:enchantable": {"slot": "armor_torso", "value": 10},
+        }
+        RECIPES.append((_iid, "shapeless",
+                        [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"),
+                         "adamantine_ingot", "rune_shard", "iron_fittings"], 1))
+    elif _kind == "offhand":
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1, "minecraft:glint": True,
+            "minecraft:wearable": {"slot": "slot.weapon.offhand"},
+        }
+        RECIPES.append((_iid, "shapeless",
+                        [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"), V + "gold_ingot",
+                         "arcane_crystal", "rune_shard"], 1))
+    else:
+        EXTRA_COMPONENTS[_iid] = {"minecraft:max_stack_size": 1}
+        RECIPES.append((_iid, "shapeless",
+                        [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"),
+                         V + "glass_bottle" if _shape == "potion" else V + "paper",
+                         "arcane_dust"], 1))
+
+_EGG_COLORS = {}
+
+
+def _egg_colors(palette):
+    base, mid, dark, light = SRD_PALETTES.get(palette) or PALETTES[palette]
+    return (dark, light)
+
+
+for _eid, _ru, _en, _hp, _dmg, _spd, _kind, _pal, _xp, _spawn, _box in SRD_CREATURES:
+    SPAWN_EGGS.append((f"{_eid}_spawn_egg", f"Яйцо призыва: {_ru.lower()}",
+                       f"Spawn Egg: {_en}", _egg_colors(_pal)))
+    RECIPES.append((f"{_eid}_spawn_egg", "shapeless",
+                    ["monster_bone", "monster_bone", "coin", "coin", "coin", "coin"], 1))

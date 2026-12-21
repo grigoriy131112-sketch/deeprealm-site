@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:vorpal_sword",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_vorpal_sword"
+      },
+      "minecraft:display_name": {
+        "value": "Вихревой меч"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 15,
+      "minecraft:durability": {
+        "max_durability": 1950
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 23
+      }
+    }
+  }
+}

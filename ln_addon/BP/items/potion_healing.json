@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:potion_healing",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_potion_healing"
+      },
+      "minecraft:display_name": {
+        "value": "Зелье лечения"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
