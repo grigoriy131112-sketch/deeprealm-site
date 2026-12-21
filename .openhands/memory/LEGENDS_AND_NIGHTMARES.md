@@ -32,11 +32,21 @@ cd tools && python3 generate.py && python3 generate_npc.py \
 Нужен `pillow` (`pip install pillow`). Сборка ~67 КБ, 164 файла в BP,
 80 в RP.
 
-## Состояние Alpha 0.4 (2026-12-21)
+## Состояние Alpha 0.5 (2026-12-21)
+
+Репозиторий: `grigoriy131112-sketch/deeprealm-site`, ветка
+`legends-and-nightmares` (создать отдельный репозиторий токен не может, 403).
 
 Сделано и работает (по коду, в игре не проверялось):
 
-- 64 предмета (60 из 0.3 + `ln:coin` + 3 яйца), 86 рецептов, 35 сделок.
+- 95 предметов, 112 рецептов, 11 сущностей, 72 сделки в 6 таблицах.
+- Экипировка: 6 оружий (damage/durability/enchantable), 3 сета брони
+  (wearable slot+protection), 5 трофеев, 11 яиц призыва.
+- NPC: trader, guard, guild_master, smith, alchemist, healer.
+- Монстры: skeleton_knight, shadow_hunter, mimic. Боссы: lich (220 HP),
+  golem (320 HP) с `minecraft:boss`, `on_hurt_by_player` → группа `ln:enraged`.
+- Спавн: spawn_rules с `spawn_player_in_village_filter` для NPC,
+  brightness/underground для монстров, density_limit для мобилок.
 - NPC `ln:trader`, `ln:guard`, `ln:guild_master`: геометрия `geometry.ln_npc`
   (6 кубов, скин-раскладка 64×64), свои анимации (idle/walk/look_at_target),
   контроллер `controller.animation.ln_npc.move`, рендер-контроллер
@@ -91,11 +101,14 @@ nohup python3 -m http.server 12000 --directory /workspace/project/dist &
 Ссылка: `https://work-1-djskizvradmtozec.prod-runtime.all-hands.dev/<файл>`
 (порт 12001 → work-2). Страница `index.html` в `dist/` — витрина со ссылками.
 
-## Что делать в Alpha 0.5
+## Что делать в Alpha 0.6+
 
-1. Дождаться отчёта пользователя о запуске 0.4 (Content Log + версия игры).
-2. Диалоги NPC (в доках есть `content/forms/dialogue/*` — 3 формы; проверить
-   схему диалоговых сцен перед реализацией).
-3. Задания/контракты, репутация, ранги.
-4. Автоспавн стражников/торговцев в деревнях (spawn_rules).
-5. Начало прогрессии: опыт, уровни, характеристики.
+1. Дождаться отчёта о запуске 0.5 (Content Log + версия игры).
+2. Диалоги/задания/репутация/уровни/классы/заклинания без Script API не
+   сделать: нужен BP-модуль `script` с `@minecraft/server` и
+   `@minecraft/server-ui`. Версия модуля зависит от движка (1.26.x — вероятно
+   2.x); проверять только на устройстве пользователя, иначе пакет не
+   загрузится. План: отдельный script-пакет рядом с data-пакетом.
+3. Фазы боссов: сейчас одна стадия ярости; для нескольких фаз нужны
+   компонент-группы + условия по здоровью (через скрипты).
+4. Поселения с постройками — структуры (`structures/`) или скриптовая генерация.
