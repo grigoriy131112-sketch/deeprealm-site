@@ -24,6 +24,7 @@
         "value": 145,
         "max": 145
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 2.0,
         "height": 2.0
@@ -44,7 +45,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_white_dragon.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

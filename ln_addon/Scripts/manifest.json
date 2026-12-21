@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-    "description": "Alpha 1.1: уровни, народы, осады, живые NPC, частицы",
+    "description": "Alpha 1.2: уровни, народы, осады, живые NPC, лёгкие скрипты",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301",
     "version": [
       1,
-      1,
+      2,
       0
     ],
     "min_engine_version": [
@@ -22,7 +22,7 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302",
       "version": [
         1,
-        1,
+        2,
         0
       ],
       "entry": "scripts/main.js"

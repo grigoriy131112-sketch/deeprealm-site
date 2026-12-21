@@ -23,6 +23,7 @@
         "value": 30,
         "max": 30
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 0.6,
         "height": 1.95
@@ -43,7 +44,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_guild_master.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

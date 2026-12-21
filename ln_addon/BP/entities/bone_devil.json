@@ -24,6 +24,7 @@
         "value": 105,
         "max": 105
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 1.0,
         "height": 2.5
@@ -44,7 +45,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_bone_devil.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

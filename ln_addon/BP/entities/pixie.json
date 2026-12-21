@@ -24,6 +24,7 @@
         "value": 10,
         "max": 10
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 0.4,
         "height": 0.6
@@ -44,7 +45,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_pixie.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

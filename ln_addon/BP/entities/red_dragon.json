@@ -24,6 +24,7 @@
         "value": 180,
         "max": 180
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 2.2,
         "height": 2.2
@@ -44,7 +45,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_red_dragon.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

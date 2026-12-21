@@ -24,6 +24,7 @@
         "value": 95,
         "max": 95
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 1.0,
         "height": 2.8
@@ -44,7 +45,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_troll.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },

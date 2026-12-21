@@ -23,6 +23,7 @@
         "value": 30,
         "max": 30
       },
+      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:collision_box": {
         "width": 0.6,
         "height": 1.95
@@ -43,7 +44,6 @@
       "minecraft:loot": {
         "table": "loot_tables/entities/ln_smith.json"
       },
-      "minecraft:conditional_bandwidth_optimization": {},
       "minecraft:behavior.float": {
         "priority": 0
       },
@@ -85,7 +85,7 @@
                 }
               ]
             },
-            "max_dist": 8,
+            "max_dist": 6,
             "walk_speed_multiplier": 1.2,
             "sprint_speed_multiplier": 1.6
           }

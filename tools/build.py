@@ -10,8 +10,8 @@ BP = os.path.join(ADDON, "BP")
 SCRIPTS = os.path.join(ADDON, "Scripts")
 RP = os.path.join(ADDON, "RP")
 DIST = os.path.join(ROOT, "dist")
-NAME = "Legends_and_Nightmares_RPG_Core_Alpha_1.1"
-README = os.path.join(ROOT, "docs", "README_ALPHA_1.1.md")
+NAME = "Legends_and_Nightmares_RPG_Core_Alpha_1.2"
+README = os.path.join(ROOT, "docs", "README_ALPHA_1.2.md")
 
 with open(os.path.join(ROOT, "tools", "allowed.json"), encoding="utf-8") as f:
     ALLOWED = json.load(f)

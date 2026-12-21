@@ -258,11 +258,18 @@ function marchPatrols() {
 }
 
 function bossPhases() {
-  for (const player of world.getAllPlayers()) {
-    for (const type of BOSS_TYPES) {
-      let bosses = [];
-      try { bosses = player.dimension.getEntities({ type }); } catch (err) { continue; }
-      for (const b of bosses) {
+  const players = world.getAllPlayers();
+  if (!players.length) return;
+  for (const player of players) {
+    let bosses = [];
+    try {
+      bosses = player.dimension.getEntities({
+        location: player.location, maxDistance: 64, families: ["ln_boss"]
+      });
+    } catch (err) { continue; }
+    for (const b of bosses) {
+      if (BOSS_TYPES.indexOf(b.typeId) < 0) continue;
+      {
         try {
           const hp = b.getComponent("minecraft:health");
           if (!hp || !hp.effectiveMax) continue;
@@ -337,35 +344,39 @@ world.afterEvents.playerInteractWithEntity.subscribe((ev) => {
   });
 });
 
-system.runInterval(() => {
-  try { discoverSettlements(); } catch (err) { }
-  try { bossPhases(); } catch (err) { }
-}, 200);
+let tick = 0;
+let cleanCursor = 0;
 
 system.runInterval(() => {
-  try { maintainGuards(); } catch (err) { }
-  try { startRaid(); } catch (err) { }
-}, 400);
+  if (!world.getAllPlayers().length) return;
+  tick += 1;
 
-system.runInterval(() => {
-  for (const s of settlements) {
-    try {
-      if (s.site) runBuilder(s);
-      else if ((s.p || 0) >= 10 && Math.random() < 0.3) startBuild(s);
-    } catch (err) { }
+  if (tick % 2 === 0) {
+    try { marchPatrols(); } catch (err) { }
+    if (Math.random() < 0.02) { try { dispatchPatrol(); } catch (err) { } }
   }
-}, 100);
-
-system.runInterval(() => {
-  try { marchPatrols(); } catch (err) { }
-  if (Math.random() < 0.02) { try { dispatchPatrol(); } catch (err) { } }
-}, 300);
-
-system.runInterval(() => {
-  for (const s of settlements) {
+  if (tick % 4 === 0) {
+    for (const s of settlements) {
+      try {
+        if (s.site) runBuilder(s);
+        else if ((s.p || 0) >= 10 && Math.random() < 0.3) startBuild(s);
+      } catch (err) { }
+    }
+  }
+  if (tick % 8 === 0) {
+    try { discoverSettlements(); } catch (err) { }
+    try { bossPhases(); } catch (err) { }
+  }
+  if (tick % 12 === 0) {
+    try { maintainGuards(); } catch (err) { }
+    try { startRaid(); } catch (err) { }
+  }
+  if (tick % 20 === 0 && settlements.length) {
+    const s = settlements[cleanCursor % settlements.length];
+    cleanCursor += 1;
     try { if (s.conv) keepSettlementClean(s); } catch (err) { }
   }
-}, 600);
+}, 50);
 
 // ===== Alpha 0.8: замена жителей, рынки, новые поселения =====
 
@@ -525,15 +536,25 @@ function siegeTick() {
   }
 }
 
+function siegeActive() {
+  const now = system.currentTick;
+  for (const s of settlements) {
+    if (s.siege && now - s.siege < 3600) return true;
+  }
+  return false;
+}
+
 function breachWalls() {
+  if (!siegeActive()) return;
   for (const player of world.getAllPlayers()) {
     const dim = player.dimension;
     let mobs = [];
     try {
       mobs = dim.getEntities({
-        location: player.location, maxDistance: 48, families: ["ln_monster"]
+        location: player.location, maxDistance: 40, families: ["ln_monster"]
       });
     } catch (err) { continue; }
+    if (mobs.length > 10) mobs = mobs.slice(0, 10);
     for (const m of mobs) {
       if (Math.random() > 0.25) continue;
       const loc = m.location;
@@ -572,13 +593,16 @@ function atmosphere() {
 }
 
 system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
   try { siegeTick(); } catch (err) { }
-}, 400);
+}, 600);
 
 system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
   try { breachWalls(); } catch (err) { }
-}, 60);
+}, 80);
 
 system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
   try { atmosphere(); } catch (err) { }
-}, 80);
+}, 140);

@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 1, 0]
+VERSION = [1, 2, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -26,7 +26,7 @@ MANIFEST = {
     "format_version": 2,
     "header": {
         "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 1.1: уровни, народы, осады, живые NPC, частицы",
+        "description": "Alpha 1.2: уровни, народы, осады, живые NPC, лёгкие скрипты",
         "uuid": SERVER_UUID,
         "version": VERSION,
         "min_engine_version": [1, 21, 0],
@@ -389,8 +389,9 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
 });
 
 system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
   try { caravanTick(); } catch (err) { }
-}, 100);
+}, 200);
 
 // passive class effects + horror ambience
 system.runInterval(() => {
@@ -401,7 +402,7 @@ system.runInterval(() => {
         const night = world.getTimeOfDay ? world.getTimeOfDay() : 14000;
         if (night >= 13000 && night <= 23000) {
           const dim = player.dimension;
-          const near = dim.getEntities({ location: player.location, maxDistance: 24 });
+          const near = dim.getEntities({ location: player.location, maxDistance: 24, families: ["ln_monster"] });
           const watchers = near.filter((e) => e.typeId === "ln:shadow_hunter").length;
           if (watchers < 3 && Math.random() < 0.35) {
             const angle = Math.random() * Math.PI * 2;

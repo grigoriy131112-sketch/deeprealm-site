@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 1, 0]
+VERSION = [1, 2, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 1.1: живые NPC, осады, атмосфера, 3D-предметы",
+            "description": "Alpha 1.2: 3D-броня на теле, оптимизация под телефон",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -79,6 +79,7 @@ def base(health, speed, loot, families, extra=None):
         "minecraft:type_family": {"family": families},
         "minecraft:breathable": {"total_supply": 15, "suffocate_time": 0},
         "minecraft:health": {"value": health, "max": health},
+        "minecraft:conditional_bandwidth_optimization": {},
         "minecraft:collision_box": {"width": 0.6, "height": 1.95},
         "minecraft:movement": {"value": speed},
         "minecraft:navigation.walk": {"avoid_water": True, "avoid_damage_blocks": True},
@@ -89,7 +90,6 @@ def base(health, speed, loot, families, extra=None):
         "minecraft:persistent": {},
         "minecraft:nameable": {},
         "minecraft:loot": {"table": loot},
-        "minecraft:conditional_bandwidth_optimization": {},
         "minecraft:behavior.float": {"priority": 0},
     }
     if extra:
@@ -114,7 +114,7 @@ def npc_entity(eid, health, speed, trade_file, trade_name, stroll=True, avoid=Tr
                 {"filters": {"any_of": [
                     {"test": "is_family", "subject": "other", "value": "monster"},
                     {"test": "is_family", "subject": "other", "value": "zombie"},
-                ]}, "max_dist": 8, "walk_speed_multiplier": 1.2,
+                ]}, "max_dist": 6, "walk_speed_multiplier": 1.2,
                     "sprint_speed_multiplier": 1.6},
             ],
         }
@@ -159,6 +159,7 @@ def hostile_entity(eid, health, speed, damage, loot, attack_range=16, families=N
             "priority": 6, "look_distance": 12, "probability": 0.05},
         "minecraft:behavior.random_stroll": {"priority": 7, "speed_multiplier": 0.8},
         "minecraft:behavior.random_look_around": {"priority": 8},
+        "minecraft:conditional_bandwidth_optimization": {},
         "minecraft:collision_box": {"width": box[0], "height": box[1]},
     }
     if keep:

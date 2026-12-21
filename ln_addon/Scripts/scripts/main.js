@@ -338,8 +338,9 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
 });
 
 system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
   try { caravanTick(); } catch (err) { }
-}, 100);
+}, 200);
 
 // passive class effects + horror ambience
 system.runInterval(() => {
@@ -350,7 +351,7 @@ system.runInterval(() => {
         const night = world.getTimeOfDay ? world.getTimeOfDay() : 14000;
         if (night >= 13000 && night <= 23000) {
           const dim = player.dimension;
-          const near = dim.getEntities({ location: player.location, maxDistance: 24 });
+          const near = dim.getEntities({ location: player.location, maxDistance: 24, families: ["ln_monster"] });
           const watchers = near.filter((e) => e.typeId === "ln:shadow_hunter").length;
           if (watchers < 3 && Math.random() < 0.35) {
             const angle = Math.random() * Math.PI * 2;
