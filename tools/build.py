@@ -9,7 +9,7 @@ ADDON = os.path.join(ROOT, "ln_addon")
 BP = os.path.join(ADDON, "BP")
 RP = os.path.join(ADDON, "RP")
 DIST = os.path.join(ROOT, "dist")
-NAME = "Legends_and_Nightmares_RPG_Core_Alpha_0.5"
+NAME = "Legends_and_Nightmares_RPG_Core_Alpha_0.5.1"
 README = os.path.join(ROOT, "docs", "README_ALPHA_0.5.md")
 
 with open(os.path.join(ROOT, "tools", "allowed.json"), encoding="utf-8") as f:
@@ -77,7 +77,13 @@ def main():
         key = next(k for k in data if k.startswith("minecraft:recipe_"))
         recipes[data[key]["description"]["identifier"]] = (key, data[key])
 
-    atlas = load(os.path.join(RP, "item_texture.json"))
+    atlas_path = os.path.join(RP, "textures", "item_texture.json")
+    if os.path.exists(os.path.join(RP, "item_texture.json")):
+        errors.append("item_texture.json must live in textures/, not in the pack root")
+    if not os.path.exists(atlas_path):
+        errors.append("missing textures/item_texture.json")
+        sys.exit(1)
+    atlas = load(atlas_path)
     for key, val in atlas["texture_data"].items():
         textures[key] = os.path.join(RP, val["textures"] + ".png")
 

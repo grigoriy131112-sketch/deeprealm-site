@@ -563,7 +563,7 @@ def main():
         ru.append(f"item.{NS}:{iid}={ru_name}")
         en.append(f"item.{NS}:{iid}={en_name}")
 
-    w(os.path.join(RP, "item_texture.json"), {
+    w(os.path.join(RP, "textures", "item_texture.json"), {
         "resource_pack_name": "legends_and_nightmares",
         "texture_name": "atlas.items",
         "texture_data": texture_data,
