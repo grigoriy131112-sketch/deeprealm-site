@@ -491,3 +491,94 @@ export function foundOutpost(player) {
   player.sendMessage(`§6Основано поселение LEGENDS & NIGHTMARES:§r блоков ${placed}, поселенцев ${made}.`);
   player.playSound("random.levelup");
 }
+
+// ===== Alpha 1.1: осады с разрушением стен и атмосферные частицы =====
+
+const SIEGE_WOOD = ["minecraft:oak_fence", "minecraft:oak_planks", "minecraft:spruce_planks",
+  "minecraft:birch_planks", "minecraft:dark_oak_planks", "minecraft:oak_log",
+  "minecraft:birch_log", "minecraft:wooden_gate_parts", "minecraft:lantern"];
+
+function siegeTick() {
+  const now = system.currentTick;
+  for (const s of settlements) {
+    if (now - (s.siege || 0) < 9000) continue;
+    const watcher = playerNear({ id: "minecraft:overworld" }, s, 60);
+    if (!watcher) continue;
+    let mobs = 0;
+    const dim = watcher.dimension;
+    const wave = 4 + Math.min(6, Math.floor((s.p || 0) / 15));
+    for (let i = 0; i < wave; i++) {
+      try {
+        const a = (i / wave) * Math.PI * 2;
+        const id = (s.p || 0) > 50 ? "ln:orc_guard" : (i % 3 === 0 ? "ln:werewolf" : "ln:skeleton_knight");
+        dim.spawnEntity(id, {
+          x: s.x + Math.cos(a) * 18, y: s.y + 1, z: s.z + Math.sin(a) * 18
+        });
+        mobs += 1;
+      } catch (err) { }
+    }
+    s.siege = now;
+    s.siegeMonsters = mobs;
+    saveSettlements();
+    tellNear(dim, s, 70, `§4ОСАДА! §rПоселение атакуют (${mobs}). Стены не выдержат долго.`);
+    watcher.playSound("mob.raid.horn");
+  }
+}
+
+function breachWalls() {
+  for (const player of world.getAllPlayers()) {
+    const dim = player.dimension;
+    let mobs = [];
+    try {
+      mobs = dim.getEntities({
+        location: player.location, maxDistance: 48, families: ["ln_monster"]
+      });
+    } catch (err) { continue; }
+    for (const m of mobs) {
+      if (Math.random() > 0.25) continue;
+      const loc = m.location;
+      const bx = Math.floor(loc.x) + (Math.floor(Math.random() * 3) - 1);
+      const by = Math.floor(loc.y) + (Math.floor(Math.random() * 2) - 1);
+      const bz = Math.floor(loc.z) + (Math.floor(Math.random() * 3) - 1);
+      try {
+        const block = dim.getBlock({ x: bx, y: by, z: bz });
+        if (!block) continue;
+        if (SIEGE_WOOD.indexOf(block.typeId) < 0) continue;
+        dim.spawnParticle("ln:spark", { x: bx + 0.5, y: by + 0.5, z: bz + 0.5 });
+        try { dim.playSound("dig.wood", { x: bx, y: by, z: bz }); } catch (err) { }
+        block.setType("minecraft:air");
+      } catch (err) { }
+    }
+  }
+}
+
+function atmosphere() {
+  for (const player of world.getAllPlayers()) {
+    try {
+      const dim = player.dimension;
+      const loc = player.location;
+      const night = world.getTimeOfDay ? world.getTimeOfDay() : 0;
+      if (dim.id === "minecraft:nether") {
+        dim.spawnParticle("ln:ash", { x: loc.x, y: loc.y + 2, z: loc.z });
+        continue;
+      }
+      if (night >= 13000 && night <= 23000) {
+        dim.spawnParticle("ln:firefly", { x: loc.x, y: loc.y + 1.4, z: loc.z });
+      } else if (Math.random() < 0.35) {
+        dim.spawnParticle("ln:dust", { x: loc.x, y: loc.y + 1, z: loc.z });
+      }
+    } catch (err) { }
+  }
+}
+
+system.runInterval(() => {
+  try { siegeTick(); } catch (err) { }
+}, 400);
+
+system.runInterval(() => {
+  try { breachWalls(); } catch (err) { }
+}, 60);
+
+system.runInterval(() => {
+  try { atmosphere(); } catch (err) { }
+}, 80);

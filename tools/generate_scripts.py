@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 0, 0]
+VERSION = [1, 1, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -26,7 +26,7 @@ MANIFEST = {
     "format_version": 2,
     "header": {
         "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 0.9: уровни, народы и фракции, караваны, склепы",
+        "description": "Alpha 1.1: уровни, народы, осады, живые NPC, частицы",
         "uuid": SERVER_UUID,
         "version": VERSION,
         "min_engine_version": [1, 21, 0],

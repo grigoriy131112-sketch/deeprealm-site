@@ -146,6 +146,94 @@
         }
       }
     },
+    "animation.ln_npc.hair": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "hair": {
+          "rotation": [
+            "math.sin(query.anim_time * 200) * 3 - query.modified_move_speed * 20",
+            0,
+            "math.sin(query.anim_time * 130) * 2"
+          ]
+        }
+      }
+    },
+    "animation.ln_npc.blink": {
+      "loop": true,
+      "animation_length": 5.0,
+      "bones": {
+        "eyelids": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "4.3": [
+              0,
+              0,
+              0
+            ],
+            "4.4": [
+              0,
+              -1,
+              0
+            ],
+            "4.5": [
+              0,
+              0,
+              0
+            ],
+            "4.6": [
+              0,
+              -1,
+              0
+            ],
+            "4.7": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ln_npc.eyes": {
+      "loop": true,
+      "animation_length": 6.0,
+      "bones": {
+        "eyes": {
+          "position": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "1.5": [
+              0.7,
+              0.1,
+              0
+            ],
+            "3.0": [
+              -0.7,
+              0.1,
+              0
+            ],
+            "4.5": [
+              0,
+              -0.2,
+              0
+            ],
+            "6.0": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
     "animation.ln_npc.look_at_target": {
       "loop": true,
       "bones": {

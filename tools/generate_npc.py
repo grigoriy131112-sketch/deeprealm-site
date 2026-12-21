@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 0, 0]
+VERSION = [1, 1, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 1.0: 3D-оружие в руке, новая графика иконок, красивые поселения",
+            "description": "Alpha 1.1: живые NPC, осады, атмосфера, 3D-предметы",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -669,6 +669,14 @@ def humanoid_geometry():
                     {"origin": [-4, 12, -2], "size": [8, 12, 4], "uv": [16, 16]}]},
                 {"name": "head", "parent": "body", "pivot": [0, 24, 0], "cubes": [
                     {"origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0]}]},
+                {"name": "hair", "parent": "head", "pivot": [0, 30, -3], "cubes": [
+                    {"origin": [-2, 22, -6], "size": [4, 8, 2], "uv": [32, 32]}]},
+                {"name": "eyes", "parent": "head", "pivot": [0, 28, -4], "cubes": [
+                    {"origin": [-3, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]},
+                    {"origin": [1, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]}]},
+                {"name": "eyelids", "parent": "head", "pivot": [0, 28, -4], "cubes": [
+                    {"origin": [-4, 27.5, -4.7], "size": [4, 1, 1], "uv": [0, 32]},
+                    {"origin": [0, 27.5, -4.7], "size": [4, 1, 1], "uv": [0, 36]}]},
                 {"name": "rightArm", "parent": "body", "pivot": [-6, 22, 0], "cubes": [
                     {"origin": [-8, 12, -2], "size": [4, 12, 4], "uv": [40, 16]}]},
                 {"name": "leftArm", "parent": "body", "pivot": [6, 22, 0], "cubes": [
@@ -838,6 +846,36 @@ def animations():
                     "leftArm": {"rotation": {"0": [26, 0, 0], "0.5": [-26, 0, 0], "1": [26, 0, 0]}},
                 },
             },
+            "animation.ln_npc.hair": {
+                "loop": True,
+                "animation_length": 2.0,
+                "bones": {
+                    "hair": {"rotation": [
+                        "math.sin(query.anim_time * 200) * 3 - query.modified_move_speed * 20",
+                        0,
+                        "math.sin(query.anim_time * 130) * 2"]},
+                },
+            },
+            "animation.ln_npc.blink": {
+                "loop": True,
+                "animation_length": 5.0,
+                "bones": {
+                    "eyelids": {"position": {
+                        "0": [0, 0, 0], "4.3": [0, 0, 0], "4.4": [0, -1, 0],
+                        "4.5": [0, 0, 0], "4.6": [0, -1, 0], "4.7": [0, 0, 0],
+                    }},
+                },
+            },
+            "animation.ln_npc.eyes": {
+                "loop": True,
+                "animation_length": 6.0,
+                "bones": {
+                    "eyes": {"position": {
+                        "0": [0, 0, 0], "1.5": [0.7, 0.1, 0], "3.0": [-0.7, 0.1, 0],
+                        "4.5": [0, -0.2, 0], "6.0": [0, 0, 0],
+                    }},
+                },
+            },
             "animation.ln_npc.look_at_target": {
                 "loop": True,
                 "bones": {
@@ -900,9 +938,12 @@ def client_entities():
                         "idle": "animation.ln_npc.idle",
                         "walk": "animation.ln_npc.walk",
                         "look_at_target": "animation.ln_npc.look_at_target",
+                        "hair": "animation.ln_npc.hair",
+                        "blink": "animation.ln_npc.blink",
+                        "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
@@ -921,9 +962,12 @@ def client_entities():
                         "idle": "animation.ln_npc.idle",
                         "walk": "animation.ln_npc.walk",
                         "look_at_target": "animation.ln_npc.look_at_target",
+                        "hair": "animation.ln_npc.hair",
+                        "blink": "animation.ln_npc.blink",
+                        "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
@@ -1021,6 +1065,15 @@ def skin(style):
     box(9, 11, 10, 11, hair)
     box(13, 11, 14, 11, hair)
     box(11, 14, 12, 14, "#8a5a4a")
+
+    # extra islands: pupils, eyelids, hair tail
+    box(56, 16, 63, 19, cfg["eyes"])
+    box(57, 17, 58, 17, "#ffffff")
+    box(0, 32, 15, 39, skin_tone)
+    box(0, 34, 15, 35, shade(skin_tone, 0.9))
+    box(32, 32, 43, 41, hair)
+    box(33, 33, 42, 34, shade(hair, 1.2))
+    box(33, 38, 42, 40, shade(hair, 0.8))
 
     box(16, 16, 39, 31, top)
     box(16, 16, 39, 17, trim)

@@ -16,12 +16,18 @@
         "idle": "animation.ln_npc.idle",
         "walk": "animation.ln_npc.walk",
         "look_at_target": "animation.ln_npc.look_at_target",
+        "hair": "animation.ln_npc.hair",
+        "blink": "animation.ln_npc.blink",
+        "eyes": "animation.ln_npc.eyes",
         "move": "controller.animation.ln_npc.move"
       },
       "scripts": {
         "animate": [
           "look_at_target",
-          "move"
+          "move",
+          "hair",
+          "blink",
+          "eyes"
         ]
       },
       "render_controllers": [
