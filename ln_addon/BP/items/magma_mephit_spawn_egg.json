@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:magma_mephit_spawn_egg",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_magma_mephit_spawn_egg"
+      },
+      "minecraft:display_name": {
+        "value": "Яйцо призыва: магмовый мефит"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:entity_placer": {
+        "entity": "ln:magma_mephit"
+      }
+    }
+  }
+}

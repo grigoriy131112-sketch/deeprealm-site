@@ -1,0 +1,38 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_poltergeist_spawn_egg"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:monster_bone"
+      },
+      {
+        "item": "ln:monster_bone"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      },
+      {
+        "item": "ln:coin"
+      }
+    ],
+    "result": {
+      "item": "ln:poltergeist_spawn_egg",
+      "count": 1
+    }
+  }
+}

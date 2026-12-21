@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_goggles_night"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:shadow_essence"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:rune_shard"
+      }
+    ],
+    "result": {
+      "item": "ln:goggles_night",
+      "count": 1
+    }
+  }
+}

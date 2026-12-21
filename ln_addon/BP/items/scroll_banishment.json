@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_banishment",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_banishment"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: изгнание"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

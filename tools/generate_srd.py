@@ -11,6 +11,7 @@ from PIL import Image, ImageDraw
 from bestiary import quad_assets
 from generate_npc import (Atlas, BP, RP, SKIN_STYLES, add_box, hostile_entity,
                           hx, shade, skin, w)
+import srd_full
 from srd import CREATURES, PALETTES
 from spec import PALETTES as ITEM_PALETTES
 from spec import NS
@@ -175,7 +176,41 @@ def main():
         loot_for(eid, hp)
         spawn_rule(eid, spawn)
 
-    print(f"srd: {len(CREATURES)} creatures")
+    extra = 0
+    for mid, mru, kind, mpal, tier in srd_full.MONSTERS:
+        pal4 = srd_full.palette(mpal)
+        pal = (pal4[0], pal4[3], pal4[2])
+        hp = 18 + tier * 18
+        dmg = 2 + tier * 2
+        speed = 0.26 + 0.02 * min(tier, 5)
+        box = (0.9, 2.3) if kind in ("giant",) else (0.6, 1.95)
+        loot = f"loot_tables/entities/ln_{mid}.json"
+        extra_c = {"minecraft:experience_reward": {"on_death": 10 + tier * 12}}
+        if kind == "giant":
+            extra_c["minecraft:scale"] = {"value": 1.25}
+        w(f"{BP}/entities/{mid}.json", hostile_entity(
+            mid, hp, speed, dmg, loot, attack_range=18 if kind in HUMANOID else 16,
+            box=box, extra=extra_c))
+
+        if kind in HUMANOID:
+            SKIN_STYLES[mid] = dict(skin=pal4[0], hair=pal4[2], top=pal4[1],
+                                    trim=pal4[3], pants=pal4[2], boots=pal4[2],
+                                    eyes=pal4[3])
+            skin(mid).save(f"{RP}/textures/entity/ln_{mid}.png")
+            client_humanoid(mid)
+        elif kind in ("beast", "winged"):
+            dims = dict(BEAST_DIMS[kind])
+            opts = {"wings": (2, 10, 14), "horns": kind == "winged"} if kind == "winged" else {}
+            quad_assets(mid, dims, pal, eye_detail, opts)
+        else:
+            blob_geometry(mid, pal, (9, 9, 9), eye_detail)
+            client_blob(mid)
+
+        loot_for(mid, hp)
+        spawn_rule(mid, "surface" if tier <= 2 and kind in ("humanoid", "beast") else "none")
+        extra += 1
+
+    print(f"srd: {len(CREATURES)} creatures, {extra} expanded")
 
 
 if __name__ == "__main__":

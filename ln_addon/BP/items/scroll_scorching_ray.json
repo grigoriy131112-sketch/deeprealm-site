@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_scorching_ray",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_scorching_ray"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: палящий луч"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -2,11 +2,11 @@
   "format_version": 2,
   "header": {
     "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-    "description": "Alpha 1.2: 3D-броня на теле, оптимизация под телефон",
+    "description": "Alpha 1.3: 770 предметов, 292 существа, два набора",
     "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101",
     "version": [
       1,
-      2,
+      3,
       0
     ],
     "min_engine_version": [
@@ -21,9 +21,20 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102",
       "version": [
         1,
-        2,
+        3,
         0
       ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302",
+      "version": [
+        1,
+        3,
+        0
+      ],
+      "entry": "scripts/main.js"
     }
   ],
   "dependencies": [
@@ -31,9 +42,17 @@
       "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
       "version": [
         1,
-        2,
+        3,
         0
       ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.11.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "1.2.0"
     }
   ],
   "metadata": {

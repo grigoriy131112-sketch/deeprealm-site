@@ -9,44 +9,44 @@ import json
 import os
 import shutil
 
+import srd_full
+import spec
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
+SCRIPTS = os.path.join(ROOT, "ln_addon", "BP")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 2, 0]
+VERSION = [1, 3, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
 API_VERSION = "1.11.0"
 UI_VERSION = "1.2.0"
 
-MANIFEST = {
-    "format_version": 2,
-    "header": {
-        "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 1.2: уровни, народы, осады, живые NPC, лёгкие скрипты",
-        "uuid": SERVER_UUID,
-        "version": VERSION,
-        "min_engine_version": [1, 21, 0],
-    },
-    "modules": [{
+def merge_into_bp():
+    """Scripts live inside the behavior pack, so the addon ships two packs."""
+    path = os.path.join(BP, "manifest.json")
+    with open(path, encoding="utf-8") as f:
+        manifest = json.load(f)
+    modules = [m for m in manifest.get("modules", []) if m.get("type") != "script"]
+    modules.append({
         "type": "script",
         "language": "javascript",
         "uuid": SERVER_MODULE,
         "version": VERSION,
         "entry": "scripts/main.js",
-    }],
-    "dependencies": [
-        {"module_name": "@minecraft/server", "version": API_VERSION},
-        {"module_name": "@minecraft/server-ui", "version": UI_VERSION},
-    ],
-    "metadata": {
-        "authors": ["LEGENDS & NIGHTMARES"],
-        "license": "Original code, no third-party content",
-    },
-}
+    })
+    manifest["modules"] = modules
+    deps = [d for d in manifest.get("dependencies", [])
+            if not str(d.get("module_name", "")).startswith("@minecraft")]
+    deps.append({"module_name": "@minecraft/server", "version": API_VERSION})
+    deps.append({"module_name": "@minecraft/server-ui", "version": UI_VERSION})
+    manifest["dependencies"] = deps
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+        f.write("\n")
 
 MAIN_JS = r'''
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
@@ -164,6 +164,7 @@ function menu(player) {
     .button("Выбрать путь", "textures/items/ln_codex")
     .button("Взять контракт гильдии", "textures/items/ln_guild_contract")
     .button("Фракции и народы")
+    .button("Расы мира")
     .button(horror ? "Выключить режим кошмара" : "Включить режим кошмара",
       "textures/items/ln_horror_talisman")
     .button("Закрыть");
@@ -175,7 +176,10 @@ function menu(player) {
     if (res.selection === 2) {
       new ActionFormData().title("Народы").body(factionsText(player)).button("Понятно").show(player);
     }
-    if (res.selection === 3) toggleHorror(player);
+    if (res.selection === 3) {
+      new ActionFormData().title("Расы мира").body(RACES_TEXT).button("Понятно").show(player);
+    }
+    if (res.selection === 4) toggleHorror(player);
   });
 }
 
@@ -248,6 +252,39 @@ function castScroll(player, id) {
   addXp(player, 2);
 }
 
+/*__SPELL_TABLE__*/
+
+function castSpell(player, id) {
+  const entry = SPELL_SCROLLS[id];
+  if (!entry) return;
+  const kind = entry[0];
+  const level = entry[1];
+  const school = entry[2];
+  const power = 3 + level * 2;
+  if (kind === "damage") {
+    aoe(player, power, 4 + Math.min(6, level), level >= 3);
+    player.playSound("mob.blaze.shoot");
+  } else if (kind === "heal") {
+    player.addEffect("regeneration", 60 + level * 20, { amplifier: Math.min(3, 1 + Math.floor(level / 3)) });
+    player.playSound("random.orb");
+  } else if (kind === "buff") {
+    player.addEffect("absorption", 400 + level * 60, { amplifier: Math.min(2, Math.floor(level / 3)) });
+    player.addEffect("speed", 400 + level * 60, { amplifier: 0 });
+    player.playSound("random.levelup");
+  } else if (kind === "control") {
+    for (const e of player.dimension.getEntities({ location: player.location, maxDistance: 10 + level, families: ["ln_monster"] })) {
+      try {
+        e.addEffect("slowness", 100 + level * 40, { amplifier: 2 });
+        e.addEffect("weakness", 100 + level * 40, { amplifier: 1 });
+      } catch (err) { }
+    }
+    player.playSound("mob.shulker.shoot");
+  } else {
+    player.addEffect("night_vision", 600 + level * 120, { amplifier: 0 });
+    player.playSound("random.orb");
+  }
+}
+
 const WANDS = {
   "ln:wand_magic_missile": 60, "ln:wand_fireballs": 60, "ln:wand_lightning": 60
 };
@@ -314,6 +351,13 @@ world.afterEvents.itemUse.subscribe((ev) => {
     }
     if (id === "ln:dungeon_map") {
       dungeonRun(player);
+      return;
+    }
+    if (SPELL_SCROLLS[id]) {
+      castSpell(player, id);
+      system.run(() => {
+        try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
+      });
       return;
     }
     const srd = SRD_USE[id];
@@ -427,18 +471,23 @@ system.runInterval(() => {
 
 def main():
     os.makedirs(os.path.join(SCRIPTS, "scripts"), exist_ok=True)
-    with open(os.path.join(SCRIPTS, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump(MANIFEST, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    merge_into_bp()
+    spells = {}
+    for sid, ru, school, level, kind in srd_full.SPELLS:
+        item_id = spec.SPELL_ITEM_IDS.get(sid)
+        if item_id:
+            spells[f"ln:{item_id}"] = [kind, level, school]
+    table = "const SPELL_SCROLLS = " + json.dumps(spells, ensure_ascii=False) + ";"
+    races = "\n".join(
+        f"§6{r[1]}§r — {r[2]}; {r[3]}" for r in srd_full.RACES)
+    races_js = "const RACES_TEXT = " + json.dumps("Расы и их дары\n\n" + races, ensure_ascii=False) + ";"
+    js = MAIN_JS.lstrip().replace("/*__SPELL_TABLE__*/", table + "\n" + races_js)
     with open(os.path.join(SCRIPTS, "scripts", "main.js"), "w", encoding="utf-8") as f:
-        f.write(MAIN_JS.lstrip())
+        f.write(js)
     for name in ("settlement.js", "factions.js"):
         extra = os.path.join(HERE, "js", name)
         if os.path.exists(extra):
             shutil.copy(extra, os.path.join(SCRIPTS, "scripts", name))
-    icon = os.path.join(BP, "pack_icon.png")
-    if os.path.exists(icon):
-        shutil.copy(icon, os.path.join(SCRIPTS, "pack_icon.png"))
     print("scripts: main.js", len(MAIN_JS.splitlines()), "lines")
 
 

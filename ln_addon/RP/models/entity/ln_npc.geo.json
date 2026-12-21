@@ -148,6 +148,60 @@
           ]
         },
         {
+          "name": "cloak",
+          "parent": "body",
+          "pivot": [
+            0,
+            22,
+            2
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4,
+                8,
+                1.6
+              ],
+              "size": [
+                8,
+                16,
+                1
+              ],
+              "uv": [
+                44,
+                32
+              ]
+            }
+          ]
+        },
+        {
+          "name": "belt",
+          "parent": "body",
+          "pivot": [
+            0,
+            12,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.2,
+                11,
+                -2.2
+              ],
+              "size": [
+                8.4,
+                1.5,
+                4.4
+              ],
+              "uv": [
+                44,
+                48
+              ]
+            }
+          ]
+        },
+        {
           "name": "eyelids",
           "parent": "head",
           "pivot": [

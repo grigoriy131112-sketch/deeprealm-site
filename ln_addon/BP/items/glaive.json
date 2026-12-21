@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:glaive",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_glaive"
+      },
+      "minecraft:display_name": {
+        "value": "глефа"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 10,
+      "minecraft:durability": {
+        "max_durability": 900
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 16
+      }
+    }
+  }
+}

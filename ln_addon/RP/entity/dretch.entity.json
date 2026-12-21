@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ln:dretch",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ln_dretch"
+      },
+      "geometry": {
+        "default": "geometry.ln_dretch"
+      },
+      "animations": {
+        "look_at_target": "animation.ln_npc.look_at_target"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ln_npc"
+      ],
+      "spawn_egg": {
+        "texture": "ln_dretch_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

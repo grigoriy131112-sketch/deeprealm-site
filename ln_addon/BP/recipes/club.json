@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_club"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:leather"
+      },
+      {
+        "item": "ln:enchanted_wood"
+      },
+      {
+        "item": "ln:iron_fittings"
+      }
+    ],
+    "result": {
+      "item": "ln:club",
+      "count": 1
+    }
+  }
+}

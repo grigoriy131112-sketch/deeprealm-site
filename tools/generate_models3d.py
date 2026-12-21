@@ -144,7 +144,6 @@ def main():
         written += 1
 
     print(f"3d items: {written} attachables, {len(MODELS)} models")
-    build_armor()
 
 
 

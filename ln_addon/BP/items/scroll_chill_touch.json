@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_chill_touch",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_chill_touch"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: прикосновение холода"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

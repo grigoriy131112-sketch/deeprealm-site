@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_finger_of_death",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_finger_of_death"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: перст смерти"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

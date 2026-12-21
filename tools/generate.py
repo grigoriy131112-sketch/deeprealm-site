@@ -388,6 +388,71 @@ def s_boots(d, p, s, dk, lt):
         rect(d, x, 13, x + 3, 13, dk)
 
 
+def s_bracers(d, p, s, dk, lt):
+    for y in (4, 9):
+        rect(d, 3, y, 12, y + 4, dk)
+        rect(d, 4, y + 1, 11, y + 3, p)
+        rect(d, 4, y + 1, 11, y + 1, lt)
+        rect(d, 6, y + 2, 9, y + 2, s)
+
+
+def s_cloak(d, p, s, dk, lt):
+    poly(d, [(5, 2), (10, 2), (13, 15), (2, 15)], dk)
+    poly(d, [(6, 3), (9, 3), (12, 14), (3, 14)], p)
+    rect(d, 7, 2, 8, 3, s)
+    rect(d, 6, 6, 9, 6, s)
+    rect(d, 5, 14, 10, 14, dk)
+
+
+def s_flask(d, p, s, dk, lt):
+    rect(d, 6, 1, 9, 3, dk)
+    rect(d, 7, 2, 8, 2, lt)
+    poly(d, [(5, 4), (10, 4), (12, 9), (12, 13), (3, 13), (3, 9)], dk)
+    poly(d, [(6, 5), (9, 5), (11, 9), (11, 12), (4, 12), (4, 9)], p)
+    rect(d, 6, 5, 9, 5, lt)
+    rect(d, 5, 11, 10, 11, s)
+
+
+def s_horn(d, p, s, dk, lt):
+    poly(d, [(3, 10), (6, 4), (11, 2), (14, 4), (13, 7), (8, 8), (5, 13)], dk)
+    poly(d, [(4, 10), (7, 5), (11, 3), (13, 5), (12, 6), (8, 7), (5, 12)], p)
+    rect(d, 3, 11, 5, 13, s)
+    rect(d, 12, 4, 13, 5, lt)
+
+
+def s_fan(d, p, s, dk, lt):
+    poly(d, [(2, 13), (14, 13), (12, 4), (4, 4)], dk)
+    poly(d, [(3, 12), (13, 12), (11, 5), (5, 5)], p)
+    for x in (6, 8, 10):
+        rect(d, x, 5, x, 12, s)
+    rect(d, 3, 12, 13, 13, lt)
+
+
+def s_pouch(d, p, s, dk, lt):
+    rect(d, 5, 4, 10, 6, dk)
+    poly(d, [(3, 7), (12, 7), (13, 12), (11, 14), (4, 14), (2, 12)], dk)
+    poly(d, [(4, 8), (11, 8), (12, 12), (10, 13), (5, 13), (3, 12)], p)
+    rect(d, 5, 6, 10, 6, lt)
+    rect(d, 7, 10, 8, 11, s)
+
+
+def s_amulet(d, p, s, dk, lt):
+    rect(d, 7, 1, 8, 4, dk)
+    disc(d, 8, 10, 5, dk)
+    disc(d, 8, 10, 4, p)
+    disc(d, 8, 10, 2, s)
+    rect(d, 7, 8, 8, 9, lt)
+
+
+def s_robe(d, p, s, dk, lt):
+    poly(d, [(5, 2), (10, 2), (14, 15), (1, 15)], dk)
+    poly(d, [(6, 3), (9, 3), (13, 14), (2, 14)], p)
+    rect(d, 7, 2, 8, 4, s)
+    rect(d, 6, 6, 9, 6, s)
+    rect(d, 4, 14, 11, 14, dk)
+    rect(d, 6, 8, 9, 12, lt)
+
+
 def s_core(d, p, s, dk, lt):
     disc(d, 8, 8, 6, dk)
     disc(d, 8, 8, 5, p)
@@ -443,6 +508,15 @@ SHAPES = {
     "scale_tool": s_scale_tool, "hide": s_hide, "sword": s_sword, "dagger": s_dagger,
     "warhammer": s_warhammer, "staff": s_staff, "helmet": s_helmet,
     "chestplate": s_chestplate, "leggings": s_leggings, "boots": s_boots,
+    "amulet": s_amulet,
+    "robe": s_robe,
+    "chest": s_chestplate,
+    "bracers": s_bracers,
+    "cloak": s_cloak,
+    "flask": s_flask,
+    "horn": s_horn,
+    "fan": s_fan,
+    "pouch": s_pouch,
     "core": s_core, "crown": s_crown, "coin": None, "fang": None,
 }
 

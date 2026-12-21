@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:light_hammer",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_light_hammer"
+      },
+      "minecraft:display_name": {
+        "value": "лёгкий молот"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:damage": 4,
+      "minecraft:durability": {
+        "max_durability": 540
+      },
+      "minecraft:hand_equipped": true,
+      "minecraft:enchantable": {
+        "slot": "sword",
+        "value": 10
+      }
+    }
+  }
+}

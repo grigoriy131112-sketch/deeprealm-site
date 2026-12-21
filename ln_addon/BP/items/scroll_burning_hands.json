@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_burning_hands",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_burning_hands"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: горящие ладони"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

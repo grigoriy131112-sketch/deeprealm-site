@@ -17,6 +17,7 @@
         "walk": "animation.ln_npc.walk",
         "look_at_target": "animation.ln_npc.look_at_target",
         "hair": "animation.ln_npc.hair",
+        "cloak": "animation.ln_npc.cloak",
         "blink": "animation.ln_npc.blink",
         "eyes": "animation.ln_npc.eyes",
         "move": "controller.animation.ln_npc.move"
@@ -27,7 +28,8 @@
           "move",
           "hair",
           "blink",
-          "eyes"
+          "eyes",
+          "cloak"
         ]
       },
       "render_controllers": [

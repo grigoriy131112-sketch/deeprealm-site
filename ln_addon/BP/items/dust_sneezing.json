@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:dust_sneezing",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_dust_sneezing"
+      },
+      "minecraft:display_name": {
+        "value": "пыль чихания"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

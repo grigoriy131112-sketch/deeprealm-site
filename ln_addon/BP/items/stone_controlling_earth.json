@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:stone_controlling_earth",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_stone_controlling_earth"
+      },
+      "minecraft:display_name": {
+        "value": "камень повеления землёй"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

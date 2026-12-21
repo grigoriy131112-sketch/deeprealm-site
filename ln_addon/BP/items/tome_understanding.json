@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:tome_understanding",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_tome_understanding"
+      },
+      "minecraft:display_name": {
+        "value": "фолиант понимания"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

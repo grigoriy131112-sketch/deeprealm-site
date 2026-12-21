@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_scroll_mage_hand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:paper"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:arcane_crystal"
+      }
+    ],
+    "result": {
+      "item": "ln:scroll_mage_hand",
+      "count": 1
+    }
+  }
+}

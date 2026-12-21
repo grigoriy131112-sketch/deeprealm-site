@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:decanter_endless_water",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_decanter_endless_water"
+      },
+      "minecraft:display_name": {
+        "value": "кувшин бесконечной воды"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:orb_dragonkind2",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_orb_dragonkind2"
+      },
+      "minecraft:display_name": {
+        "value": "сфера драконьего рода (старшая)"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

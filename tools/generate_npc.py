@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 2, 0]
+VERSION = [1, 3, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 1.2: 3D-броня на теле, оптимизация под телефон",
+            "description": "Alpha 1.3: 770 предметов, 292 существа, два набора",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -675,6 +675,10 @@ def humanoid_geometry():
                 {"name": "eyes", "parent": "head", "pivot": [0, 28, -4], "cubes": [
                     {"origin": [-3, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]},
                     {"origin": [1, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]}]},
+                {"name": "cloak", "parent": "body", "pivot": [0, 22, 2], "cubes": [
+                    {"origin": [-4, 8, 1.6], "size": [8, 16, 1], "uv": [44, 32]}]},
+                {"name": "belt", "parent": "body", "pivot": [0, 12, 0], "cubes": [
+                    {"origin": [-4.2, 11, -2.2], "size": [8.4, 1.5, 4.4], "uv": [44, 48]}]},
                 {"name": "eyelids", "parent": "head", "pivot": [0, 28, -4], "cubes": [
                     {"origin": [-4, 27.5, -4.7], "size": [4, 1, 1], "uv": [0, 32]},
                     {"origin": [0, 27.5, -4.7], "size": [4, 1, 1], "uv": [0, 36]}]},
@@ -857,6 +861,15 @@ def animations():
                         "math.sin(query.anim_time * 130) * 2"]},
                 },
             },
+            "animation.ln_npc.cloak": {
+                "loop": True,
+                "animation_length": 2.0,
+                "bones": {
+                    "cloak": {"rotation": [
+                        "-8 - query.modified_move_speed * 26 + math.sin(query.anim_time * 180) * 2",
+                        0, "math.sin(query.anim_time * 120) * 3"]},
+                },
+            },
             "animation.ln_npc.blink": {
                 "loop": True,
                 "animation_length": 5.0,
@@ -940,11 +953,12 @@ def client_entities():
                         "walk": "animation.ln_npc.walk",
                         "look_at_target": "animation.ln_npc.look_at_target",
                         "hair": "animation.ln_npc.hair",
+                        "cloak": "animation.ln_npc.cloak",
                         "blink": "animation.ln_npc.blink",
                         "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
@@ -964,11 +978,12 @@ def client_entities():
                         "walk": "animation.ln_npc.walk",
                         "look_at_target": "animation.ln_npc.look_at_target",
                         "hair": "animation.ln_npc.hair",
+                        "cloak": "animation.ln_npc.cloak",
                         "blink": "animation.ln_npc.blink",
                         "eyes": "animation.ln_npc.eyes",
                         "move": "controller.animation.ln_npc.move",
                     },
-                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes"]},
+                    "scripts": {"animate": ["look_at_target", "move", "hair", "blink", "eyes", "cloak"]},
                     "render_controllers": ["controller.render.ln_npc"],
                     "spawn_egg": {"texture": f"{NS}_{eid}_spawn_egg", "texture_index": 0},
                 },
@@ -981,17 +996,17 @@ SKIN = 64
 
 SKIN_STYLES = {
     "trader": dict(skin="#c99a6a", hair="#4a3524", top="#5a7a4a", trim="#3e5634",
-                   pants="#6a5a44", boots="#3a2a1a", hood=True, eyes="#2a2a33"),
+                   pants="#6a5a44", boots="#3a2a1a", hood=True, eyes="#2a2a33", ears="round"),
     "guard": dict(skin="#c99a6a", hair="#6a6a72", top="#3a4a72", trim="#c8ccd8",
-                  pants="#4a4a58", boots="#2a2a32", eyes="#2a2a33"),
+                  pants="#4a4a58", boots="#2a2a32", eyes="#2a2a33", ears="round"),
     "guild_master": dict(skin="#c99a6a", hair="#c8c0b0", top="#5a3a7a", trim="#e0b84a",
-                         pants="#5a3a7a", boots="#2a1a3a", eyes="#2a2a33"),
+                         pants="#5a3a7a", boots="#2a1a3a", eyes="#2a2a33", beard=True, ears="round"),
     "smith": dict(skin="#b98a5a", hair="#2a2018", top="#6a4a2a", trim="#3a2a18",
-                  pants="#4a4a52", boots="#2a2a30", eyes="#2a2a33", apron=True),
+                  pants="#4a4a52", boots="#2a2a30", eyes="#2a2a33", apron=True, beard=True, ears="round"),
     "alchemist": dict(skin="#c9a07a", hair="#8a8a8a", top="#3a5a44", trim="#d8d0a0",
-                      pants="#3a5a44", boots="#2a2a30", eyes="#2a2a33"),
+                      pants="#3a5a44", boots="#2a2a30", eyes="#2a2a33", ears="round"),
     "healer": dict(skin="#d0a888", hair="#6a5040", top="#d8d8dc", trim="#b03030",
-                   pants="#c8c8d0", boots="#4a4a52", eyes="#2a2a33", cross=True),
+                   pants="#c8c8d0", boots="#4a4a52", eyes="#2a2a33", cross=True, ears="round"),
     "skeleton_knight": dict(skin="#cfc8b0", hair="#a8a088", top="#4a4a58", trim="#8a8a98",
                             pants="#3a3a44", boots="#2a2a32", eyes="#c03030"),
     "shadow_hunter": dict(skin="#2a2436", hair="#14101c", top="#2a2436", trim="#6a4aa0",
@@ -1013,29 +1028,29 @@ SKIN_STYLES = {
     "demon_lord": dict(skin="#c03030", hair="#200404", top="#400808", trim="#ffb040",
                        pants="#300606", boots="#100202", eyes="#ff8020", horned=True),
     "builder": dict(skin="#c99a6a", hair="#3a2a18", top="#8a6a3a", trim="#e0c090",
-                    pants="#5a4a30", boots="#3a2a18", eyes="#2a2a33", apron=True),
+                    pants="#5a4a30", boots="#3a2a18", eyes="#2a2a33", apron=True, ears="round"),
     "captain": dict(skin="#c99a6a", hair="#8a8a92", top="#2a3a5a", trim="#e0b84a",
-                    pants="#2a3050", boots="#1a1a26", eyes="#2a2a33"),
+                    pants="#2a3050", boots="#1a1a26", eyes="#2a2a33", beard=True, ears="round"),
     "elf_trader": dict(skin="#e8d8c0", hair="#e0d090", top="#3a6a4a", trim="#d8c070",
-                       pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a"),
+                       pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a", ears="pointed"),
     "elf_guard": dict(skin="#e8d8c0", hair="#e0d090", top="#4a7a5a", trim="#c0c8d8",
-                      pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a"),
+                      pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a", ears="pointed"),
     "dwarf_smith": dict(skin="#c98a5a", hair="#8a4a1a", top="#5a3a1a", trim="#c8a060",
-                        pants="#4a3a2a", boots="#2a1a10", eyes="#2a2a33", apron=True),
+                        pants="#4a3a2a", boots="#2a1a10", eyes="#2a2a33", apron=True, beard=True, ears="round"),
     "dwarf_guard": dict(skin="#c98a5a", hair="#8a4a1a", top="#4a4a58", trim="#8a8a98",
-                        pants="#3a3a44", boots="#2a2a32", eyes="#2a2a33"),
+                        pants="#3a3a44", boots="#2a2a32", eyes="#2a2a33", beard=True, ears="round"),
     "orc_trader": dict(skin="#5a8a4a", hair="#2a2018", top="#6a4a2a", trim="#a08a50",
-                       pants="#4a3a24", boots="#2a1a10", eyes="#e0c060"),
+                       pants="#4a3a24", boots="#2a1a10", eyes="#e0c060", tusks=True, ears="pointed"),
     "orc_guard": dict(skin="#5a8a4a", hair="#2a2018", top="#4a4a3a", trim="#8a8a70",
-                      pants="#3a3a2a", boots="#2a1a10", eyes="#e0c060"),
+                      pants="#3a3a2a", boots="#2a1a10", eyes="#e0c060", tusks=True, ears="pointed"),
     "goblin_trader": dict(skin="#6a9a4a", hair="#3a2a18", top="#7a5a3a", trim="#c0a060",
-                          pants="#5a4a2a", boots="#3a2a18", eyes="#f0e070"),
+                          pants="#5a4a2a", boots="#3a2a18", eyes="#f0e070", tusks=True, ears="pointed"),
     "goblin_guard": dict(skin="#6a9a4a", hair="#3a2a18", top="#4a4a3a", trim="#8a8a60",
-                         pants="#3a3a28", boots="#2a1a10", eyes="#f0e070"),
+                         pants="#3a3a28", boots="#2a1a10", eyes="#f0e070", tusks=True, ears="pointed"),
     "drow_trader": dict(skin="#4a4a5a", hair="#e0e0f0", top="#2a1a3a", trim="#a060c0",
-                        pants="#1e1228", boots="#14101c", eyes="#e07080"),
+                        pants="#1e1228", boots="#14101c", eyes="#e07080", ears="pointed"),
     "drow_guard": dict(skin="#4a4a5a", hair="#e0e0f0", top="#3a2a4a", trim="#8a4aa0",
-                       pants="#1e1228", boots="#14101c", eyes="#e07080"),
+                       pants="#1e1228", boots="#14101c", eyes="#e07080", ears="pointed"),
 }
 
 
@@ -1061,17 +1076,36 @@ def skin(style):
         box(1, 0, 30, 4, trim)
         for x in (3, 8, 13, 18, 23, 28):
             box(x, 0, x + 1, 1, "#f0e0a0")
+    # face: eyes, brows, race marks. No painted nose - it read as a huge one.
     box(9, 12, 10, 13, cfg["eyes"])
     box(13, 12, 14, 13, cfg["eyes"])
     box(9, 11, 10, 11, hair)
     box(13, 11, 14, 11, hair)
-    box(11, 14, 12, 14, "#8a5a4a")
+    box(10, 14, 13, 14, shade(skin_tone, 0.88))
+    if cfg.get("beard"):
+        box(8, 13, 15, 15, hair)
+        box(9, 12, 14, 12, shade(hair, 0.85))
+    if cfg.get("tusks"):
+        box(9, 13, 9, 14, "#f0ecd8")
+        box(14, 13, 14, 14, "#f0ecd8")
+    if cfg.get("ears") == "pointed":
+        box(0, 10, 1, 11, shade(skin_tone, 1.1))
+        box(30, 10, 31, 11, shade(skin_tone, 1.1))
+        box(0, 12, 0, 12, shade(skin_tone, 1.05))
+        box(31, 12, 31, 12, shade(skin_tone, 1.05))
+    if cfg.get("tattoo"):
+        box(6, 8, 7, 12, cfg["tattoo"])
+        box(24, 8, 25, 12, cfg["tattoo"])
 
     # extra islands: pupils, eyelids, hair tail
     box(56, 16, 63, 19, cfg["eyes"])
     box(57, 17, 58, 17, "#ffffff")
     box(0, 32, 15, 39, skin_tone)
     box(0, 34, 15, 35, shade(skin_tone, 0.9))
+    box(44, 32, 61, 50, cfg["top"])
+    box(45, 33, 60, 34, trim)
+    box(45, 46, 60, 50, shade(cfg["top"], 0.8))
+    box(44, 48, 61, 49, cfg["trim"])
     box(32, 32, 43, 41, hair)
     box(33, 33, 42, 34, shade(hair, 1.2))
     box(33, 38, 42, 40, shade(hair, 0.8))

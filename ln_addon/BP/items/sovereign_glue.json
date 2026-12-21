@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:sovereign_glue",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_sovereign_glue"
+      },
+      "minecraft:display_name": {
+        "value": "суверенный клей"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

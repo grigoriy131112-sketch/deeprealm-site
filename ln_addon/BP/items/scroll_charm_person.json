@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_charm_person",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_charm_person"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: очарование личности"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

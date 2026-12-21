@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_warhammer_srd"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:iron_ingot"
+      },
+      {
+        "item": "ln:enchanted_wood"
+      },
+      {
+        "item": "ln:iron_fittings"
+      }
+    ],
+    "result": {
+      "item": "ln:warhammer_srd",
+      "count": 1
+    }
+  }
+}

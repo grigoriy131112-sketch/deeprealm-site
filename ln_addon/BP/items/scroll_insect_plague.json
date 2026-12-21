@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_insect_plague",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_insect_plague"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: нашествие насекомых"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

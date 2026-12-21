@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_hellish_rebuke",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_hellish_rebuke"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: адская кара"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

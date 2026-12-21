@@ -1,0 +1,27 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:splint_armor",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_splint_armor"
+      },
+      "minecraft:display_name": {
+        "value": "наборный доспех"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:wearable": {
+        "slot": "slot.armor.chest",
+        "protection": 17
+      },
+      "minecraft:durability": {
+        "max_durability": 800
+      }
+    }
+  }
+}

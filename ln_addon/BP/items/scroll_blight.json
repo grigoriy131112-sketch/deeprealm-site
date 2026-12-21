@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_blight",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_blight"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: увядание"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

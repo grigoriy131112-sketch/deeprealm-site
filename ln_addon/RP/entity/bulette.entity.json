@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ln:bulette",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ln_bulette"
+      },
+      "geometry": {
+        "default": "geometry.ln_bulette"
+      },
+      "animations": {
+        "idle": "animation.ln_quad.idle",
+        "walk": "animation.ln_quad.walk",
+        "look_at_target": "animation.ln_npc.look_at_target",
+        "move": "controller.animation.ln_quad.move"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target",
+          "move"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ln_npc"
+      ],
+      "spawn_egg": {
+        "texture": "ln_bulette_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

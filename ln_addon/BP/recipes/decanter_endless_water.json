@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_decanter_endless_water"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:silver_ingot"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:rune_shard"
+      }
+    ],
+    "result": {
+      "item": "ln:decanter_endless_water",
+      "count": 1
+    }
+  }
+}

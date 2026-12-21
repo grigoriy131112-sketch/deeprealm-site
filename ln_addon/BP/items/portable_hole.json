@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:portable_hole",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_portable_hole"
+      },
+      "minecraft:display_name": {
+        "value": "переносная нора"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

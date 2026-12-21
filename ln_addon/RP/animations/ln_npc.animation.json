@@ -159,6 +159,19 @@
         }
       }
     },
+    "animation.ln_npc.cloak": {
+      "loop": true,
+      "animation_length": 2.0,
+      "bones": {
+        "cloak": {
+          "rotation": [
+            "-8 - query.modified_move_speed * 26 + math.sin(query.anim_time * 180) * 2",
+            0,
+            "math.sin(query.anim_time * 120) * 3"
+          ]
+        }
+      }
+    },
     "animation.ln_npc.blink": {
       "loop": true,
       "animation_length": 5.0,

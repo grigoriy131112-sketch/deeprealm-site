@@ -10,8 +10,8 @@ BP = os.path.join(ADDON, "BP")
 SCRIPTS = os.path.join(ADDON, "Scripts")
 RP = os.path.join(ADDON, "RP")
 DIST = os.path.join(ROOT, "dist")
-NAME = "Legends_and_Nightmares_RPG_Core_Alpha_1.2"
-README = os.path.join(ROOT, "docs", "README_ALPHA_1.2.md")
+NAME = "Legends_and_Nightmares_RPG_Core_Alpha_1.3"
+README = os.path.join(ROOT, "docs", "README_ALPHA_1.3.md")
 
 with open(os.path.join(ROOT, "tools", "allowed.json"), encoding="utf-8") as f:
     ALLOWED = json.load(f)
@@ -238,24 +238,20 @@ def main():
         if manifest and not os.path.exists(os.path.join(pack, "pack_icon.png")):
             warnings.append(f"{os.path.basename(pack)}: no pack_icon.png")
 
-        # --- script pack ------------------------------------------------
-    script_manifest = os.path.join(SCRIPTS, "manifest.json")
-    script_entry = os.path.join(SCRIPTS, "scripts", "main.js")
-    if not os.path.exists(script_manifest):
-        warnings.append("script pack missing: ln_addon/Scripts/manifest.json")
+    # --- scripts live inside the behavior pack -------------------------
+    bp_manifest = load(os.path.join(BP, "manifest.json")) or {}
+    script_entry = os.path.join(BP, "scripts", "main.js")
+    if not any(m.get("type") == "script" for m in bp_manifest.get("modules", [])):
+        errors.append("behavior pack has no script module")
+    if not os.path.exists(script_entry):
+        errors.append("script entry BP/scripts/main.js missing")
     else:
-        sm = load(script_manifest)
-        if not any(m.get("type") == "script" for m in sm.get("modules", [])):
-            errors.append("script manifest has no script module")
-        if not os.path.exists(script_entry):
-            errors.append("script entry scripts/main.js missing")
-        else:
-            with open(script_entry, encoding="utf-8") as f:
-                js = f.read()
-            if "@minecraft/server" not in js:
-                errors.append("main.js does not import @minecraft/server")
-            if js.count("{") != js.count("}"):
-                errors.append("main.js has unbalanced braces")
+        with open(script_entry, encoding="utf-8") as f:
+            js = f.read()
+        if "@minecraft/server" not in js:
+            errors.append("main.js does not import @minecraft/server")
+        if js.count("{") != js.count("}"):
+            errors.append("main.js has unbalanced braces")
 
     if errors:
         print("VALIDATION FAILED")
@@ -274,19 +270,10 @@ def main():
             for path in sorted(walk(src)):
                 z.write(path, os.path.relpath(path, src))
 
-    script_pack = os.path.join(DIST, "LN_RPG_Scripts.mcpack")
-    SCRIPT_PACK_SRC = script_pack
-    if os.path.exists(SCRIPTS):
-        with zipfile.ZipFile(script_pack, "w", zipfile.ZIP_DEFLATED) as z:
-            for path in sorted(walk(SCRIPTS)):
-                z.write(path, os.path.relpath(path, SCRIPTS))
-
     out = os.path.join(DIST, NAME + ".mcaddon")
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(bp_pack, "LN_RPG_Core_BP.mcpack")
         z.write(rp_pack, "LN_RPG_Core_RP.mcpack")
-        if os.path.exists(SCRIPT_PACK_SRC):
-            z.write(script_pack, "LN_RPG_Scripts.mcpack")
         if os.path.exists(README):
             z.write(README, os.path.basename(README))
 

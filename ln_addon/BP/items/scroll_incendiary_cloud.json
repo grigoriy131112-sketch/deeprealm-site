@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_incendiary_cloud",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_incendiary_cloud"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: воспламеняющееся облако"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:figurine_owl",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_figurine_owl"
+      },
+      "minecraft:display_name": {
+        "value": "фигурка совы"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

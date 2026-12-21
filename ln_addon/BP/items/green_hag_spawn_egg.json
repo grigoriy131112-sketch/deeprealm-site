@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:green_hag_spawn_egg",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_green_hag_spawn_egg"
+      },
+      "minecraft:display_name": {
+        "value": "Яйцо призыва: зелёная карга"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:entity_placer": {
+        "entity": "ln:green_hag"
+      }
+    }
+  }
+}

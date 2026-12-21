@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_arcane_eye",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_arcane_eye"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: тайный глаз"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ln:ettercap",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ln_ettercap"
+      },
+      "geometry": {
+        "default": "geometry.ln_npc"
+      },
+      "animations": {
+        "idle": "animation.ln_npc.idle",
+        "walk": "animation.ln_npc.walk",
+        "look_at_target": "animation.ln_npc.look_at_target",
+        "hair": "animation.ln_npc.hair",
+        "blink": "animation.ln_npc.blink",
+        "eyes": "animation.ln_npc.eyes",
+        "move": "controller.animation.ln_npc.move"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target",
+          "move",
+          "hair",
+          "blink",
+          "eyes"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ln_npc"
+      ],
+      "spawn_egg": {
+        "texture": "ln_ettercap_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

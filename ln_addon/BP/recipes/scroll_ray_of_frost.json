@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_scroll_ray_of_frost"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:paper"
+      },
+      {
+        "item": "ln:arcane_dust"
+      },
+      {
+        "item": "ln:frost_crystal"
+      }
+    ],
+    "result": {
+      "item": "ln:scroll_ray_of_frost",
+      "count": 1
+    }
+  }
+}

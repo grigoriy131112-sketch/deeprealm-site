@@ -1,0 +1,29 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_studded_leather"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:leather"
+      },
+      {
+        "item": "ln:iron_fittings"
+      },
+      {
+        "item": "ln:reinforced_plank"
+      }
+    ],
+    "result": {
+      "item": "ln:studded_leather",
+      "count": 1
+    }
+  }
+}

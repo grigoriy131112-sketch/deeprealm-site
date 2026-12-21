@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:elixir_invisibility",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_elixir_invisibility"
+      },
+      "minecraft:display_name": {
+        "value": "эликсир невидимости"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}

@@ -591,3 +591,106 @@ for _eid, _ru, _en, _hp, _dmg, _spd, _kind, _pal, _xp, _spawn, _box in SRD_CREAT
                        f"Spawn Egg: {_en}", _egg_colors(_pal)))
     RECIPES.append((f"{_eid}_spawn_egg", "shapeless",
                     ["monster_bone", "monster_bone", "coin", "coin", "coin", "coin"], 1))
+
+
+# --- Alpha 1.3: расширенный SRD (оружие, доспехи, заклинания, чудесные предметы)
+import srd_full as _full  # noqa: E402
+
+_taken = {i[0] for i in ITEMS}
+
+
+def _uid(base):
+    if base not in _taken:
+        _taken.add(base)
+        return base
+    n = 2
+    while f"{base}_{n}" in _taken:
+        n += 1
+    _taken.add(f"{base}_{n}")
+    return f"{base}_{n}"
+
+
+for _id, _ru, _dmg, _pal, _shape in _full.WEAPONS:
+    _iid = _uid(_id)
+    ITEMS.append((_iid, _ru, _id.replace("_", " ").title(), _shape, _pal))
+    EXTRA_COMPONENTS[_iid] = {
+        "minecraft:damage": _dmg, "minecraft:max_stack_size": 1,
+        "minecraft:durability": {"max_durability": 300 + _dmg * 60},
+        "minecraft:hand_equipped": True,
+        "minecraft:enchantable": {"slot": "sword", "value": 6 + _dmg},
+    }
+    RECIPES.append((_iid, "shapeless",
+                    [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"),
+                     "enchanted_wood", "iron_fittings"], 1))
+
+for _id, _ru, _slot, _prot, _pal in _full.ARMOR:
+    _iid = _uid(_id)
+    ITEMS.append((_iid, _ru, _id.replace("_", " ").title(), "chest", _pal))
+    if _slot == "offhand":
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1,
+            "minecraft:wearable": {"slot": "slot.weapon.offhand"},
+        }
+    else:
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1,
+            "minecraft:wearable": {"slot": "slot.armor.chest", "protection": _prot},
+            "minecraft:durability": {"max_durability": 800},
+        }
+    RECIPES.append((_iid, "shapeless",
+                    [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"),
+                     "iron_fittings", "reinforced_plank"], 1))
+
+_SPELL_MAT = {"огонь": "ember_essence", "лёд": "frost_crystal", "молния": "arcane_crystal",
+              "некромантия": "shadow_essence", "свет": "holy_essence", "тьма": "shadow_essence",
+              "аркана": "arcane_crystal", "природа": "alchemical_reagent",
+              "яд": "alchemical_reagent", "кровь": "vampire_dust"}
+
+SPELL_ITEM_IDS = {}
+
+for _id, _ru, _school, _lvl, _kind in _full.SPELLS:
+    _iid = _uid("scroll_" + _id)
+    SPELL_ITEM_IDS[_id] = _iid
+    ITEMS.append((_iid, f"Свиток: {_ru}", f"Scroll: {_id}", "scroll", "paper"))
+    EXTRA_COMPONENTS[_iid] = {"minecraft:max_stack_size": 16}
+    RECIPES.append((_iid, "shapeless",
+                    [V + "paper", "arcane_dust", _SPELL_MAT.get(_school, "arcane_dust")], 1))
+
+for _id, _ru, _shape, _pal, _kind in _full.ITEMS:
+    _iid = _uid(_id)
+    ITEMS.append((_iid, _ru, _id.replace("_", " ").title(), _shape, _pal))
+    if _kind in ("chest", "boots", "head"):
+        _slot = {"chest": "chest", "boots": "feet", "head": "head"}[_kind]
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1,
+            "minecraft:wearable": {"slot": f"slot.armor.{_slot}", "protection": 4},
+        }
+    elif _kind == "offhand":
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1, "minecraft:glint": True,
+            "minecraft:wearable": {"slot": "slot.weapon.offhand"},
+        }
+    elif _kind == "staff":
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:max_stack_size": 1, "minecraft:hand_equipped": True,
+            "minecraft:durability": {"max_durability": 500},
+        }
+    elif _kind == "sword":
+        EXTRA_COMPONENTS[_iid] = {
+            "minecraft:damage": 12, "minecraft:max_stack_size": 1,
+            "minecraft:durability": {"max_durability": 900},
+            "minecraft:hand_equipped": True,
+        }
+    else:
+        EXTRA_COMPONENTS[_iid] = {"minecraft:max_stack_size": 1}
+    RECIPES.append((_iid, "shapeless",
+                    [_MATERIAL_BY_PALETTE.get(_pal, "silver_ingot"),
+                     "arcane_dust", "rune_shard"], 1))
+
+
+for _mid, _mru, _kind, _mpal, _tier in _full.MONSTERS:
+    _p = _full.palette(_mpal)
+    SPAWN_EGGS.append((f"{_mid}_spawn_egg", f"Яйцо призыва: {_mru.lower()}",
+                       f"Spawn Egg: {_mid}", (_p[2], _p[3])))
+    RECIPES.append((f"{_mid}_spawn_egg", "shapeless",
+                    ["monster_bone", "monster_bone", "coin", "coin", "coin", "coin"], 1))

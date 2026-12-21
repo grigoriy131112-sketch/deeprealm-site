@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:gem_brightness",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_gem_brightness"
+      },
+      "minecraft:display_name": {
+        "value": "самоцвет сияния"
+      },
+      "minecraft:max_stack_size": 1
+    }
+  }
+}
