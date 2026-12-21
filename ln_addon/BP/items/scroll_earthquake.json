@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_earthquake",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_earthquake"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: землетрясение"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

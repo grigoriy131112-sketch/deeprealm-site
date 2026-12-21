@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_hunters_mark",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_hunters_mark"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: метка охотника"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

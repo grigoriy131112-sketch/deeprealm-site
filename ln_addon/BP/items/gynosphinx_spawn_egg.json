@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:gynosphinx_spawn_egg",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_gynosphinx_spawn_egg"
+      },
+      "minecraft:display_name": {
+        "value": "Яйцо призыва: гиносфинкс"
+      },
+      "minecraft:max_stack_size": 64,
+      "minecraft:entity_placer": {
+        "entity": "ln:gynosphinx"
+      }
+    }
+  }
+}

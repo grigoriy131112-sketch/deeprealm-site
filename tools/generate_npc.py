@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 3, 0]
+VERSION = [1, 4, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 1.3: 770 предметов, 292 существа, два набора",
+            "description": "Alpha 1.4: все заклинания SRD, 539 существ, туман, рост по расам",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -97,8 +97,17 @@ def base(health, speed, loot, families, extra=None):
     return comps
 
 
+NPC_SCALE = {
+    "dwarf_smith": 0.86, "dwarf_guard": 0.88, "goblin_trader": 0.78,
+    "goblin_guard": 0.8, "elf_trader": 1.04, "elf_guard": 1.05,
+    "drow_trader": 1.03, "drow_guard": 1.04, "orc_trader": 1.1,
+    "orc_guard": 1.12, "captain": 1.05,
+}
+
+
 def npc_entity(eid, health, speed, trade_file, trade_name, stroll=True, avoid=True):
     extra = {
+        "minecraft:scale": {"value": NPC_SCALE.get(eid, 1.0)},
         "minecraft:trade_table": {"table": trade_file, "display_name": trade_name},
         "minecraft:behavior.look_at_player": {
             "priority": 5, "look_distance": 8, "probability": 0.06},

@@ -47,6 +47,9 @@
       "minecraft:behavior.float": {
         "priority": 0
       },
+      "minecraft:scale": {
+        "value": 1.1
+      },
       "minecraft:trade_table": {
         "table": "trading/ln_orc_trades.json",
         "display_name": "Орк-торговец"

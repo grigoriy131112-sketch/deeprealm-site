@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_dispel_evil_good",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_dispel_evil_good"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: изгнание зла и добра"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

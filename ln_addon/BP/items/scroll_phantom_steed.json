@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_phantom_steed",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_phantom_steed"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: призрачный скакун"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

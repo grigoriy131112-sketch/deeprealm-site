@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_conjure_elemental",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_conjure_elemental"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: призыв элементаля"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

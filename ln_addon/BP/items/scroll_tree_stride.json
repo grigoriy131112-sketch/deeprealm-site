@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_tree_stride",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_tree_stride"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: шаг по деревьям"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

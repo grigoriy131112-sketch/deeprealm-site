@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_fog_cloud",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_fog_cloud"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: облако тумана"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

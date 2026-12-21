@@ -1,6 +1,6 @@
 # Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **779**. Все рецепты доступны на верстаке.
+Всего рецептов: **1015**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -995,6 +995,567 @@ adamantine_ingot . adamantine_ingot
 ### buckler → 1 шт.
 Бесформенный: iron_ingot + iron_fittings + reinforced_plank
 
+### scroll_blade_ward → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_booming_blade → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_control_flames → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_create_bonfire → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_dancing_lights → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_friends → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_frostbite → 1 шт.
+Бесформенный: paper + arcane_dust + frost_crystal
+
+### scroll_green_flame_blade → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_mending → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_produce_flame → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_shillelagh → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_spare_the_dying → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_sword_burst → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_thaumaturgy → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_thorn_whip → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_thunderclap → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_toll_the_dead → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_true_strike → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_vicious_mockery → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_word_of_radiance → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_absorb_elements → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_animal_friendship → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_armor_of_agathys → 1 шт.
+Бесформенный: paper + arcane_dust + frost_crystal
+
+### scroll_arms_of_hadar → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_bane → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_chromatic_orb → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_command → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_compelled_duel → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_create_destroy_water → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_detect_evil_good → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_detect_poison → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_disguise_self → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_dissonant_whispers → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_ensnaring_strike → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_faerie_fire → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_fog_cloud → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_goodberry → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_hex → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_hunters_mark → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_illusory_script → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_protection_evil_good → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_purify_food_drink → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_sanctuary → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_searing_smite → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_shield_of_faith → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_silent_image → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_tashas_hideous_laughter → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_wrathful_smite → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_zephyr_strike → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_alter_self → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_arcane_lock → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_augury → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_barkskin → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_branding_smite → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_calm_emotions → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_cloud_of_daggers → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_continual_flame → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_darkness → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_detect_thoughts → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_dragon_breath → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_enhance_ability → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_enlarge_reduce → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_enthrall → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_find_steed → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_find_traps → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_flame_blade → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_gentle_repose → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_gust_of_wind → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_heat_metal → 1 шт.
+Бесформенный: paper + arcane_dust + ember_essence
+
+### scroll_lesser_restoration → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_locate_animals_plants → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_magic_mouth → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_magic_weapon → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_misty_step → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_pass_without_trace → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_phantasmal_force → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_protection_from_poison → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_ray_of_enfeeblement → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_rope_trick → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_silence → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_suggestion → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_warding_bond → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_zone_of_truth → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_animate_dead → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_bestow_curse → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_blink → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_counterspell → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_glyph_of_warding → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_magic_circle → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_major_image → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_nondetection → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_phantom_steed → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_plant_growth → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_protection_energy → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_remove_curse → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_revivify → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_sending → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_sleet_storm → 1 шт.
+Бесформенный: paper + arcane_dust + frost_crystal
+
+### scroll_tongues → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_water_walk → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_wind_wall → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_conjure_woodland → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_control_water → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_divination → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_dominate_beast → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_fabricate → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_giant_insect → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_guardian_of_faith → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_hallucinatory_terrain → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_locate_creature → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_phantasmal_killer → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_private_sanctum → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_resilient_sphere → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_secret_chest → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_stone_shape → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_animate_objects → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_antilife_shell → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_awaken → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_commune → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_commune_with_nature → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_conjure_elemental → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_contact_other_plane → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_creation → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_dispel_evil_good → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_dream → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_geas → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_greater_restoration → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_hallow → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_legend_lore → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_mislead → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_modify_memory → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_passwall → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_planar_binding → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_raise_dead → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_reincarnate → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_seeming → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_telekinesis → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_tree_stride → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_arcane_gate → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_blade_barrier → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_conjure_fey → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_contingency → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_create_undead → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_eyebite → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_find_the_path → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_flesh_to_stone → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_forbiddance → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_globe_of_invulnerability → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_guards_and_wards → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_harm → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_magic_jar → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_mass_suggestion → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_move_earth → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_planar_ally → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_programmed_illusion → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_wall_of_ice → 1 шт.
+Бесформенный: paper + arcane_dust + frost_crystal
+
+### scroll_wall_of_thorns → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_wind_walk → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_word_of_recall → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_mirage_arcane → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_project_image → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_resurrection → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_reverse_gravity → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_sequester → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_simulacrum → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_symbol → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_whirlwind → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_antimagic_field → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_clone → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_control_weather → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_demiplane → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_earthquake → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_feeblemind → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_glibness → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_holy_aura → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_maze → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_mind_blank → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_power_word_stun → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_telepathy → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_astral_projection → 1 шт.
+Бесформенный: paper + arcane_dust + shadow_essence
+
+### scroll_gate → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_power_word_heal → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_prismatic_wall → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_shapechange → 1 шт.
+Бесформенный: paper + arcane_dust + alchemical_reagent
+
+### scroll_true_polymorph → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
+### scroll_true_resurrection → 1 шт.
+Бесформенный: paper + arcane_dust + holy_essence
+
+### scroll_weird → 1 шт.
+Бесформенный: paper + arcane_dust + arcane_crystal
+
 ### scroll_fire_bolt → 1 шт.
 Бесформенный: paper + arcane_dust + ember_essence
 
@@ -1804,6 +2365,153 @@ adamantine_ingot . adamantine_ingot
 
 ### winged_boots → 1 шт.
 Бесформенный: moonstone + arcane_dust + rune_shard
+
+### aboleth_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### androsphinx_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### gynosphinx_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### behir_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### bodak_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### dao_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### djinni_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### efreeti_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### marid_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### dragon_turtle_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### drider_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### faerie_dragon_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### flumph_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### fomorian_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### galeb_duhr_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### githyanki_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### githzerai_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### grell_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### guardian_naga_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### hook_horror_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### jackalwere_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### kenku_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### merfolk_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### merrow_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### mezzoloth_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### nothic_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### piercer_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### rakshasa_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### sahuagin_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### stirge_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### tarrasque_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### wereboar_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### wererat_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### weretiger_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_red_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_blue_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_green_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_black_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_white_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_brass_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_bronze_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_copper_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_silver_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### adult_gold_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ancient_red_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ancient_gold_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ancient_blue_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ancient_black_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### ancient_silver_spawn_egg → 1 шт.
+Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
 
 ### bandit_spawn_egg → 1 шт.
 Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin

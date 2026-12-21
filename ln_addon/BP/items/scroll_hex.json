@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_hex",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_hex"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: сглаз"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

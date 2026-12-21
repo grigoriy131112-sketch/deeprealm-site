@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_magic_mouth",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_magic_mouth"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: волшебные уста"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

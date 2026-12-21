@@ -8,7 +8,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
 DOT = [("firefly", (255, 240, 140), (0, 0)), ("ash", (150, 146, 150), (4, 0)),
-       ("spark", (255, 170, 90), (8, 0)), ("dust", (200, 180, 130), (12, 0))]
+       ("spark", (255, 170, 90), (8, 0)), ("dust", (200, 180, 130), (12, 0)),
+       ("mist", (215, 225, 235), (0, 4))]
 
 
 def texture():
@@ -64,6 +65,7 @@ def main():
         "ash": ((4, 0), [0.6, 0.58, 0.6, 0.8], 0.05, 6.0, -0.02, 0.05),
         "spark": ((8, 0), [1.0, 0.7, 0.35, 1.0], 0.4, 1.2, -0.1, 0.05),
         "dust": ((12, 0), [0.85, 0.78, 0.6, 0.7], 0.08, 5.0, -0.01, 0.06),
+        "mist": ((0, 4), [0.85, 0.9, 0.95, 0.35], 0.03, 8.0, 0.0, 0.9),
     }
     for name, (uv, color, speed, life, gravity, size) in specs.items():
         with open(os.path.join(RP, "particles", f"{name}.json"), "w", encoding="utf-8") as f:

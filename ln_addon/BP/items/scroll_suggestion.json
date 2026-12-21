@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_suggestion",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_suggestion"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: внушение"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

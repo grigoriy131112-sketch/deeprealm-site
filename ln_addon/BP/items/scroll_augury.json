@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_augury",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_augury"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: предзнаменование"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

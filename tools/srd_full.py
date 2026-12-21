@@ -21,6 +21,56 @@ KIND_WINGED = "winged"
 KIND_BLOB = "blob"
 
 MONSTER_TEXT = """
+aboleth|аболет|blob|teal|5
+androsphinx|андросфинкс|beast|gold|5
+gynosphinx|гиносфинкс|beast|gold|4
+behir|бехир|beast|blue|4
+bodak|бодак|humanoid|shadow|3
+dao|дао|giant|stone|4
+djinni|джинн|giant|teal|4
+efreeti|эфрити|giant|ember|4
+marid|марид|giant|blue|4
+dragon_turtle|дракон-черепаха|beast|teal|5
+drider|драйдер|humanoid|shadow|3
+faerie_dragon|феерический дракон|winged|purple|1
+flumph|фламф|blob|white|1
+fomorian|фоморианец|giant|hide|4
+galeb_duhr|галеб дур|blob|stone|2
+githyanki|гитьянки|humanoid|steel|3
+githzerai|гитзерай|humanoid|cloth|3
+grell|грелл|blob|purple|2
+guardian_naga|нага-хранитель|beast|green|4
+hook_horror|крюковой ужас|humanoid|hide|2
+jackalwere|шакал-оборотень|humanoid|hide|1
+kenku|кенку|humanoid|black|1
+merfolk|мерфолк|humanoid|teal|1
+merrow|мерроу|humanoid|teal|2
+mezzoloth|меццолот|humanoid|ebony|3
+nothic|нотик|blob|green|2
+piercer|пронзатель|blob|stone|1
+rakshasa|ракшаса|humanoid|orange|4
+sahuagin|сахуагин|humanoid|teal|2
+stirge|стурж|winged|red|1
+tarrasque|тарраск|giant|hide|5
+wereboar|вервольф-кабан|humanoid|hide|3
+wererat|крысолюд|humanoid|hide|2
+weretiger|тигролюд|humanoid|orange|3
+adult_red|взрослый красный дракон|winged|red_dragon|5
+adult_blue|взрослый синий дракон|winged|blue_dragon|5
+adult_green|взрослый зелёный дракон|winged|green_dragon|5
+adult_black|взрослый чёрный дракон|winged|black_dragon|5
+adult_white|взрослый белый дракон|winged|white_dragon|5
+adult_brass|взрослый латунный дракон|winged|gold|5
+adult_bronze|взрослый бронзовый дракон|winged|bronze|5
+adult_copper|взрослый медный дракон|winged|ember|5
+adult_silver|взрослый серебряный дракон|winged|silver|5
+adult_gold|взрослый золотой дракон|winged|gold|5
+ancient_red|древний красный дракон|winged|red_dragon|5
+ancient_gold|древний золотой дракон|winged|gold|5
+ancient_blue|древний синий дракон|winged|blue_dragon|5
+ancient_black|древний чёрный дракон|winged|black_dragon|5
+ancient_silver|древний серебряный дракон|winged|silver|5
+
 bandit|разбойник|humanoid|leather|1
 cultist|культист|humanoid|shadow|1
 thug|громила|humanoid|leather|1
@@ -276,6 +326,194 @@ buckler|баклер|offhand|2|steel
 """
 
 SPELL_TEXT = """
+blade_ward|защита от клинков|аркана|0|buff
+booming_blade|громовой клинок|молния|0|damage
+control_flames|управление огнём|огонь|0|utility
+create_bonfire|создание костра|огонь|0|damage
+dancing_lights|пляшущие огни|аркана|0|utility
+friends|дружба|аркана|0|utility
+frostbite|обморожение|лёд|0|damage
+green_flame_blade|клинок зелёного пламени|огонь|0|damage
+mending|починка|аркана|0|utility
+produce_flame|создание пламени|огонь|0|utility
+shillelagh|дубинка друида|природа|0|buff
+spare_the_dying|пощада умирающего|свет|0|heal
+sword_burst|взрыв клинка|аркана|0|damage
+thaumaturgy|тауматургия|аркана|0|utility
+thorn_whip|терновый хлыст|природа|0|damage
+thunderclap|раскат грома|молния|0|damage
+toll_the_dead|звон по мёртвым|некромантия|0|damage
+true_strike|истинный удар|аркана|0|buff
+vicious_mockery|злая насмешка|тьма|0|damage
+word_of_radiance|слово сияния|свет|0|damage
+absorb_elements|поглощение стихий|природа|1|buff
+animal_friendship|дружба с животными|природа|1|control
+armor_of_agathys|доспех Агатиса|лёд|1|buff
+arms_of_hadar|руки Хадара|тьма|1|damage
+bane|порча|тьма|1|control
+chromatic_orb|хроматический шар|аркана|1|damage
+command|приказ|свет|1|control
+compelled_duel|вызов на дуэль|свет|1|control
+create_destroy_water|создание и уничтожение воды|природа|1|utility
+detect_evil_good|обнаружение зла и добра|свет|1|utility
+detect_poison|обнаружение яда|природа|1|utility
+disguise_self|маскировка|аркана|1|utility
+dissonant_whispers|диссонирующий шёпот|тьма|1|damage
+ensnaring_strike|опутывающий удар|природа|1|control
+faerie_fire|волшебный огонь|свет|1|buff
+fog_cloud|облако тумана|природа|1|control
+goodberry|добрые ягоды|природа|1|heal
+hex|сглаз|тьма|1|damage
+hunters_mark|метка охотника|природа|1|buff
+illusory_script|иллюзорный текст|аркана|1|utility
+protection_evil_good|защита от зла и добра|свет|1|buff
+purify_food_drink|очищение еды и питья|природа|1|utility
+sanctuary|убежище|свет|1|buff
+searing_smite|палящая кара|огонь|1|damage
+shield_of_faith|щит веры|свет|1|buff
+silent_image|беззвучный образ|аркана|1|utility
+tashas_hideous_laughter|ужасный смех Таши|аркана|1|control
+wrathful_smite|гневная кара|свет|1|damage
+zephyr_strike|удар зефира|природа|1|damage
+alter_self|изменение себя|аркана|2|buff
+arcane_lock|тайный замок|аркана|2|utility
+augury|предзнаменование|свет|2|utility
+barkskin|кора|природа|2|buff
+branding_smite|клеймящая кара|свет|2|damage
+calm_emotions|успокоение эмоций|свет|2|control
+cloud_of_daggers|облако кинжалов|аркана|2|damage
+continual_flame|вечное пламя|огонь|2|utility
+darkness|тьма|тьма|2|control
+detect_thoughts|чтение мыслей|аркана|2|utility
+dragon_breath|дыхание дракона|огонь|2|damage
+enhance_ability|усиление способности|аркана|2|buff
+enlarge_reduce|увеличение и уменьшение|аркана|2|buff
+enthrall|очарование|аркана|2|control
+find_steed|поиск скакуна|природа|2|utility
+find_traps|поиск ловушек|природа|2|utility
+flame_blade|пламенный клинок|огонь|2|damage
+gentle_repose|упокоение|некромантия|2|utility
+gust_of_wind|порыв ветра|природа|2|control
+heat_metal|нагрев металла|огонь|2|damage
+lesser_restoration|малое восстановление|свет|2|heal
+locate_animals_plants|поиск животных и растений|природа|2|utility
+magic_mouth|волшебные уста|аркана|2|utility
+magic_weapon|волшебное оружие|аркана|2|buff
+misty_step|туманный шаг|аркана|2|utility
+pass_without_trace|без следа|природа|2|utility
+phantasmal_force|фантазменная сила|аркана|2|damage
+protection_from_poison|защита от яда|природа|2|buff
+ray_of_enfeeblement|луч слабости|некромантия|2|control
+rope_trick|трюк с верёвкой|аркана|2|utility
+silence|тишина|аркана|2|control
+suggestion|внушение|аркана|2|control
+warding_bond|защитная связь|свет|2|buff
+zone_of_truth|зона правды|свет|2|control
+animate_dead|оживление мёртвых|некромантия|3|utility
+bestow_curse|наложение проклятия|некромантия|3|control
+blink|мерцание|аркана|3|buff
+counterspell|контрзаклинание|аркана|3|control
+glyph_of_warding|знак защиты|аркана|3|utility
+magic_circle|магический круг|свет|3|buff
+major_image|большой образ|аркана|3|utility
+nondetection|необнаружимость|аркана|3|buff
+phantom_steed|призрачный скакун|аркана|3|utility
+plant_growth|рост растений|природа|3|control
+protection_energy|защита от энергии|аркана|3|buff
+remove_curse|снятие проклятия|свет|3|heal
+revivify|оживление|свет|3|heal
+sending|послание|аркана|3|utility
+sleet_storm|мокрый снег|лёд|3|damage
+tongues|языки|аркана|3|utility
+water_walk|хождение по воде|природа|3|buff
+wind_wall|стена ветра|природа|3|control
+conjure_woodland|призыв лесных существ|природа|4|utility
+control_water|управление водой|природа|4|control
+divination|предсказание|свет|4|utility
+dominate_beast|подчинение зверя|природа|4|control
+fabricate|изготовление|аркана|4|utility
+giant_insect|гигантское насекомое|природа|4|utility
+guardian_of_faith|страж веры|свет|4|damage
+hallucinatory_terrain|иллюзорная местность|аркана|4|control
+locate_creature|поиск существа|природа|4|utility
+phantasmal_killer|фантазменный убийца|аркана|4|damage
+private_sanctum|личное святилище|аркана|4|utility
+resilient_sphere|упругий шар|аркана|4|buff
+secret_chest|тайный сундук|аркана|4|utility
+stone_shape|обработка камня|природа|4|utility
+animate_objects|оживление предметов|аркана|5|utility
+antilife_shell|оболочка против жизни|некромантия|5|buff
+awaken|пробуждение|природа|5|utility
+commune|связь с богом|свет|5|utility
+commune_with_nature|связь с природой|природа|5|utility
+conjure_elemental|призыв элементаля|природа|5|utility
+contact_other_plane|связь с иным планом|аркана|5|utility
+creation|создание|аркана|5|utility
+dispel_evil_good|изгнание зла и добра|свет|5|damage
+dream|сон|аркана|5|utility
+geas|гейс|аркана|5|control
+greater_restoration|высшее восстановление|свет|5|heal
+hallow|освящение|свет|5|utility
+legend_lore|знание легенд|аркана|5|utility
+mislead|обман|аркана|5|utility
+modify_memory|изменение памяти|аркана|5|control
+passwall|проход сквозь стену|аркана|5|utility
+planar_binding|планарные оковы|аркана|5|control
+raise_dead|воскрешение|некромантия|5|heal
+reincarnate|перевоплощение|природа|5|heal
+seeming|личина|аркана|5|utility
+telekinesis|телекинез|аркана|5|control
+tree_stride|шаг по деревьям|природа|5|utility
+arcane_gate|тайные врата|аркана|6|utility
+blade_barrier|барьер клинков|аркана|6|damage
+conjure_fey|призыв феи|природа|6|utility
+contingency|непредвиденное|аркана|6|buff
+create_undead|создание нежити|некромантия|6|utility
+eyebite|дурной глаз|некромантия|6|control
+find_the_path|поиск пути|природа|6|utility
+flesh_to_stone|плоть в камень|природа|6|control
+forbiddance|запрет|свет|6|utility
+globe_of_invulnerability|сфера неуязвимости|аркана|6|buff
+guards_and_wards|стражи и защита|аркана|6|utility
+harm|вред|некромантия|6|damage
+magic_jar|магический сосуд|некромантия|6|utility
+mass_suggestion|массовое внушение|аркана|6|control
+move_earth|движение земли|природа|6|control
+planar_ally|планарный союзник|аркана|6|utility
+programmed_illusion|запрограммированный образ|аркана|6|utility
+wall_of_ice|ледяная стена|лёд|6|control
+wall_of_thorns|стена шипов|природа|6|damage
+wind_walk|хождение по ветру|природа|6|buff
+word_of_recall|слово возврата|свет|6|utility
+mirage_arcane|мираж|аркана|7|utility
+project_image|проекция образа|аркана|7|utility
+resurrection|воскрешение (полное)|свет|7|heal
+reverse_gravity|обратная гравитация|аркана|7|control
+sequester|изоляция|аркана|7|utility
+simulacrum|симулякр|аркана|7|utility
+symbol|символ|аркана|7|control
+whirlwind|вихрь|природа|7|damage
+antimagic_field|поле антимагии|аркана|8|control
+clone|клон|некромантия|8|utility
+control_weather|управление погодой|природа|8|utility
+demiplane|полуплан|аркана|8|utility
+earthquake|землетрясение|природа|8|damage
+feeblemind|слабоумие|аркана|8|control
+glibness|красноречие|аркана|8|buff
+holy_aura|святая аура|свет|8|buff
+maze|лабиринт|аркана|8|control
+mind_blank|пустой разум|аркана|8|buff
+power_word_stun|слово силы: оглушение|аркана|8|control
+telepathy|телепатия|аркана|8|utility
+astral_projection|астральная проекция|некромантия|9|utility
+gate|врата|аркана|9|utility
+power_word_heal|слово силы: исцеление|свет|9|heal
+prismatic_wall|призматическая стена|аркана|9|control
+shapechange|изменение формы|природа|9|buff
+true_polymorph|истинное превращение|аркана|9|control
+true_resurrection|истинное воскрешение|свет|9|heal
+weird|ужас|аркана|9|control
+
 fire_bolt|огненный снаряд|огонь|0|damage
 ray_of_frost|луч холода|лёд|0|damage
 shocking_grasp|электрошок|молния|0|damage

@@ -47,6 +47,9 @@
       "minecraft:behavior.float": {
         "priority": 0
       },
+      "minecraft:scale": {
+        "value": 1.03
+      },
       "minecraft:trade_table": {
         "table": "trading/ln_drow_trades.json",
         "display_name": "Дроу-торговец"

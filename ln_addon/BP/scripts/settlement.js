@@ -583,6 +583,14 @@ function atmosphere() {
         dim.spawnParticle("ln:ash", { x: loc.x, y: loc.y + 2, z: loc.z });
         continue;
       }
+      const misty = (night >= 22000 || night <= 2000) || (night >= 11500 && night <= 13500);
+      if (misty) {
+        for (let i = 0; i < 2; i++) {
+          const dx = (Math.random() - 0.5) * 10;
+          const dz = (Math.random() - 0.5) * 10;
+          dim.spawnParticle("ln:mist", { x: loc.x + dx, y: loc.y + 0.4, z: loc.z + dz });
+        }
+      }
       if (night >= 13000 && night <= 23000) {
         dim.spawnParticle("ln:firefly", { x: loc.x, y: loc.y + 1.4, z: loc.z });
       } else if (Math.random() < 0.35) {

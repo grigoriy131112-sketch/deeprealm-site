@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_word_of_radiance",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_word_of_radiance"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: слово сияния"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

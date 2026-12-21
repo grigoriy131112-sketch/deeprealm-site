@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_stone_shape",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_stone_shape"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: обработка камня"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

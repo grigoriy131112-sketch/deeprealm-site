@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_giant_insect",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_giant_insect"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: гигантское насекомое"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

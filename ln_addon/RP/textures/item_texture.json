@@ -656,6 +656,567 @@
     "ln_buckler": {
       "textures": "textures/items/buckler"
     },
+    "ln_scroll_blade_ward": {
+      "textures": "textures/items/scroll_blade_ward"
+    },
+    "ln_scroll_booming_blade": {
+      "textures": "textures/items/scroll_booming_blade"
+    },
+    "ln_scroll_control_flames": {
+      "textures": "textures/items/scroll_control_flames"
+    },
+    "ln_scroll_create_bonfire": {
+      "textures": "textures/items/scroll_create_bonfire"
+    },
+    "ln_scroll_dancing_lights": {
+      "textures": "textures/items/scroll_dancing_lights"
+    },
+    "ln_scroll_friends": {
+      "textures": "textures/items/scroll_friends"
+    },
+    "ln_scroll_frostbite": {
+      "textures": "textures/items/scroll_frostbite"
+    },
+    "ln_scroll_green_flame_blade": {
+      "textures": "textures/items/scroll_green_flame_blade"
+    },
+    "ln_scroll_mending": {
+      "textures": "textures/items/scroll_mending"
+    },
+    "ln_scroll_produce_flame": {
+      "textures": "textures/items/scroll_produce_flame"
+    },
+    "ln_scroll_shillelagh": {
+      "textures": "textures/items/scroll_shillelagh"
+    },
+    "ln_scroll_spare_the_dying": {
+      "textures": "textures/items/scroll_spare_the_dying"
+    },
+    "ln_scroll_sword_burst": {
+      "textures": "textures/items/scroll_sword_burst"
+    },
+    "ln_scroll_thaumaturgy": {
+      "textures": "textures/items/scroll_thaumaturgy"
+    },
+    "ln_scroll_thorn_whip": {
+      "textures": "textures/items/scroll_thorn_whip"
+    },
+    "ln_scroll_thunderclap": {
+      "textures": "textures/items/scroll_thunderclap"
+    },
+    "ln_scroll_toll_the_dead": {
+      "textures": "textures/items/scroll_toll_the_dead"
+    },
+    "ln_scroll_true_strike": {
+      "textures": "textures/items/scroll_true_strike"
+    },
+    "ln_scroll_vicious_mockery": {
+      "textures": "textures/items/scroll_vicious_mockery"
+    },
+    "ln_scroll_word_of_radiance": {
+      "textures": "textures/items/scroll_word_of_radiance"
+    },
+    "ln_scroll_absorb_elements": {
+      "textures": "textures/items/scroll_absorb_elements"
+    },
+    "ln_scroll_animal_friendship": {
+      "textures": "textures/items/scroll_animal_friendship"
+    },
+    "ln_scroll_armor_of_agathys": {
+      "textures": "textures/items/scroll_armor_of_agathys"
+    },
+    "ln_scroll_arms_of_hadar": {
+      "textures": "textures/items/scroll_arms_of_hadar"
+    },
+    "ln_scroll_bane": {
+      "textures": "textures/items/scroll_bane"
+    },
+    "ln_scroll_chromatic_orb": {
+      "textures": "textures/items/scroll_chromatic_orb"
+    },
+    "ln_scroll_command": {
+      "textures": "textures/items/scroll_command"
+    },
+    "ln_scroll_compelled_duel": {
+      "textures": "textures/items/scroll_compelled_duel"
+    },
+    "ln_scroll_create_destroy_water": {
+      "textures": "textures/items/scroll_create_destroy_water"
+    },
+    "ln_scroll_detect_evil_good": {
+      "textures": "textures/items/scroll_detect_evil_good"
+    },
+    "ln_scroll_detect_poison": {
+      "textures": "textures/items/scroll_detect_poison"
+    },
+    "ln_scroll_disguise_self": {
+      "textures": "textures/items/scroll_disguise_self"
+    },
+    "ln_scroll_dissonant_whispers": {
+      "textures": "textures/items/scroll_dissonant_whispers"
+    },
+    "ln_scroll_ensnaring_strike": {
+      "textures": "textures/items/scroll_ensnaring_strike"
+    },
+    "ln_scroll_faerie_fire": {
+      "textures": "textures/items/scroll_faerie_fire"
+    },
+    "ln_scroll_fog_cloud": {
+      "textures": "textures/items/scroll_fog_cloud"
+    },
+    "ln_scroll_goodberry": {
+      "textures": "textures/items/scroll_goodberry"
+    },
+    "ln_scroll_hex": {
+      "textures": "textures/items/scroll_hex"
+    },
+    "ln_scroll_hunters_mark": {
+      "textures": "textures/items/scroll_hunters_mark"
+    },
+    "ln_scroll_illusory_script": {
+      "textures": "textures/items/scroll_illusory_script"
+    },
+    "ln_scroll_protection_evil_good": {
+      "textures": "textures/items/scroll_protection_evil_good"
+    },
+    "ln_scroll_purify_food_drink": {
+      "textures": "textures/items/scroll_purify_food_drink"
+    },
+    "ln_scroll_sanctuary": {
+      "textures": "textures/items/scroll_sanctuary"
+    },
+    "ln_scroll_searing_smite": {
+      "textures": "textures/items/scroll_searing_smite"
+    },
+    "ln_scroll_shield_of_faith": {
+      "textures": "textures/items/scroll_shield_of_faith"
+    },
+    "ln_scroll_silent_image": {
+      "textures": "textures/items/scroll_silent_image"
+    },
+    "ln_scroll_tashas_hideous_laughter": {
+      "textures": "textures/items/scroll_tashas_hideous_laughter"
+    },
+    "ln_scroll_wrathful_smite": {
+      "textures": "textures/items/scroll_wrathful_smite"
+    },
+    "ln_scroll_zephyr_strike": {
+      "textures": "textures/items/scroll_zephyr_strike"
+    },
+    "ln_scroll_alter_self": {
+      "textures": "textures/items/scroll_alter_self"
+    },
+    "ln_scroll_arcane_lock": {
+      "textures": "textures/items/scroll_arcane_lock"
+    },
+    "ln_scroll_augury": {
+      "textures": "textures/items/scroll_augury"
+    },
+    "ln_scroll_barkskin": {
+      "textures": "textures/items/scroll_barkskin"
+    },
+    "ln_scroll_branding_smite": {
+      "textures": "textures/items/scroll_branding_smite"
+    },
+    "ln_scroll_calm_emotions": {
+      "textures": "textures/items/scroll_calm_emotions"
+    },
+    "ln_scroll_cloud_of_daggers": {
+      "textures": "textures/items/scroll_cloud_of_daggers"
+    },
+    "ln_scroll_continual_flame": {
+      "textures": "textures/items/scroll_continual_flame"
+    },
+    "ln_scroll_darkness": {
+      "textures": "textures/items/scroll_darkness"
+    },
+    "ln_scroll_detect_thoughts": {
+      "textures": "textures/items/scroll_detect_thoughts"
+    },
+    "ln_scroll_dragon_breath": {
+      "textures": "textures/items/scroll_dragon_breath"
+    },
+    "ln_scroll_enhance_ability": {
+      "textures": "textures/items/scroll_enhance_ability"
+    },
+    "ln_scroll_enlarge_reduce": {
+      "textures": "textures/items/scroll_enlarge_reduce"
+    },
+    "ln_scroll_enthrall": {
+      "textures": "textures/items/scroll_enthrall"
+    },
+    "ln_scroll_find_steed": {
+      "textures": "textures/items/scroll_find_steed"
+    },
+    "ln_scroll_find_traps": {
+      "textures": "textures/items/scroll_find_traps"
+    },
+    "ln_scroll_flame_blade": {
+      "textures": "textures/items/scroll_flame_blade"
+    },
+    "ln_scroll_gentle_repose": {
+      "textures": "textures/items/scroll_gentle_repose"
+    },
+    "ln_scroll_gust_of_wind": {
+      "textures": "textures/items/scroll_gust_of_wind"
+    },
+    "ln_scroll_heat_metal": {
+      "textures": "textures/items/scroll_heat_metal"
+    },
+    "ln_scroll_lesser_restoration": {
+      "textures": "textures/items/scroll_lesser_restoration"
+    },
+    "ln_scroll_locate_animals_plants": {
+      "textures": "textures/items/scroll_locate_animals_plants"
+    },
+    "ln_scroll_magic_mouth": {
+      "textures": "textures/items/scroll_magic_mouth"
+    },
+    "ln_scroll_magic_weapon": {
+      "textures": "textures/items/scroll_magic_weapon"
+    },
+    "ln_scroll_misty_step": {
+      "textures": "textures/items/scroll_misty_step"
+    },
+    "ln_scroll_pass_without_trace": {
+      "textures": "textures/items/scroll_pass_without_trace"
+    },
+    "ln_scroll_phantasmal_force": {
+      "textures": "textures/items/scroll_phantasmal_force"
+    },
+    "ln_scroll_protection_from_poison": {
+      "textures": "textures/items/scroll_protection_from_poison"
+    },
+    "ln_scroll_ray_of_enfeeblement": {
+      "textures": "textures/items/scroll_ray_of_enfeeblement"
+    },
+    "ln_scroll_rope_trick": {
+      "textures": "textures/items/scroll_rope_trick"
+    },
+    "ln_scroll_silence": {
+      "textures": "textures/items/scroll_silence"
+    },
+    "ln_scroll_suggestion": {
+      "textures": "textures/items/scroll_suggestion"
+    },
+    "ln_scroll_warding_bond": {
+      "textures": "textures/items/scroll_warding_bond"
+    },
+    "ln_scroll_zone_of_truth": {
+      "textures": "textures/items/scroll_zone_of_truth"
+    },
+    "ln_scroll_animate_dead": {
+      "textures": "textures/items/scroll_animate_dead"
+    },
+    "ln_scroll_bestow_curse": {
+      "textures": "textures/items/scroll_bestow_curse"
+    },
+    "ln_scroll_blink": {
+      "textures": "textures/items/scroll_blink"
+    },
+    "ln_scroll_counterspell": {
+      "textures": "textures/items/scroll_counterspell"
+    },
+    "ln_scroll_glyph_of_warding": {
+      "textures": "textures/items/scroll_glyph_of_warding"
+    },
+    "ln_scroll_magic_circle": {
+      "textures": "textures/items/scroll_magic_circle"
+    },
+    "ln_scroll_major_image": {
+      "textures": "textures/items/scroll_major_image"
+    },
+    "ln_scroll_nondetection": {
+      "textures": "textures/items/scroll_nondetection"
+    },
+    "ln_scroll_phantom_steed": {
+      "textures": "textures/items/scroll_phantom_steed"
+    },
+    "ln_scroll_plant_growth": {
+      "textures": "textures/items/scroll_plant_growth"
+    },
+    "ln_scroll_protection_energy": {
+      "textures": "textures/items/scroll_protection_energy"
+    },
+    "ln_scroll_remove_curse": {
+      "textures": "textures/items/scroll_remove_curse"
+    },
+    "ln_scroll_revivify": {
+      "textures": "textures/items/scroll_revivify"
+    },
+    "ln_scroll_sending": {
+      "textures": "textures/items/scroll_sending"
+    },
+    "ln_scroll_sleet_storm": {
+      "textures": "textures/items/scroll_sleet_storm"
+    },
+    "ln_scroll_tongues": {
+      "textures": "textures/items/scroll_tongues"
+    },
+    "ln_scroll_water_walk": {
+      "textures": "textures/items/scroll_water_walk"
+    },
+    "ln_scroll_wind_wall": {
+      "textures": "textures/items/scroll_wind_wall"
+    },
+    "ln_scroll_conjure_woodland": {
+      "textures": "textures/items/scroll_conjure_woodland"
+    },
+    "ln_scroll_control_water": {
+      "textures": "textures/items/scroll_control_water"
+    },
+    "ln_scroll_divination": {
+      "textures": "textures/items/scroll_divination"
+    },
+    "ln_scroll_dominate_beast": {
+      "textures": "textures/items/scroll_dominate_beast"
+    },
+    "ln_scroll_fabricate": {
+      "textures": "textures/items/scroll_fabricate"
+    },
+    "ln_scroll_giant_insect": {
+      "textures": "textures/items/scroll_giant_insect"
+    },
+    "ln_scroll_guardian_of_faith": {
+      "textures": "textures/items/scroll_guardian_of_faith"
+    },
+    "ln_scroll_hallucinatory_terrain": {
+      "textures": "textures/items/scroll_hallucinatory_terrain"
+    },
+    "ln_scroll_locate_creature": {
+      "textures": "textures/items/scroll_locate_creature"
+    },
+    "ln_scroll_phantasmal_killer": {
+      "textures": "textures/items/scroll_phantasmal_killer"
+    },
+    "ln_scroll_private_sanctum": {
+      "textures": "textures/items/scroll_private_sanctum"
+    },
+    "ln_scroll_resilient_sphere": {
+      "textures": "textures/items/scroll_resilient_sphere"
+    },
+    "ln_scroll_secret_chest": {
+      "textures": "textures/items/scroll_secret_chest"
+    },
+    "ln_scroll_stone_shape": {
+      "textures": "textures/items/scroll_stone_shape"
+    },
+    "ln_scroll_animate_objects": {
+      "textures": "textures/items/scroll_animate_objects"
+    },
+    "ln_scroll_antilife_shell": {
+      "textures": "textures/items/scroll_antilife_shell"
+    },
+    "ln_scroll_awaken": {
+      "textures": "textures/items/scroll_awaken"
+    },
+    "ln_scroll_commune": {
+      "textures": "textures/items/scroll_commune"
+    },
+    "ln_scroll_commune_with_nature": {
+      "textures": "textures/items/scroll_commune_with_nature"
+    },
+    "ln_scroll_conjure_elemental": {
+      "textures": "textures/items/scroll_conjure_elemental"
+    },
+    "ln_scroll_contact_other_plane": {
+      "textures": "textures/items/scroll_contact_other_plane"
+    },
+    "ln_scroll_creation": {
+      "textures": "textures/items/scroll_creation"
+    },
+    "ln_scroll_dispel_evil_good": {
+      "textures": "textures/items/scroll_dispel_evil_good"
+    },
+    "ln_scroll_dream": {
+      "textures": "textures/items/scroll_dream"
+    },
+    "ln_scroll_geas": {
+      "textures": "textures/items/scroll_geas"
+    },
+    "ln_scroll_greater_restoration": {
+      "textures": "textures/items/scroll_greater_restoration"
+    },
+    "ln_scroll_hallow": {
+      "textures": "textures/items/scroll_hallow"
+    },
+    "ln_scroll_legend_lore": {
+      "textures": "textures/items/scroll_legend_lore"
+    },
+    "ln_scroll_mislead": {
+      "textures": "textures/items/scroll_mislead"
+    },
+    "ln_scroll_modify_memory": {
+      "textures": "textures/items/scroll_modify_memory"
+    },
+    "ln_scroll_passwall": {
+      "textures": "textures/items/scroll_passwall"
+    },
+    "ln_scroll_planar_binding": {
+      "textures": "textures/items/scroll_planar_binding"
+    },
+    "ln_scroll_raise_dead": {
+      "textures": "textures/items/scroll_raise_dead"
+    },
+    "ln_scroll_reincarnate": {
+      "textures": "textures/items/scroll_reincarnate"
+    },
+    "ln_scroll_seeming": {
+      "textures": "textures/items/scroll_seeming"
+    },
+    "ln_scroll_telekinesis": {
+      "textures": "textures/items/scroll_telekinesis"
+    },
+    "ln_scroll_tree_stride": {
+      "textures": "textures/items/scroll_tree_stride"
+    },
+    "ln_scroll_arcane_gate": {
+      "textures": "textures/items/scroll_arcane_gate"
+    },
+    "ln_scroll_blade_barrier": {
+      "textures": "textures/items/scroll_blade_barrier"
+    },
+    "ln_scroll_conjure_fey": {
+      "textures": "textures/items/scroll_conjure_fey"
+    },
+    "ln_scroll_contingency": {
+      "textures": "textures/items/scroll_contingency"
+    },
+    "ln_scroll_create_undead": {
+      "textures": "textures/items/scroll_create_undead"
+    },
+    "ln_scroll_eyebite": {
+      "textures": "textures/items/scroll_eyebite"
+    },
+    "ln_scroll_find_the_path": {
+      "textures": "textures/items/scroll_find_the_path"
+    },
+    "ln_scroll_flesh_to_stone": {
+      "textures": "textures/items/scroll_flesh_to_stone"
+    },
+    "ln_scroll_forbiddance": {
+      "textures": "textures/items/scroll_forbiddance"
+    },
+    "ln_scroll_globe_of_invulnerability": {
+      "textures": "textures/items/scroll_globe_of_invulnerability"
+    },
+    "ln_scroll_guards_and_wards": {
+      "textures": "textures/items/scroll_guards_and_wards"
+    },
+    "ln_scroll_harm": {
+      "textures": "textures/items/scroll_harm"
+    },
+    "ln_scroll_magic_jar": {
+      "textures": "textures/items/scroll_magic_jar"
+    },
+    "ln_scroll_mass_suggestion": {
+      "textures": "textures/items/scroll_mass_suggestion"
+    },
+    "ln_scroll_move_earth": {
+      "textures": "textures/items/scroll_move_earth"
+    },
+    "ln_scroll_planar_ally": {
+      "textures": "textures/items/scroll_planar_ally"
+    },
+    "ln_scroll_programmed_illusion": {
+      "textures": "textures/items/scroll_programmed_illusion"
+    },
+    "ln_scroll_wall_of_ice": {
+      "textures": "textures/items/scroll_wall_of_ice"
+    },
+    "ln_scroll_wall_of_thorns": {
+      "textures": "textures/items/scroll_wall_of_thorns"
+    },
+    "ln_scroll_wind_walk": {
+      "textures": "textures/items/scroll_wind_walk"
+    },
+    "ln_scroll_word_of_recall": {
+      "textures": "textures/items/scroll_word_of_recall"
+    },
+    "ln_scroll_mirage_arcane": {
+      "textures": "textures/items/scroll_mirage_arcane"
+    },
+    "ln_scroll_project_image": {
+      "textures": "textures/items/scroll_project_image"
+    },
+    "ln_scroll_resurrection": {
+      "textures": "textures/items/scroll_resurrection"
+    },
+    "ln_scroll_reverse_gravity": {
+      "textures": "textures/items/scroll_reverse_gravity"
+    },
+    "ln_scroll_sequester": {
+      "textures": "textures/items/scroll_sequester"
+    },
+    "ln_scroll_simulacrum": {
+      "textures": "textures/items/scroll_simulacrum"
+    },
+    "ln_scroll_symbol": {
+      "textures": "textures/items/scroll_symbol"
+    },
+    "ln_scroll_whirlwind": {
+      "textures": "textures/items/scroll_whirlwind"
+    },
+    "ln_scroll_antimagic_field": {
+      "textures": "textures/items/scroll_antimagic_field"
+    },
+    "ln_scroll_clone": {
+      "textures": "textures/items/scroll_clone"
+    },
+    "ln_scroll_control_weather": {
+      "textures": "textures/items/scroll_control_weather"
+    },
+    "ln_scroll_demiplane": {
+      "textures": "textures/items/scroll_demiplane"
+    },
+    "ln_scroll_earthquake": {
+      "textures": "textures/items/scroll_earthquake"
+    },
+    "ln_scroll_feeblemind": {
+      "textures": "textures/items/scroll_feeblemind"
+    },
+    "ln_scroll_glibness": {
+      "textures": "textures/items/scroll_glibness"
+    },
+    "ln_scroll_holy_aura": {
+      "textures": "textures/items/scroll_holy_aura"
+    },
+    "ln_scroll_maze": {
+      "textures": "textures/items/scroll_maze"
+    },
+    "ln_scroll_mind_blank": {
+      "textures": "textures/items/scroll_mind_blank"
+    },
+    "ln_scroll_power_word_stun": {
+      "textures": "textures/items/scroll_power_word_stun"
+    },
+    "ln_scroll_telepathy": {
+      "textures": "textures/items/scroll_telepathy"
+    },
+    "ln_scroll_astral_projection": {
+      "textures": "textures/items/scroll_astral_projection"
+    },
+    "ln_scroll_gate": {
+      "textures": "textures/items/scroll_gate"
+    },
+    "ln_scroll_power_word_heal": {
+      "textures": "textures/items/scroll_power_word_heal"
+    },
+    "ln_scroll_prismatic_wall": {
+      "textures": "textures/items/scroll_prismatic_wall"
+    },
+    "ln_scroll_shapechange": {
+      "textures": "textures/items/scroll_shapechange"
+    },
+    "ln_scroll_true_polymorph": {
+      "textures": "textures/items/scroll_true_polymorph"
+    },
+    "ln_scroll_true_resurrection": {
+      "textures": "textures/items/scroll_true_resurrection"
+    },
+    "ln_scroll_weird": {
+      "textures": "textures/items/scroll_weird"
+    },
     "ln_scroll_fire_bolt": {
       "textures": "textures/items/scroll_fire_bolt"
     },
@@ -1717,6 +2278,153 @@
     },
     "ln_black_dragon_spawn_egg": {
       "textures": "textures/items/black_dragon_spawn_egg"
+    },
+    "ln_aboleth_spawn_egg": {
+      "textures": "textures/items/aboleth_spawn_egg"
+    },
+    "ln_androsphinx_spawn_egg": {
+      "textures": "textures/items/androsphinx_spawn_egg"
+    },
+    "ln_gynosphinx_spawn_egg": {
+      "textures": "textures/items/gynosphinx_spawn_egg"
+    },
+    "ln_behir_spawn_egg": {
+      "textures": "textures/items/behir_spawn_egg"
+    },
+    "ln_bodak_spawn_egg": {
+      "textures": "textures/items/bodak_spawn_egg"
+    },
+    "ln_dao_spawn_egg": {
+      "textures": "textures/items/dao_spawn_egg"
+    },
+    "ln_djinni_spawn_egg": {
+      "textures": "textures/items/djinni_spawn_egg"
+    },
+    "ln_efreeti_spawn_egg": {
+      "textures": "textures/items/efreeti_spawn_egg"
+    },
+    "ln_marid_spawn_egg": {
+      "textures": "textures/items/marid_spawn_egg"
+    },
+    "ln_dragon_turtle_spawn_egg": {
+      "textures": "textures/items/dragon_turtle_spawn_egg"
+    },
+    "ln_drider_spawn_egg": {
+      "textures": "textures/items/drider_spawn_egg"
+    },
+    "ln_faerie_dragon_spawn_egg": {
+      "textures": "textures/items/faerie_dragon_spawn_egg"
+    },
+    "ln_flumph_spawn_egg": {
+      "textures": "textures/items/flumph_spawn_egg"
+    },
+    "ln_fomorian_spawn_egg": {
+      "textures": "textures/items/fomorian_spawn_egg"
+    },
+    "ln_galeb_duhr_spawn_egg": {
+      "textures": "textures/items/galeb_duhr_spawn_egg"
+    },
+    "ln_githyanki_spawn_egg": {
+      "textures": "textures/items/githyanki_spawn_egg"
+    },
+    "ln_githzerai_spawn_egg": {
+      "textures": "textures/items/githzerai_spawn_egg"
+    },
+    "ln_grell_spawn_egg": {
+      "textures": "textures/items/grell_spawn_egg"
+    },
+    "ln_guardian_naga_spawn_egg": {
+      "textures": "textures/items/guardian_naga_spawn_egg"
+    },
+    "ln_hook_horror_spawn_egg": {
+      "textures": "textures/items/hook_horror_spawn_egg"
+    },
+    "ln_jackalwere_spawn_egg": {
+      "textures": "textures/items/jackalwere_spawn_egg"
+    },
+    "ln_kenku_spawn_egg": {
+      "textures": "textures/items/kenku_spawn_egg"
+    },
+    "ln_merfolk_spawn_egg": {
+      "textures": "textures/items/merfolk_spawn_egg"
+    },
+    "ln_merrow_spawn_egg": {
+      "textures": "textures/items/merrow_spawn_egg"
+    },
+    "ln_mezzoloth_spawn_egg": {
+      "textures": "textures/items/mezzoloth_spawn_egg"
+    },
+    "ln_nothic_spawn_egg": {
+      "textures": "textures/items/nothic_spawn_egg"
+    },
+    "ln_piercer_spawn_egg": {
+      "textures": "textures/items/piercer_spawn_egg"
+    },
+    "ln_rakshasa_spawn_egg": {
+      "textures": "textures/items/rakshasa_spawn_egg"
+    },
+    "ln_sahuagin_spawn_egg": {
+      "textures": "textures/items/sahuagin_spawn_egg"
+    },
+    "ln_stirge_spawn_egg": {
+      "textures": "textures/items/stirge_spawn_egg"
+    },
+    "ln_tarrasque_spawn_egg": {
+      "textures": "textures/items/tarrasque_spawn_egg"
+    },
+    "ln_wereboar_spawn_egg": {
+      "textures": "textures/items/wereboar_spawn_egg"
+    },
+    "ln_wererat_spawn_egg": {
+      "textures": "textures/items/wererat_spawn_egg"
+    },
+    "ln_weretiger_spawn_egg": {
+      "textures": "textures/items/weretiger_spawn_egg"
+    },
+    "ln_adult_red_spawn_egg": {
+      "textures": "textures/items/adult_red_spawn_egg"
+    },
+    "ln_adult_blue_spawn_egg": {
+      "textures": "textures/items/adult_blue_spawn_egg"
+    },
+    "ln_adult_green_spawn_egg": {
+      "textures": "textures/items/adult_green_spawn_egg"
+    },
+    "ln_adult_black_spawn_egg": {
+      "textures": "textures/items/adult_black_spawn_egg"
+    },
+    "ln_adult_white_spawn_egg": {
+      "textures": "textures/items/adult_white_spawn_egg"
+    },
+    "ln_adult_brass_spawn_egg": {
+      "textures": "textures/items/adult_brass_spawn_egg"
+    },
+    "ln_adult_bronze_spawn_egg": {
+      "textures": "textures/items/adult_bronze_spawn_egg"
+    },
+    "ln_adult_copper_spawn_egg": {
+      "textures": "textures/items/adult_copper_spawn_egg"
+    },
+    "ln_adult_silver_spawn_egg": {
+      "textures": "textures/items/adult_silver_spawn_egg"
+    },
+    "ln_adult_gold_spawn_egg": {
+      "textures": "textures/items/adult_gold_spawn_egg"
+    },
+    "ln_ancient_red_spawn_egg": {
+      "textures": "textures/items/ancient_red_spawn_egg"
+    },
+    "ln_ancient_gold_spawn_egg": {
+      "textures": "textures/items/ancient_gold_spawn_egg"
+    },
+    "ln_ancient_blue_spawn_egg": {
+      "textures": "textures/items/ancient_blue_spawn_egg"
+    },
+    "ln_ancient_black_spawn_egg": {
+      "textures": "textures/items/ancient_black_spawn_egg"
+    },
+    "ln_ancient_silver_spawn_egg": {
+      "textures": "textures/items/ancient_silver_spawn_egg"
     },
     "ln_bandit_spawn_egg": {
       "textures": "textures/items/bandit_spawn_egg"

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:scroll_cloud_of_daggers",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_scroll_cloud_of_daggers"
+      },
+      "minecraft:display_name": {
+        "value": "Свиток: облако кинжалов"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}
