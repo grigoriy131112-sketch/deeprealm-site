@@ -68,9 +68,10 @@
 
 ## LEGENDS & NIGHTMARES (Minecraft Bedrock RPG, add-on)
 
-- Alpha 0.6: 120 предметов, 129 рецептов, 21 сущность (6 NPC, 11 монстров,
-  4 босса), 80 сделок, 3 набора (BP/RP/Scripts). Скрипты: уровни, пути,
-  свитки, контракты, кошмар. Исходники: `/workspace/project`; в GitHub —
+- Alpha 0.7: 122 предмета, 131 рецепт, 23 сущности (8 NPC, 11 монстров,
+  4 босса), 97 сделок, 3 набора (BP/RP/Scripts). Скрипты: уровни, пути,
+  свитки, контракты, кошмар, поселения с рейдами и стройкой, диалоги, фазы
+  боссов. Исходники: `/workspace/project`; в GitHub —
   `grigoriy131112-sketch/deeprealm-site`, ветка `legends-and-nightmares`.
   Детали и команды — `LEGENDS_AND_NIGHTMARES.md` в этой папке.
 - Игра пользователя: Bedrock 26.45 (линейка 1.26.x). `minecraft:pushable`
