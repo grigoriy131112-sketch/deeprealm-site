@@ -1,0 +1,150 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:enchanted_wood",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:moonstone",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 14
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:griffin_feather",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 10,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 22
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_helmet",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 26
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:scout_chest",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:alchemical_reagent",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:griffin_talon",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 7
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:moonstone",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 5
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

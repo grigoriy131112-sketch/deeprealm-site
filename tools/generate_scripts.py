@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "Scripts")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [0, 8, 0]
+VERSION = [0, 9, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -26,7 +26,7 @@ MANIFEST = {
     "format_version": 2,
     "header": {
         "name": "LEGENDS & NIGHTMARES — Скриптовое ядро",
-        "description": "Alpha 0.8: уровни, классы, зелья и свитки SRD, поселения, рейды",
+        "description": "Alpha 0.9: уровни, народы и фракции, караваны, склепы",
         "uuid": SERVER_UUID,
         "version": VERSION,
         "min_engine_version": [1, 21, 0],
@@ -52,7 +52,8 @@ MAIN_JS = r'''
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { foundOutpost } from "./settlement.js";
+import "./settlement.js";
+import { charterMenu, dungeonRun, factionsText, addRep, factionOfNpc, caravanTick } from "./factions.js";
 
 const MOB_XP = {
   "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,
@@ -162,6 +163,7 @@ function menu(player) {
     )
     .button("Выбрать путь", "textures/items/ln_codex")
     .button("Взять контракт гильдии", "textures/items/ln_guild_contract")
+    .button("Фракции и народы")
     .button(horror ? "Выключить режим кошмара" : "Включить режим кошмара",
       "textures/items/ln_horror_talisman")
     .button("Закрыть");
@@ -170,7 +172,10 @@ function menu(player) {
     if (res.canceled) return;
     if (res.selection === 0) chooseClass(player);
     if (res.selection === 1) startQuest(player);
-    if (res.selection === 2) toggleHorror(player);
+    if (res.selection === 2) {
+      new ActionFormData().title("Народы").body(factionsText(player)).button("Понятно").show(player);
+    }
+    if (res.selection === 3) toggleHorror(player);
   });
 }
 
@@ -303,11 +308,12 @@ world.afterEvents.itemUse.subscribe((ev) => {
     }
     if (id === "ln:settlement_charter") {
       system.run(() => {
-        try {
-          foundOutpost(player);
-          player.runCommand("clear @s ln:settlement_charter 1");
-        } catch (err) { player.sendMessage("§cНе удалось основать поселение: " + err); }
+        try { charterMenu(player); } catch (err) { player.sendMessage("§cОшибка устава: " + err); }
       });
+      return;
+    }
+    if (id === "ln:dungeon_map") {
+      dungeonRun(player);
       return;
     }
     const srd = SRD_USE[id];
@@ -382,6 +388,10 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
   } catch (err) { }
 });
 
+system.runInterval(() => {
+  try { caravanTick(); } catch (err) { }
+}, 100);
+
 // passive class effects + horror ambience
 system.runInterval(() => {
   for (const player of world.getAllPlayers()) {
@@ -421,9 +431,10 @@ def main():
         f.write("\n")
     with open(os.path.join(SCRIPTS, "scripts", "main.js"), "w", encoding="utf-8") as f:
         f.write(MAIN_JS.lstrip())
-    extra = os.path.join(HERE, "js", "settlement.js")
-    if os.path.exists(extra):
-        shutil.copy(extra, os.path.join(SCRIPTS, "scripts", "settlement.js"))
+    for name in ("settlement.js", "factions.js"):
+        extra = os.path.join(HERE, "js", name)
+        if os.path.exists(extra):
+            shutil.copy(extra, os.path.join(SCRIPTS, "scripts", name))
     icon = os.path.join(BP, "pack_icon.png")
     if os.path.exists(icon):
         shutil.copy(icon, os.path.join(SCRIPTS, "pack_icon.png"))

@@ -1,0 +1,150 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 3
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:alchemical_reagent",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 5
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:rune_shard",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 9
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:arcane_dust",
+                  "quantity": 3
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 15
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:dagger_plus1",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 25
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:bag_tricks",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 3,
+              "trader_exp": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:arcane_crystal",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:mimic_tooth",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 5
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:rune_shard",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

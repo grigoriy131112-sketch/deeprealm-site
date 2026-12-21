@@ -1,7 +1,8 @@
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
-import { foundOutpost } from "./settlement.js";
+import "./settlement.js";
+import { charterMenu, dungeonRun, factionsText, addRep, factionOfNpc, caravanTick } from "./factions.js";
 
 const MOB_XP = {
   "ln:skeleton_knight": 25, "ln:shadow_hunter": 20, "ln:mimic": 35,
@@ -111,6 +112,7 @@ function menu(player) {
     )
     .button("Выбрать путь", "textures/items/ln_codex")
     .button("Взять контракт гильдии", "textures/items/ln_guild_contract")
+    .button("Фракции и народы")
     .button(horror ? "Выключить режим кошмара" : "Включить режим кошмара",
       "textures/items/ln_horror_talisman")
     .button("Закрыть");
@@ -119,7 +121,10 @@ function menu(player) {
     if (res.canceled) return;
     if (res.selection === 0) chooseClass(player);
     if (res.selection === 1) startQuest(player);
-    if (res.selection === 2) toggleHorror(player);
+    if (res.selection === 2) {
+      new ActionFormData().title("Народы").body(factionsText(player)).button("Понятно").show(player);
+    }
+    if (res.selection === 3) toggleHorror(player);
   });
 }
 
@@ -252,11 +257,12 @@ world.afterEvents.itemUse.subscribe((ev) => {
     }
     if (id === "ln:settlement_charter") {
       system.run(() => {
-        try {
-          foundOutpost(player);
-          player.runCommand("clear @s ln:settlement_charter 1");
-        } catch (err) { player.sendMessage("§cНе удалось основать поселение: " + err); }
+        try { charterMenu(player); } catch (err) { player.sendMessage("§cОшибка устава: " + err); }
       });
+      return;
+    }
+    if (id === "ln:dungeon_map") {
+      dungeonRun(player);
       return;
     }
     const srd = SRD_USE[id];
@@ -330,6 +336,10 @@ world.afterEvents.playerSpawn.subscribe((ev) => {
     });
   } catch (err) { }
 });
+
+system.runInterval(() => {
+  try { caravanTick(); } catch (err) { }
+}, 100);
 
 // passive class effects + horror ambience
 system.runInterval(() => {

@@ -1,0 +1,150 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 5
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:iron_fittings",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 20,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:mithril_ingot",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 10,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 20
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_ingot",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 30
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:war_hammer",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 40
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:adamantine_helmet",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 3,
+              "trader_exp": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 32,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:mithril_ingot",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:adamantine_ingot",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 24
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

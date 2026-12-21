@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [0, 8, 0]
+VERSION = [0, 9, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -44,7 +44,7 @@ def manifests():
         "format_version": 2,
         "header": {
             "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
-            "description": "Alpha 0.8: бестиарий SRD, новые поселения, рынки",
+            "description": "Alpha 0.9: народы, фракции, караваны, склепы, небо",
             "uuid": BP_UUID,
             "version": VERSION,
             "min_engine_version": [1, 21, 0],
@@ -229,6 +229,16 @@ NPCS = [
     ("healer", 24, 0.24, "trading/ln_healer_trades.json", "Лекарь", True, True),
     ("builder", 28, 0.24, "trading/ln_builder_trades.json", "Строитель", True, True),
     ("captain", 55, 0.30, "trading/ln_captain_trades.json", "Капитан", True, False),
+    ("elf_trader", 26, 0.26, "trading/ln_elf_trades.json", "Эльф-торговец", True, True),
+    ("elf_guard", 50, 0.32, "trading/ln_elf_trades.json", "Эльфийский страж", False, False),
+    ("dwarf_smith", 34, 0.24, "trading/ln_dwarf_trades.json", "Гном-кузнец", True, True),
+    ("dwarf_guard", 52, 0.26, "trading/ln_dwarf_trades.json", "Гном-страж", False, False),
+    ("orc_trader", 34, 0.28, "trading/ln_orc_trades.json", "Орк-торговец", True, True),
+    ("orc_guard", 60, 0.34, "trading/ln_orc_trades.json", "Орк-страж", False, False),
+    ("goblin_trader", 20, 0.32, "trading/ln_goblin_trades.json", "Гоблин-торговец", True, True),
+    ("goblin_guard", 28, 0.34, "trading/ln_goblin_trades.json", "Гоблин-страж", False, False),
+    ("drow_trader", 32, 0.30, "trading/ln_drow_trades.json", "Дроу-торговец", True, True),
+    ("drow_guard", 58, 0.34, "trading/ln_drow_trades.json", "Дроу-страж", False, False),
 ]
 
 MOBS = [
@@ -429,6 +439,76 @@ TRADES = {
             trade([("coin", 60)], [("warden_badge", 1)], 2, 8),
         ]}]},
     ],
+    "ln_elf_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 8)], [("enchanted_wood", 4)], 16, 2),
+            trade([("coin", 10)], [("moonstone", 2)], 12, 2),
+            trade([("coin", 14)], [("griffin_feather", 2)], 10, 3),
+            trade([("coin", 22)], [("scout_helmet", 1)], 6, 4),
+            trade([("coin", 26)], [("scout_chest", 1)], 6, 4),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("alchemical_reagent", 4)], [("coin", 1)], 24, 1),
+            trade([("griffin_talon", 1)], [("coin", 7)], 12, 2),
+            trade([("moonstone", 1)], [("coin", 5)], 16, 2),
+        ]}]},
+    ],
+    "ln_dwarf_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 5)], [("iron_fittings", 4)], 20, 1),
+            trade([("coin", 12)], [("mithril_ingot", 1)], 10, 3),
+            trade([("coin", 20)], [("adamantine_ingot", 1)], 6, 5),
+            trade([("coin", 30)], [("war_hammer", 1)], 4, 5),
+            trade([("coin", 40)], [("adamantine_helmet", 1)], 3, 6),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("minecraft:iron_ingot", 2)], [("coin", 1)], 32, 1),
+            trade([("mithril_ingot", 1)], [("coin", 12)], 12, 3),
+            trade([("adamantine_ingot", 1)], [("coin", 24)], 8, 5),
+        ]}]},
+    ],
+    "ln_orc_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 6)], [("monster_bone", 4)], 20, 1),
+            trade([("coin", 10)], [("giant_fang", 1)], 12, 2),
+            trade([("coin", 16)], [("belt_giant_strength", 1)], 6, 4),
+            trade([("coin", 24)], [("greataxe_plus1", 1)], 4, 5),
+            trade([("coin", 34)], [("ebony_sword", 1)], 4, 6),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("monster_bone", 4)], [("coin", 1)], 24, 1),
+            trade([("knight_bone", 1)], [("coin", 6)], 12, 3),
+            trade([("minotaur_horn", 1)], [("coin", 12)], 8, 4),
+        ]}]},
+    ],
+    "ln_goblin_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 3)], [("alchemical_reagent", 2)], 24, 1),
+            trade([("coin", 5)], [("rune_shard", 1)], 16, 2),
+            trade([("coin", 9)], [("arcane_dust", 3)], 16, 2),
+            trade([("coin", 15)], [("dagger_plus1", 1)], 6, 4),
+            trade([("coin", 25)], [("bag_tricks", 1)], 3, 5),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("arcane_crystal", 1)], [("coin", 8)], 12, 3),
+            trade([("mimic_tooth", 1)], [("coin", 5)], 12, 2),
+            trade([("rune_shard", 2)], [("coin", 6)], 16, 2),
+        ]}]},
+    ],
+    "ln_drow_trades.json": [
+        {"groups": [{"num_to_select": 3, "trades": [
+            trade([("coin", 9)], [("shadow_essence", 2)], 16, 2),
+            trade([("coin", 14)], [("shadow_fragment", 1)], 12, 3),
+            trade([("coin", 22)], [("arcane_robe", 1)], 6, 4),
+            trade([("coin", 30)], [("frost_brand", 1)], 4, 6),
+            trade([("coin", 40)], [("cloak_invisibility", 1)], 3, 7),
+        ]}]},
+        {"groups": [{"num_to_select": 2, "trades": [
+            trade([("vampire_fang", 1)], [("coin", 8)], 12, 3),
+            trade([("shadow_fragment", 1)], [("coin", 7)], 12, 3),
+            trade([("wraith_veil", 1)], [("coin", 10)], 8, 4),
+        ]}]},
+    ],
 }
 
 
@@ -460,6 +540,16 @@ def loot():
                        chance("stone_brick_bundle", 3)],
         "ln_captain": [[item("coin", 2, 5)], chance("guard_insignia", 4),
                        chance("coin", 2, 3)],
+        "ln_elf_trader": [[item("coin", 1, 3)], chance("moonstone", 3)],
+        "ln_elf_guard": [[item("coin", 1, 3)], chance("griffin_feather", 3)],
+        "ln_dwarf_smith": [[item("coin", 1, 3)], chance("iron_fittings", 4)],
+        "ln_dwarf_guard": [[item("coin", 1, 3)], chance("iron_fittings", 4)],
+        "ln_orc_trader": [[item("coin", 1, 3)], chance("monster_bone", 4)],
+        "ln_orc_guard": [[item("coin", 1, 3)], chance("giant_fang", 3)],
+        "ln_goblin_trader": [[item("coin", 1, 2)], chance("alchemical_reagent", 4)],
+        "ln_goblin_guard": [[item("coin", 1, 2)], chance("rune_shard", 2)],
+        "ln_drow_trader": [[item("coin", 1, 3)], chance("shadow_fragment", 3)],
+        "ln_drow_guard": [[item("coin", 1, 3)], chance("shadow_essence", 2)],
         "ln_skeleton_knight": [[item("knight_bone", 1, 2)], [item("coin", 1, 3)],
                                chance("iron_fittings", 4, 6)],
         "ln_shadow_hunter": [[item("shadow_fragment", 1, 1)], [item("coin", 1, 2)]],
@@ -794,6 +884,8 @@ def client_entities():
         "trader", "guard", "guild_master", "smith", "alchemist", "healer",
         "skeleton_knight", "shadow_hunter", "lich", "vampire", "werewolf",
         "wraith", "minotaur", "demon", "fey", "demon_lord", "builder", "captain",
+        "elf_trader", "elf_guard", "dwarf_smith", "dwarf_guard", "orc_trader",
+        "orc_guard", "goblin_trader", "goblin_guard", "drow_trader", "drow_guard",
     ]
     for eid in humanoid:
         w(os.path.join(RP, "entity", f"{eid}.entity.json"), {
@@ -879,6 +971,26 @@ SKIN_STYLES = {
                     pants="#5a4a30", boots="#3a2a18", eyes="#2a2a33", apron=True),
     "captain": dict(skin="#c99a6a", hair="#8a8a92", top="#2a3a5a", trim="#e0b84a",
                     pants="#2a3050", boots="#1a1a26", eyes="#2a2a33"),
+    "elf_trader": dict(skin="#e8d8c0", hair="#e0d090", top="#3a6a4a", trim="#d8c070",
+                       pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a"),
+    "elf_guard": dict(skin="#e8d8c0", hair="#e0d090", top="#4a7a5a", trim="#c0c8d8",
+                      pants="#2e4a36", boots="#3a2a18", eyes="#3a7a5a"),
+    "dwarf_smith": dict(skin="#c98a5a", hair="#8a4a1a", top="#5a3a1a", trim="#c8a060",
+                        pants="#4a3a2a", boots="#2a1a10", eyes="#2a2a33", apron=True),
+    "dwarf_guard": dict(skin="#c98a5a", hair="#8a4a1a", top="#4a4a58", trim="#8a8a98",
+                        pants="#3a3a44", boots="#2a2a32", eyes="#2a2a33"),
+    "orc_trader": dict(skin="#5a8a4a", hair="#2a2018", top="#6a4a2a", trim="#a08a50",
+                       pants="#4a3a24", boots="#2a1a10", eyes="#e0c060"),
+    "orc_guard": dict(skin="#5a8a4a", hair="#2a2018", top="#4a4a3a", trim="#8a8a70",
+                      pants="#3a3a2a", boots="#2a1a10", eyes="#e0c060"),
+    "goblin_trader": dict(skin="#6a9a4a", hair="#3a2a18", top="#7a5a3a", trim="#c0a060",
+                          pants="#5a4a2a", boots="#3a2a18", eyes="#f0e070"),
+    "goblin_guard": dict(skin="#6a9a4a", hair="#3a2a18", top="#4a4a3a", trim="#8a8a60",
+                         pants="#3a3a28", boots="#2a1a10", eyes="#f0e070"),
+    "drow_trader": dict(skin="#4a4a5a", hair="#e0e0f0", top="#2a1a3a", trim="#a060c0",
+                        pants="#1e1228", boots="#14101c", eyes="#e07080"),
+    "drow_guard": dict(skin="#4a4a5a", hair="#e0e0f0", top="#3a2a4a", trim="#8a4aa0",
+                       pants="#1e1228", boots="#14101c", eyes="#e07080"),
 }
 
 

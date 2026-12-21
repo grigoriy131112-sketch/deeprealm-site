@@ -2,6 +2,7 @@
 // NPC dialogue and boss phases. Loaded from main.js as a side-effect module.
 import { world, system } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
+import { addRep, factionOfNpc } from "./factions.js";
 
 const NPC_IDS = [
   "ln:trader", "ln:guard", "ln:guild_master", "ln:smith", "ln:alchemist",
@@ -295,6 +296,8 @@ function dialogue(player, entity) {
     const v = player.getDynamicProperty("ln:honor");
     if (typeof v === "number") honor = v;
   } catch (err) { }
+  const faction = factionOfNpc(entity.typeId);
+  if (faction) addRep(player, faction, 1);
   const greet = honor >= 20
     ? "§6Вас здесь знают и уважают."
     : honor > 0 ? "§7Вас уже приметили." : "§7Вы здесь новичок.";

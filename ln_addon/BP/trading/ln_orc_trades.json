@@ -1,0 +1,150 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 20,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:giant_fang",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 16
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:belt_giant_strength",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 24
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:greataxe_plus1",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 34
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:ebony_sword",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:knight_bone",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:minotaur_horn",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
