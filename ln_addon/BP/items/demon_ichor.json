@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:demon_ichor",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_demon_ichor"
+      },
+      "minecraft:display_name": {
+        "value": "Ихор демона"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

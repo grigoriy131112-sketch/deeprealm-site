@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:fortress_key",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_fortress_key"
+      },
+      "minecraft:display_name": {
+        "value": "Ключ крепости"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

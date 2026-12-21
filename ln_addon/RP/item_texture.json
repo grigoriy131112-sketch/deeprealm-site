@@ -1,0 +1,198 @@
+{
+  "resource_pack_name": "legends_and_nightmares",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ln_mithril_ingot": {
+      "textures": "textures/items/mithril_ingot"
+    },
+    "ln_adamantine_ingot": {
+      "textures": "textures/items/adamantine_ingot"
+    },
+    "ln_dragon_scale": {
+      "textures": "textures/items/dragon_scale"
+    },
+    "ln_arcane_crystal": {
+      "textures": "textures/items/arcane_crystal"
+    },
+    "ln_frost_crystal": {
+      "textures": "textures/items/frost_crystal"
+    },
+    "ln_ember_essence": {
+      "textures": "textures/items/ember_essence"
+    },
+    "ln_shadow_essence": {
+      "textures": "textures/items/shadow_essence"
+    },
+    "ln_holy_essence": {
+      "textures": "textures/items/holy_essence"
+    },
+    "ln_monster_bone": {
+      "textures": "textures/items/monster_bone"
+    },
+    "ln_griffin_feather": {
+      "textures": "textures/items/griffin_feather"
+    },
+    "ln_basilisk_scale": {
+      "textures": "textures/items/basilisk_scale"
+    },
+    "ln_vampire_dust": {
+      "textures": "textures/items/vampire_dust"
+    },
+    "ln_rune_shard": {
+      "textures": "textures/items/rune_shard"
+    },
+    "ln_enchanted_wood": {
+      "textures": "textures/items/enchanted_wood"
+    },
+    "ln_silver_ingot": {
+      "textures": "textures/items/silver_ingot"
+    },
+    "ln_ebony_ingot": {
+      "textures": "textures/items/ebony_ingot"
+    },
+    "ln_alchemical_reagent": {
+      "textures": "textures/items/alchemical_reagent"
+    },
+    "ln_giant_fang": {
+      "textures": "textures/items/giant_fang"
+    },
+    "ln_demon_ichor": {
+      "textures": "textures/items/demon_ichor"
+    },
+    "ln_moonstone": {
+      "textures": "textures/items/moonstone"
+    },
+    "ln_sunstone": {
+      "textures": "textures/items/sunstone"
+    },
+    "ln_arcane_dust": {
+      "textures": "textures/items/arcane_dust"
+    },
+    "ln_wyrm_hide": {
+      "textures": "textures/items/wyrm_hide"
+    },
+    "ln_ancient_coin": {
+      "textures": "textures/items/ancient_coin"
+    },
+    "ln_guild_seal": {
+      "textures": "textures/items/guild_seal"
+    },
+    "ln_guard_insignia": {
+      "textures": "textures/items/guard_insignia"
+    },
+    "ln_trade_ledger": {
+      "textures": "textures/items/trade_ledger"
+    },
+    "ln_caravan_token": {
+      "textures": "textures/items/caravan_token"
+    },
+    "ln_bounty_poster": {
+      "textures": "textures/items/bounty_poster"
+    },
+    "ln_guild_contract": {
+      "textures": "textures/items/guild_contract"
+    },
+    "ln_fortress_key": {
+      "textures": "textures/items/fortress_key"
+    },
+    "ln_banner_cloth": {
+      "textures": "textures/items/banner_cloth"
+    },
+    "ln_reinforced_plank": {
+      "textures": "textures/items/reinforced_plank"
+    },
+    "ln_stone_brick_bundle": {
+      "textures": "textures/items/stone_brick_bundle"
+    },
+    "ln_iron_fittings": {
+      "textures": "textures/items/iron_fittings"
+    },
+    "ln_defense_parts": {
+      "textures": "textures/items/defense_parts"
+    },
+    "ln_merchant_badge": {
+      "textures": "textures/items/merchant_badge"
+    },
+    "ln_alchemist_kit": {
+      "textures": "textures/items/alchemist_kit"
+    },
+    "ln_smithing_hammer": {
+      "textures": "textures/items/smithing_hammer"
+    },
+    "ln_hunter_trophy": {
+      "textures": "textures/items/hunter_trophy"
+    },
+    "ln_dungeon_map": {
+      "textures": "textures/items/dungeon_map"
+    },
+    "ln_settlement_charter": {
+      "textures": "textures/items/settlement_charter"
+    },
+    "ln_village_permit": {
+      "textures": "textures/items/village_permit"
+    },
+    "ln_guild_rank_badge": {
+      "textures": "textures/items/guild_rank_badge"
+    },
+    "ln_guard_shield_core": {
+      "textures": "textures/items/guard_shield_core"
+    },
+    "ln_watchtower_lantern": {
+      "textures": "textures/items/watchtower_lantern"
+    },
+    "ln_siege_rope": {
+      "textures": "textures/items/siege_rope"
+    },
+    "ln_barricade_kit": {
+      "textures": "textures/items/barricade_kit"
+    },
+    "ln_supply_manifest": {
+      "textures": "textures/items/supply_manifest"
+    },
+    "ln_merchant_scale": {
+      "textures": "textures/items/merchant_scale"
+    },
+    "ln_guild_trophy": {
+      "textures": "textures/items/guild_trophy"
+    },
+    "ln_healers_satchel": {
+      "textures": "textures/items/healers_satchel"
+    },
+    "ln_ranger_trap_parts": {
+      "textures": "textures/items/ranger_trap_parts"
+    },
+    "ln_watch_bell": {
+      "textures": "textures/items/watch_bell"
+    },
+    "ln_town_banner": {
+      "textures": "textures/items/town_banner"
+    },
+    "ln_stone_foundation": {
+      "textures": "textures/items/stone_foundation"
+    },
+    "ln_wooden_gate_parts": {
+      "textures": "textures/items/wooden_gate_parts"
+    },
+    "ln_guild_archive_page": {
+      "textures": "textures/items/guild_archive_page"
+    },
+    "ln_trade_route_chart": {
+      "textures": "textures/items/trade_route_chart"
+    },
+    "ln_warden_badge": {
+      "textures": "textures/items/warden_badge"
+    },
+    "ln_coin": {
+      "textures": "textures/items/coin"
+    },
+    "ln_trader_spawn_egg": {
+      "textures": "textures/items/trader_spawn_egg"
+    },
+    "ln_guard_spawn_egg": {
+      "textures": "textures/items/guard_spawn_egg"
+    },
+    "ln_guild_master_spawn_egg": {
+      "textures": "textures/items/guild_master_spawn_egg"
+    }
+  }
+}

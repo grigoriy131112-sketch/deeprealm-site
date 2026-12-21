@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:village_permit",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_village_permit"
+      },
+      "minecraft:display_name": {
+        "value": "Разрешение на деревню"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

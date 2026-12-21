@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "ln:trader",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/ln_trader"
+      },
+      "geometry": {
+        "default": "geometry.ln_npc"
+      },
+      "animations": {
+        "idle": "animation.ln_npc.idle",
+        "walk": "animation.ln_npc.walk",
+        "look_at_target": "animation.ln_npc.look_at_target",
+        "move": "controller.animation.ln_npc.move"
+      },
+      "scripts": {
+        "animate": [
+          "look_at_target",
+          "move"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.ln_npc"
+      ],
+      "spawn_egg": {
+        "texture": "ln_trader_spawn_egg",
+        "texture_index": 0
+      }
+    }
+  }
+}

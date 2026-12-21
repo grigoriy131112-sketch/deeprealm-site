@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:rune_shard",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_rune_shard"
+      },
+      "minecraft:display_name": {
+        "value": "Осколок руны"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:ranger_trap_parts",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_ranger_trap_parts"
+      },
+      "minecraft:display_name": {
+        "value": "Детали капкана"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

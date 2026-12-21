@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:healers_satchel",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_healers_satchel"
+      },
+      "minecraft:display_name": {
+        "value": "Сумка лекаря"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

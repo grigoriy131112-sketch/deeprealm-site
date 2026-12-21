@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:smithing_hammer",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_smithing_hammer"
+      },
+      "minecraft:display_name": {
+        "value": "Кузнечный молот"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

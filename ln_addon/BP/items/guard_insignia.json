@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:guard_insignia",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_guard_insignia"
+      },
+      "minecraft:display_name": {
+        "value": "Знак стражи"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

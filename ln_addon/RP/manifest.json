@@ -1,0 +1,35 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "LEGENDS & NIGHTMARES — Ресурсы (Resource)",
+    "description": "Alpha 0.4: иконки предметов, модели и скины NPC",
+    "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
+    "version": [
+      0,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1202",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "LEGENDS & NIGHTMARES"
+    ],
+    "license": "Original assets, no third-party content"
+  }
+}

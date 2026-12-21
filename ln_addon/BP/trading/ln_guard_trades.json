@@ -1,0 +1,166 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:iron_fittings",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:ranger_trap_parts",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:guard_shield_core",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:defense_parts",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 14
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:barricade_kit",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 16
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:watchtower_lantern",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:giant_fang",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 4
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:demon_ichor",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

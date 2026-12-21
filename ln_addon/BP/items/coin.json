@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:coin",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_coin"
+      },
+      "minecraft:display_name": {
+        "value": "Монета"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

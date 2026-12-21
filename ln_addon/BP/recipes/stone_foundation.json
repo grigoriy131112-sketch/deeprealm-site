@@ -1,0 +1,38 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_stone_foundation"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "minecraft:cobblestone"
+      },
+      {
+        "item": "ln:stone_brick_bundle"
+      },
+      {
+        "item": "ln:stone_brick_bundle"
+      }
+    ],
+    "result": {
+      "item": "ln:stone_foundation",
+      "count": 2
+    }
+  }
+}

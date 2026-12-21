@@ -1,0 +1,162 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.ln_npc.idle": {
+      "loop": true,
+      "animation_length": 4.0,
+      "bones": {
+        "rightArm": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              2
+            ],
+            "2": [
+              0,
+              0,
+              5
+            ],
+            "4": [
+              0,
+              0,
+              2
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              -2
+            ],
+            "2": [
+              0,
+              0,
+              -5
+            ],
+            "4": [
+              0,
+              0,
+              -2
+            ]
+          }
+        },
+        "head": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "2": [
+              -2,
+              0,
+              0
+            ],
+            "4": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ln_npc.walk": {
+      "loop": true,
+      "animation_length": 1.0,
+      "bones": {
+        "rightLeg": {
+          "rotation": {
+            "0": [
+              32,
+              0,
+              0
+            ],
+            "0.5": [
+              -32,
+              0,
+              0
+            ],
+            "1": [
+              32,
+              0,
+              0
+            ]
+          }
+        },
+        "leftLeg": {
+          "rotation": {
+            "0": [
+              -32,
+              0,
+              0
+            ],
+            "0.5": [
+              32,
+              0,
+              0
+            ],
+            "1": [
+              -32,
+              0,
+              0
+            ]
+          }
+        },
+        "rightArm": {
+          "rotation": {
+            "0": [
+              -26,
+              0,
+              0
+            ],
+            "0.5": [
+              26,
+              0,
+              0
+            ],
+            "1": [
+              -26,
+              0,
+              0
+            ]
+          }
+        },
+        "leftArm": {
+          "rotation": {
+            "0": [
+              26,
+              0,
+              0
+            ],
+            "0.5": [
+              -26,
+              0,
+              0
+            ],
+            "1": [
+              26,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    "animation.ln_npc.look_at_target": {
+      "loop": true,
+      "bones": {
+        "head": {
+          "rotation": [
+            "query.target_x_rotation",
+            "query.target_y_rotation",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

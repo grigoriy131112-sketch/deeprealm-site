@@ -1,0 +1,101 @@
+# LEGENDS & NIGHTMARES — рабочие заметки
+
+Minecraft Bedrock RPG add-on для Android. Namespace `ln`, русские названия,
+один файл `.mcaddon`.
+
+## Где что лежит
+
+```
+/workspace/project/
+  ln_addon/BP/          поведение: items/, recipes/, entities/, trading/,
+                        loot_tables/entities/, texts/, manifest.json
+  ln_addon/RP/          ресурсы: item_texture.json, textures/items|entity,
+                        entity/, models/entity, animations/,
+                        animation_controllers/, render_controllers/, texts/
+  tools/spec.py         данные: 60+ предметов и 86 рецептов
+  tools/generate.py     иконки 16×16, предметы, рецепты, языки, pack_icon
+  tools/generate_npc.py манифесты, 3 NPC, торговля, лут, геометрия, скины
+  tools/gen_docs.py     docs/ITEMS.md, RECIPES.md, TRADES.md
+  tools/build.py        валидация + сборка .mcpack/.mcaddon
+  docs/                 README_ALPHA_0.4.md, CHANGELOG.md, справочники
+  dist/                 готовые файлы + index.html (страница скачивания)
+  LEGENDS_AND_NIGHTMARES_PASSPORT.md
+```
+
+Пересборка:
+
+```
+cd tools && python3 generate.py && python3 generate_npc.py \
+  && python3 gen_docs.py && python3 build.py
+```
+
+Нужен `pillow` (`pip install pillow`). Сборка ~67 КБ, 164 файла в BP,
+80 в RP.
+
+## Состояние Alpha 0.4 (2026-12-21)
+
+Сделано и работает (по коду, в игре не проверялось):
+
+- 64 предмета (60 из 0.3 + `ln:coin` + 3 яйца), 86 рецептов, 35 сделок.
+- NPC `ln:trader`, `ln:guard`, `ln:guild_master`: геометрия `geometry.ln_npc`
+  (6 кубов, скин-раскладка 64×64), свои анимации (idle/walk/look_at_target),
+  контроллер `controller.animation.ln_npc.move`, рендер-контроллер
+  `controller.render.ln_npc`.
+- Торговля: `minecraft:trade_table` + `trading/ln_*_trades.json` (tiers →
+  groups{num_to_select, trades} → wants/gives/max_uses/trader_exp).
+- Стражник: `nearest_attackable_target` по семьям monster/zombie/skeleton/
+  spider/illager + `melee_attack`; торговец: `panic` + `avoid_mob_type`.
+- Яйца спавна: предмет `ln:<npc>_spawn_egg` + компонент
+  `minecraft:entity_placer: {"entity": "ln:<npc>"}`.
+- Лут: `loot_tables/entities/ln_*.json`.
+
+Не реализовано: диалоги, задания, репутация, поселения, оборона, Horror Mode,
+классы/уровни/магия. Автоспавна NPC в деревнях нет — только яйца и `/summon`.
+
+## Технические факты Bedrock (проверено по официальным формам)
+
+Источник истины: репозиторий `MicrosoftDocs/minecraft-creator`, папка
+`content/forms/**` (JSON-описания всех компонентов) и
+`creator/Reference/Source/VanillaBehaviorPack/` (ванильные примеры).
+Raw-ссылки: `https://raw.githubusercontent.com/MicrosoftDocs/minecraft-creator/main/<path>`.
+
+- Версия игры пользователя — **26.45**, то есть линейка 1.26.x (в доках есть
+  `minecraft_item_v1_26_0`, заметки про 1.26.0 и 1.26.10).
+- `minecraft:pushable` **удалён в 1.26.10** (заменён на
+  `pushable_by_block` / `pushable_by_entity`). Не использовать.
+- Компонента `minecraft:spawn_egg` в актуальном списке item-компонентов нет:
+  яйца делаются через `minecraft:entity_placer` + своя иконка.
+- `minecraft:icon` в 1.26.0 по-прежнему `{"texture": "<ключ item_texture>"}`
+  (поле `textures` — новее, но `texture` не удалён).
+- `minecraft:display_name`: `{"value": "..."}`; `max_stack_size` — число.
+- `minecraft:navigation.walk` не имеет `can_path_over_water` (это для полёта).
+- `minecraft:trade_table`: поля `table`, `display_name`, `new_screen`,
+  `persist_trades`, `convert_trades_economy`.
+- Схемы 1.26.0 строже: неизвестные поля в `look_at_player`, `melee_attack`
+  и др. приводят к отказу парсинга — проверять по формам.
+- Используемые форматы: item 1.20.50, recipe 1.20.10, entity 1.21.0,
+  geometry 1.12.0, animations/controllers 1.10.0, manifest 2,
+  `min_engine_version [1,21,0]`.
+- UUID: BP `7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101` (модуль …1102),
+  RP `…1201` (модуль …1202); BP зависит от RP.
+
+## Раздача файла
+
+Песочницы временные, `/mnt/data` из прошлых чатов недоступен. Рабочая схема:
+
+```
+cd /workspace/project/dist
+nohup python3 -m http.server 12000 --directory /workspace/project/dist &
+```
+
+Ссылка: `https://work-1-djskizvradmtozec.prod-runtime.all-hands.dev/<файл>`
+(порт 12001 → work-2). Страница `index.html` в `dist/` — витрина со ссылками.
+
+## Что делать в Alpha 0.5
+
+1. Дождаться отчёта пользователя о запуске 0.4 (Content Log + версия игры).
+2. Диалоги NPC (в доках есть `content/forms/dialogue/*` — 3 формы; проверить
+   схему диалоговых сцен перед реализацией).
+3. Задания/контракты, репутация, ранги.
+4. Автоспавн стражников/торговцев в деревнях (spawn_rules).
+5. Начало прогрессии: опыт, уровни, характеристики.

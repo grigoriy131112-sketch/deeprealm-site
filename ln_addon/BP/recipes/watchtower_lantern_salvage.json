@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "ln:recipe_watchtower_lantern_salvage"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "ingredients": [
+      {
+        "item": "ln:watchtower_lantern"
+      }
+    ],
+    "result": {
+      "item": "minecraft:glowstone_dust",
+      "count": 2
+    }
+  }
+}

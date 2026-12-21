@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:basilisk_scale",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_basilisk_scale"
+      },
+      "minecraft:display_name": {
+        "value": "Чешуя василиска"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

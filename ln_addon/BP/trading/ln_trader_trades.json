@@ -1,0 +1,287 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 4,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:arcane_dust",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 3
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:alchemical_reagent",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 16,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 5
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:silver_ingot",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:moonstone",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 8
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:griffin_feather",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 10
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:mithril_ingot",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:frost_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 14
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:ember_essence",
+                  "quantity": 2
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 16
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:arcane_crystal",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 20
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:dragon_scale",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 3,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:monster_bone",
+                  "quantity": 4
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:alchemical_reagent",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:arcane_dust",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 1
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:wyrm_hide",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 3
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:vampire_dust",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 3
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

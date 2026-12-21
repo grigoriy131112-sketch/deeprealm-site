@@ -1,0 +1,182 @@
+{
+  "tiers": [
+    {
+      "groups": [
+        {
+          "num_to_select": 4,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 15
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:guild_contract",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 20
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:bounty_poster",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 8,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 25
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:dungeon_map",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 6,
+              "trader_exp": 5
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 30
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:guild_rank_badge",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 6
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 40
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:settlement_charter",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 4,
+              "trader_exp": 8
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 50
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:village_permit",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 3,
+              "trader_exp": 10
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 60
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:guild_trophy",
+                  "quantity": 1
+                }
+              ],
+              "max_uses": 2,
+              "trader_exp": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "groups": [
+        {
+          "num_to_select": 2,
+          "trades": [
+            {
+              "wants": [
+                {
+                  "item": "ln:ancient_coin",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 20
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 4
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:rune_shard",
+                  "quantity": 2
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 6
+                }
+              ],
+              "max_uses": 24,
+              "trader_exp": 2
+            },
+            {
+              "wants": [
+                {
+                  "item": "ln:dragon_scale",
+                  "quantity": 1
+                }
+              ],
+              "gives": [
+                {
+                  "item": "ln:coin",
+                  "quantity": 12
+                }
+              ],
+              "max_uses": 12,
+              "trader_exp": 3
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

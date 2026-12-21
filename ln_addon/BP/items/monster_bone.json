@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:monster_bone",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_monster_bone"
+      },
+      "minecraft:display_name": {
+        "value": "Кость монстра"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:guard_shield_core",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_guard_shield_core"
+      },
+      "minecraft:display_name": {
+        "value": "Сердце щита стражи"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

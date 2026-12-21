@@ -1,0 +1,493 @@
+"""LEGENDS & NIGHTMARES - generator for items, icons, recipes, lang files."""
+import json
+import os
+import random
+import shutil
+
+from PIL import Image, ImageDraw
+
+from spec import ITEMS, PALETTES, RECIPES, SPAWN_EGGS, NS
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BP = os.path.join(ROOT, "ln_addon", "BP")
+RP = os.path.join(ROOT, "ln_addon", "RP")
+
+
+def hx(c):
+    if isinstance(c, tuple):
+        return c if len(c) == 4 else c + (255,)
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) + (255,)
+
+
+def icon():
+    return Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+
+
+def rect(d, x0, y0, x1, y1, col):
+    d.rectangle([x0, y0, x1, y1], fill=hx(col))
+
+
+def poly(d, pts, col):
+    d.polygon(pts, fill=hx(col))
+
+
+def disc(d, cx, cy, r, col):
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=hx(col))
+
+
+# --- icon shapes ------------------------------------------------------------
+def s_ingot(d, p, s, dk, lt):
+    poly(d, [(4, 11), (5, 5), (11, 5), (12, 11)], p)
+    rect(d, 5, 5, 11, 5, lt)
+    rect(d, 4, 10, 12, 11, dk)
+    rect(d, 6, 6, 7, 6, lt)
+
+
+def s_gem(d, p, s, dk, lt):
+    poly(d, [(8, 2), (12, 6), (8, 14), (4, 6)], p)
+    poly(d, [(8, 2), (8, 14), (4, 6)], dk)
+    poly(d, [(8, 2), (10, 5), (8, 7), (6, 5)], lt)
+
+
+def s_scale(d, p, s, dk, lt):
+    poly(d, [(8, 2), (13, 5), (12, 11), (8, 14), (4, 11), (3, 5)], dk)
+    poly(d, [(8, 3), (12, 6), (11, 10), (8, 13), (5, 10), (4, 6)], p)
+    rect(d, 6, 6, 10, 6, s)
+    rect(d, 6, 9, 10, 9, s)
+    rect(d, 7, 4, 9, 4, lt)
+
+
+def s_orb(d, p, s, dk, lt):
+    disc(d, 8, 8, 6, dk)
+    disc(d, 8, 8, 5, p)
+    disc(d, 8, 7, 3, s)
+    disc(d, 6, 6, 1, lt)
+
+
+def s_dust(d, p, s, dk, lt):
+    rnd = random.Random(sum(p))
+    poly(d, [(3, 13), (5, 10), (7, 9), (9, 9), (11, 11), (13, 13)], p)
+    rect(d, 3, 13, 13, 13, dk)
+    for _ in range(9):
+        x = rnd.randint(4, 12)
+        y = rnd.randint(5, 12)
+        rect(d, x, y, x, y, rnd.choice([s, lt, p]))
+
+
+def s_bone(d, p, s, dk, lt):
+    rect(d, 7, 4, 8, 11, p)
+    rect(d, 7, 4, 8, 4, lt)
+    for (x, y) in [(5, 3), (9, 3), (5, 11), (9, 11)]:
+        rect(d, x, y, x + 1, y + 1, p)
+    rect(d, 5, 3, 10, 3, s)
+    rect(d, 5, 12, 10, 12, dk)
+
+
+def s_feather(d, p, s, dk, lt):
+    poly(d, [(11, 2), (9, 6), (6, 10), (3, 14), (6, 12), (9, 9), (12, 5)], p)
+    poly(d, [(11, 2), (12, 5), (9, 9), (6, 12), (9, 6)], s)
+    rect(d, 3, 14, 4, 14, dk)
+    rect(d, 10, 3, 10, 3, lt)
+
+
+def s_shard(d, p, s, dk, lt):
+    poly(d, [(8, 1), (11, 7), (9, 14), (6, 9), (5, 5)], dk)
+    poly(d, [(8, 2), (10, 7), (9, 13), (7, 9), (6, 5)], p)
+    poly(d, [(8, 3), (9, 7), (8, 10), (7, 7)], lt)
+
+
+def s_plank(d, p, s, dk, lt):
+    for i, y in enumerate((3, 7, 11)):
+        rect(d, 2, y, 13, y + 2, p if i % 2 == 0 else s)
+        rect(d, 2, y, 13, y, lt)
+        rect(d, 2, y + 2, 13, y + 2, dk)
+    rect(d, 3, 4, 3, 4, dk)
+    rect(d, 12, 8, 12, 8, dk)
+
+
+def s_seal(d, p, s, dk, lt):
+    rect(d, 5, 11, 6, 14, dk)
+    rect(d, 9, 11, 10, 14, dk)
+    disc(d, 8, 7, 5, dk)
+    disc(d, 8, 7, 4, p)
+    disc(d, 8, 7, 2, s)
+    rect(d, 7, 5, 7, 5, lt)
+
+
+def s_shield(d, p, s, dk, lt):
+    poly(d, [(8, 1), (13, 3), (12, 10), (8, 15), (4, 10), (3, 3)], dk)
+    poly(d, [(8, 2), (12, 4), (11, 10), (8, 14), (5, 10), (4, 4)], p)
+    poly(d, [(8, 4), (10, 5), (10, 9), (8, 12), (6, 9), (6, 5)], s)
+    rect(d, 7, 6, 8, 8, lt)
+
+
+def s_book(d, p, s, dk, lt):
+    rect(d, 3, 2, 12, 13, dk)
+    rect(d, 4, 3, 12, 12, p)
+    rect(d, 4, 3, 5, 12, s)
+    rect(d, 11, 3, 12, 12, lt)
+    rect(d, 6, 5, 10, 5, dk)
+    rect(d, 6, 7, 10, 7, dk)
+
+
+def s_scroll(d, p, s, dk, lt):
+    rect(d, 3, 2, 12, 13, dk)
+    rect(d, 4, 3, 11, 12, p)
+    rect(d, 4, 3, 11, 3, lt)
+    rect(d, 1, 2, 4, 4, dk)
+    rect(d, 2, 2, 4, 3, s)
+    rect(d, 1, 11, 4, 13, dk)
+    rect(d, 2, 12, 4, 12, s)
+    rect(d, 11, 2, 14, 4, dk)
+    rect(d, 11, 2, 13, 3, s)
+    rect(d, 11, 11, 14, 13, dk)
+    rect(d, 11, 12, 13, 12, s)
+    for y in (6, 8, 10):
+        rect(d, 5, y, 10, y, dk)
+
+
+def s_key(d, p, s, dk, lt):
+    disc(d, 8, 5, 3, dk)
+    disc(d, 8, 5, 2, p)
+    rect(d, 7, 7, 8, 13, p)
+    rect(d, 9, 10, 11, 11, p)
+    rect(d, 9, 12, 10, 13, p)
+    rect(d, 7, 7, 8, 7, lt)
+
+
+def s_cloth(d, p, s, dk, lt):
+    rect(d, 2, 3, 13, 12, dk)
+    rect(d, 3, 4, 12, 11, p)
+    rect(d, 3, 4, 12, 5, lt)
+    rect(d, 3, 9, 12, 10, s)
+    rect(d, 7, 4, 8, 11, dk)
+
+
+def s_bricks(d, p, s, dk, lt):
+    rect(d, 2, 3, 13, 13, dk)
+    for row, y in enumerate((4, 7, 10)):
+        off = 0 if row % 2 == 0 else 2
+        for x in range(3 + off, 13, 5):
+            rect(d, x, y, min(x + 3, 12), y + 2, p if row % 2 == 0 else s)
+    rect(d, 2, 3, 13, 3, lt)
+
+
+def s_gear(d, p, s, dk, lt):
+    disc(d, 8, 8, 5, dk)
+    disc(d, 8, 8, 4, p)
+    for (x, y) in [(7, 1), (7, 14), (1, 7), (14, 7)]:
+        rect(d, x, y, x + 1, y + 1, p)
+    disc(d, 8, 8, 2, dk)
+    disc(d, 8, 8, 1, s)
+    rect(d, 6, 5, 6, 5, lt)
+
+
+def s_badge(d, p, s, dk, lt):
+    disc(d, 8, 6, 4, dk)
+    disc(d, 8, 6, 3, p)
+    disc(d, 8, 6, 1, s)
+    poly(d, [(6, 9), (10, 9), (9, 14), (8, 12), (7, 14)], dk)
+    rect(d, 7, 4, 7, 4, lt)
+
+
+def s_bag(d, p, s, dk, lt):
+    rect(d, 7, 2, 8, 4, dk)
+    rect(d, 4, 4, 11, 13, dk)
+    rect(d, 5, 5, 10, 12, p)
+    rect(d, 5, 5, 10, 7, s)
+    rect(d, 7, 8, 8, 8, dk)
+    rect(d, 6, 9, 9, 9, lt)
+
+
+def s_hammer(d, p, s, dk, lt):
+    rect(d, 8, 2, 13, 6, dk)
+    rect(d, 9, 3, 12, 5, p)
+    rect(d, 9, 3, 12, 3, lt)
+    for i in range(6):
+        rect(d, 8 - i // 2, 6 + i, 8 - i // 2, 7 + i, s)
+    rect(d, 2, 12, 3, 13, dk)
+
+
+def s_trophy(d, p, s, dk, lt):
+    poly(d, [(4, 2), (12, 2), (11, 8), (8, 10), (5, 8)], p)
+    rect(d, 4, 2, 12, 2, lt)
+    poly(d, [(3, 3), (4, 3), (4, 6), (3, 6)], dk)
+    poly(d, [(12, 3), (13, 3), (13, 6), (12, 6)], dk)
+    rect(d, 7, 10, 8, 12, s)
+    rect(d, 4, 13, 11, 13, dk)
+    rect(d, 6, 6, 6, 6, s)
+
+
+def s_map(d, p, s, dk, lt):
+    rect(d, 2, 3, 13, 12, dk)
+    rect(d, 3, 4, 12, 11, p)
+    rect(d, 6, 4, 6, 11, s)
+    rect(d, 9, 4, 9, 11, s)
+    rect(d, 4, 7, 5, 7, dk)
+    rect(d, 7, 9, 8, 9, dk)
+    rect(d, 10, 4, 11, 5, "#c03030")
+    rect(d, 10, 6, 11, 7, "#c03030")
+
+
+def s_lantern(d, p, s, dk, lt):
+    rect(d, 7, 1, 8, 3, dk)
+    rect(d, 4, 3, 11, 13, dk)
+    rect(d, 5, 4, 10, 12, p)
+    rect(d, 6, 6, 9, 10, lt)
+    rect(d, 5, 4, 10, 4, s)
+    rect(d, 5, 12, 10, 12, s)
+
+
+def s_rope(d, p, s, dk, lt):
+    for r in (5, 4):
+        d.arc([8 - r, 8 - r, 8 + r, 8 + r], 0, 360, fill=hx(p if r == 5 else s))
+    rect(d, 7, 7, 8, 8, dk)
+    rect(d, 10, 2, 11, 3, dk)
+
+
+def s_trap(d, p, s, dk, lt):
+    d.arc([2, 3, 13, 14], 200, 340, fill=hx(dk), width=2)
+    d.arc([3, 4, 12, 13], 200, 340, fill=hx(p), width=1)
+    for x in (3, 6, 9, 12):
+        rect(d, x, 2, x, 4, s)
+    rect(d, 7, 8, 8, 10, dk)
+
+
+def s_bell(d, p, s, dk, lt):
+    poly(d, [(8, 2), (11, 9), (12, 12), (4, 12), (5, 9)], dk)
+    poly(d, [(8, 3), (10, 9), (11, 11), (5, 11), (6, 9)], p)
+    rect(d, 6, 5, 9, 5, lt)
+    rect(d, 4, 12, 11, 12, dk)
+    rect(d, 7, 13, 8, 13, s)
+
+
+def s_banner(d, p, s, dk, lt):
+    rect(d, 2, 2, 3, 14, dk)
+    rect(d, 4, 3, 12, 10, dk)
+    rect(d, 5, 4, 11, 9, p)
+    poly(d, [(5, 9), (11, 9), (8, 12)], dk)
+    rect(d, 6, 5, 10, 5, s)
+    rect(d, 7, 7, 9, 7, s)
+
+
+def s_scale_tool(d, p, s, dk, lt):
+    rect(d, 2, 3, 13, 3, p)
+    rect(d, 7, 3, 8, 13, dk)
+    rect(d, 6, 13, 9, 13, s)
+    poly(d, [(2, 4), (5, 4), (4, 7), (3, 7)], s)
+    poly(d, [(10, 4), (13, 4), (12, 7), (11, 7)], s)
+    rect(d, 7, 3, 8, 3, lt)
+
+
+def s_hide(d, p, s, dk, lt):
+    poly(d, [(4, 2), (11, 2), (13, 5), (11, 8), (13, 11), (11, 14), (4, 14),
+             (2, 11), (4, 8), (2, 5)], dk)
+    poly(d, [(5, 3), (10, 3), (11, 5), (10, 8), (11, 11), (10, 13), (5, 13),
+             (4, 11), (5, 8), (4, 5)], p)
+    rect(d, 6, 6, 9, 6, s)
+    rect(d, 7, 9, 8, 9, s)
+    rect(d, 6, 4, 7, 4, lt)
+
+
+def s_egg(d, p, s, dk, lt):
+    d.ellipse([3, 1, 12, 14], fill=hx(dk))
+    d.ellipse([4, 2, 11, 13], fill=hx(p))
+    d.ellipse([5, 4, 7, 6], fill=hx(s))
+    d.ellipse([8, 7, 10, 9], fill=hx(s))
+    d.ellipse([6, 9, 7, 10], fill=hx(s))
+    rect(d, 6, 3, 6, 3, lt)
+
+
+SHAPES = {
+    "ingot": s_ingot, "gem": s_gem, "scale": s_scale, "orb": s_orb,
+    "dust": s_dust, "bone": s_bone, "feather": s_feather, "shard": s_shard,
+    "plank": s_plank, "seal": s_seal, "shield": s_shield, "book": s_book,
+    "scroll": s_scroll, "key": s_key, "cloth": s_cloth, "bricks": s_bricks,
+    "gear": s_gear, "badge": s_badge, "bag": s_bag, "hammer": s_hammer,
+    "trophy": s_trophy, "map": s_map, "lantern": s_lantern, "rope": s_rope,
+    "trap": s_trap, "bell": s_bell, "banner": s_banner,
+    "scale_tool": s_scale_tool, "hide": s_hide, "coin": None, "fang": None,
+}
+
+
+def draw_coin(d, p, s, dk, lt):
+    disc(d, 8, 8, 6, dk)
+    disc(d, 8, 8, 5, p)
+    disc(d, 8, 8, 3, s)
+    rect(d, 8, 6, 8, 10, dk)
+    rect(d, 6, 4, 6, 4, lt)
+
+
+def draw_fang(d, p, s, dk, lt):
+    poly(d, [(5, 1), (11, 1), (9, 9), (7, 14), (6, 8)], dk)
+    poly(d, [(6, 2), (10, 2), (8, 9), (7, 12), (7, 7)], p)
+    rect(d, 6, 2, 10, 2, lt)
+
+
+SHAPES["coin"] = draw_coin
+SHAPES["fang"] = draw_fang
+
+
+def make_item_icon(shape, palette):
+    p, s, dk, lt = (hx(c) for c in PALETTES[palette])
+    img = icon()
+    d = ImageDraw.Draw(img)
+    SHAPES[shape](d, p, s, dk, lt)
+    return img
+
+
+# --- pack icon --------------------------------------------------------------
+FONT = {
+    "L": ["100", "100", "100", "100", "100", "100", "111"],
+    "N": ["1001", "1101", "1011", "1001", "1001", "1001", "1001"],
+    "&": ["0110", "1000", "0100", "0100", "1000", "0110", "0000"],
+}
+
+
+def pack_icon(path):
+    img = Image.new("RGBA", (32, 32), (18, 14, 28, 255))
+    d = ImageDraw.Draw(img)
+    for y in range(32):
+        k = y / 31
+        d.line([(0, y), (31, y)], fill=(int(18 + 30 * k), int(12 + 16 * k), int(34 + 40 * k), 255))
+    # crystal
+    d.polygon([(16, 2), (21, 10), (16, 20), (11, 10)], fill=(150, 120, 220, 255))
+    d.polygon([(16, 2), (16, 20), (11, 10)], fill=(96, 72, 160, 255))
+    d.polygon([(16, 2), (18, 8), (16, 11), (14, 8)], fill=(226, 214, 255, 255))
+    # letters, centered at the bottom
+    x = 11
+    for ch in "LN":
+        rows = FONT[ch]
+        for ry, row in enumerate(rows):
+            for rx, bit in enumerate(row):
+                if bit == "1":
+                    d.point((x + rx, 21 + ry), fill=(255, 220, 120, 255))
+        x += len(rows[0]) + 1
+    img.resize((128, 128), Image.NEAREST).save(path)
+
+
+# --- json writers -----------------------------------------------------------
+def w(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+        f.write("\n")
+
+
+def item_json(iid, name, icon_key, extra=None, category="items"):
+    comps = {
+        "minecraft:icon": {"texture": icon_key},
+        "minecraft:display_name": {"value": name},
+        "minecraft:max_stack_size": 64,
+    }
+    if extra:
+        comps.update(extra)
+    return {
+        "format_version": "1.20.50",
+        "minecraft:item": {
+            "description": {"identifier": f"{NS}:{iid}", "menu_category": {"category": category}},
+            "components": comps,
+        },
+    }
+
+
+def full(iid):
+    return iid if ":" in iid else f"{NS}:{iid}"
+
+
+def write_recipes():
+    n = 0
+    seen = set()
+    for rec in RECIPES:
+        name, kind, payload, count = rec[0], rec[1], rec[2], rec[3]
+        result = rec[4] if len(rec) > 4 else full(name)
+        rid = f"{NS}:recipe_{name}"
+        if rid in seen:
+            raise SystemExit(f"duplicate recipe id {rid}")
+        seen.add(rid)
+        body = {
+            "description": {"identifier": rid},
+            "tags": ["crafting_table"],
+            "unlock": {"context": "AlwaysUnlocked"},
+        }
+        if kind == "shapeless":
+            body["ingredients"] = [{"item": full(i)} for i in payload]
+        else:
+            pattern, key = payload
+            body["pattern"] = pattern
+            body["key"] = {k: {"item": full(v)} for k, v in key.items()}
+        body["result"] = {"item": full(result), "count": count}
+        w(os.path.join(BP, "recipes", f"{name}.json"),
+          {"format_version": "1.20.10", f"minecraft:recipe_{kind}": body})
+        n += 1
+    return n
+
+
+def main():
+    for sub in ("items", "recipes", "texts"):
+        os.makedirs(os.path.join(BP, sub), exist_ok=True)
+    for sub in ("textures/items", "textures/entity", "texts"):
+        os.makedirs(os.path.join(RP, sub), exist_ok=True)
+
+    texture_data = {}
+    ru, en = [], []
+
+    for iid, ru_name, en_name, shape, palette in ITEMS:
+        icon_key = f"{NS}_{iid}"
+        make_item_icon(shape, palette).save(os.path.join(RP, "textures", "items", f"{iid}.png"))
+        texture_data[icon_key] = {"textures": f"textures/items/{iid}"}
+        w(os.path.join(BP, "items", f"{iid}.json"), item_json(iid, ru_name, icon_key))
+        ru.append(f"item.{NS}:{iid}={ru_name}")
+        en.append(f"item.{NS}:{iid}={en_name}")
+
+    for iid, ru_name, en_name, colors in SPAWN_EGGS:
+        icon_key = f"{NS}_{iid}"
+        img = icon()
+        d = ImageDraw.Draw(img)
+        base, over = hx(colors[0]), hx(colors[1])
+        d.ellipse([3, 1, 12, 14], fill=base)
+        d.ellipse([4, 2, 11, 13], fill=over)
+        d.ellipse([6, 4, 9, 7], fill=base)
+        d.ellipse([5, 9, 8, 12], fill=base)
+        img.save(os.path.join(RP, "textures", "items", f"{iid}.png"))
+        texture_data[icon_key] = {"textures": f"textures/items/{iid}"}
+        w(os.path.join(BP, "items", f"{iid}.json"), item_json(
+            iid, ru_name, icon_key,
+            {"minecraft:entity_placer": {"entity": f"{NS}:{iid[:-len('_spawn_egg')]}"}}))
+        ru.append(f"item.{NS}:{iid}={ru_name}")
+        en.append(f"item.{NS}:{iid}={en_name}")
+
+    w(os.path.join(RP, "item_texture.json"), {
+        "resource_pack_name": "legends_and_nightmares",
+        "texture_name": "atlas.items",
+        "texture_data": texture_data,
+    })
+
+    recipes = write_recipes()
+
+    entities = {
+        "trader": ("Странствующий торговец", "Wandering Trader"),
+        "guard": ("Стражник", "Guard"),
+        "guild_master": ("Мастер гильдии", "Guild Master"),
+    }
+    for eid, (ru_name, en_name) in entities.items():
+        ru.append(f"entity.{NS}:{eid}.name={ru_name}")
+        en.append(f"entity.{NS}:{eid}.name={en_name}")
+
+    for pack, lang in ((BP, ru), (RP, ru)):
+        os.makedirs(os.path.join(pack, "texts"), exist_ok=True)
+        with open(os.path.join(pack, "texts", "ru_RU.lang"), "w", encoding="utf-8") as f:
+            f.write("\n".join(lang) + "\n")
+        with open(os.path.join(pack, "texts", "en_US.lang"), "w", encoding="utf-8") as f:
+            f.write("\n".join(en) + "\n")
+        w(os.path.join(pack, "texts", "languages.json"), ["ru_RU", "en_US"])
+
+    pack_icon(os.path.join(BP, "pack_icon.png"))
+    pack_icon(os.path.join(RP, "pack_icon.png"))
+
+    print(f"items: {len(ITEMS) + len(SPAWN_EGGS)}  recipes: {recipes}  textures: {len(texture_data)}")
+
+
+if __name__ == "__main__":
+    main()

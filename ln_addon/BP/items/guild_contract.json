@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:guild_contract",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_guild_contract"
+      },
+      "minecraft:display_name": {
+        "value": "Контракт гильдии"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

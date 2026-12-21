@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "LEGENDS & NIGHTMARES — Ядро RPG (Behavior)",
+    "description": "Alpha 0.4: NPC, торговля, экономика, поселения и оборона (компоненты)",
+    "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101",
+    "version": [
+      0,
+      4,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201",
+      "version": [
+        0,
+        4,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "LEGENDS & NIGHTMARES"
+    ],
+    "license": "Original assets, no third-party content"
+  }
+}

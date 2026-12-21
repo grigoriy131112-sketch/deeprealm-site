@@ -1,0 +1,20 @@
+{
+  "format_version": "1.20.50",
+  "minecraft:item": {
+    "description": {
+      "identifier": "ln:banner_cloth",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "texture": "ln_banner_cloth"
+      },
+      "minecraft:display_name": {
+        "value": "Ткань знамени"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}
