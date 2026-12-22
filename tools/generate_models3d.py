@@ -125,6 +125,22 @@ def attachable(item_id, model, palette):
     })
 
 
+def build_armor():
+    os.makedirs(f"{RP}/attachables", exist_ok=True)
+    os.makedirs(f"{RP}/textures/models/armor", exist_ok=True)
+    written = 0
+    for iid, ru, en, shape, palette in ITEMS:
+        layer = armor_layer_for(iid)
+        if not layer:
+            continue
+        target = f"{RP}/textures/models/armor/ln_{layer}_{palette}.png"
+        if not os.path.exists(target):
+            armor_texture(layer, palette).save(target)
+        armor_attachable(iid, layer, palette)
+        written += 1
+    return written
+
+
 def main():
     os.makedirs(f"{RP}/attachables", exist_ok=True)
     os.makedirs(f"{RP}/models/entity", exist_ok=True)
@@ -159,20 +175,21 @@ def main():
             },
         },
     })
-    print(f"3d items: {written} attachables, {len(MODELS)} models")
+    armor_written = build_armor()
+    print(f"3d items: {written} attachables, {len(MODELS)} models, {armor_written} armor")
 
 
 
 
 # --- Alpha 1.2: броня на теле (armor attachables) ---------------------------
 ARMOR_LAYER = {
-    "head": ("helmet_layer_visible", "head"),
-    "chest": ("chest_layer_visible", "body"),
-    "legs": ("leg_layer_visible", "legs"),
-    "boots": ("boot_layer_visible", "boots"),
+    "head": ("helmet_layer_visible", "geometry.humanoid.armor.helmet"),
+    "chest": ("chest_layer_visible", "geometry.humanoid.armor.chestplate"),
+    "legs": ("leg_layer_visible", "geometry.humanoid.armor.leggings"),
+    "boots": ("boot_layer_visible", "geometry.humanoid.armor.boots"),
 }
 
-ARMOR_BONES = {
+UNUSED_ARMOR_BONES = {
     "head": [("head", [0, 24, 0], (-4, 24, -4), (8, 8, 8))],
     "chest": [("body", [0, 24, 0], (-4, 12, -2), (8, 12, 4)),
               ("rightArm", [-5, 22, 0], (-8, 12, -2), (4, 12, 4)),
@@ -254,7 +271,7 @@ def armor_texture(layer, palette):
 
 
 def armor_attachable(item_id, layer, palette):
-    var, _ = ARMOR_LAYER[layer]
+    var, geo = ARMOR_LAYER[layer]
     w(f"{RP}/attachables/{item_id}.json", {
         "format_version": "1.10.0",
         "minecraft:attachable": {
@@ -262,10 +279,10 @@ def armor_attachable(item_id, layer, palette):
                 "identifier": f"{NS}:{item_id}",
                 "materials": {"default": "armor", "enchanted": "armor_enchanted"},
                 "textures": {
-                    "default": f"textures/entity/ln_armor_{layer}_{palette}",
+                    "default": f"textures/models/armor/ln_{layer}_{palette}",
                     "enchanted": "textures/misc/enchanted_armor_glint",
                 },
-                "geometry": {"default": f"geometry.ln_armor_{layer}"},
+                "geometry": {"default": geo},
                 "scripts": {"parent_setup": f"variable.{var} = 0.0;"},
                 "render_controllers": ["controller.render.armor"],
             },
@@ -295,24 +312,6 @@ def armor_layer_for(iid):
     if iid.endswith("_boots"):
         return "boots"
     return None
-
-
-def build_armor():
-    os.makedirs(f"{RP}/attachables", exist_ok=True)
-    for layer in ("head", "chest", "legs", "boots"):
-        w(f"{RP}/models/entity/ln_armor_{layer}.geo.json", armor_geometry(layer))
-
-    count = 0
-    for iid, ru, en, shape, palette in ITEMS:
-        layer = armor_layer_for(iid)
-        if not layer:
-            continue
-        target = f"{RP}/textures/entity/ln_armor_{layer}_{palette}.png"
-        if not os.path.exists(target):
-            armor_texture(layer, palette).save(target)
-        armor_attachable(iid, layer, palette)
-        count += 1
-    print(f"armor: {count} attachables")
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCRIPTS = os.path.join(ROOT, "ln_addon", "BP")
 BP = os.path.join(ROOT, "ln_addon", "BP")
 
-VERSION = [1, 6, 0]
+VERSION = [1, 7, 0]
 SERVER_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1301"
 SERVER_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1302"
 # module versions supported by modern engines; bump if the game rejects them
@@ -48,11 +48,159 @@ def merge_into_bp():
         json.dump(manifest, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
+RACES = [
+    ("human", "Люди", "+2 здоровья, универсалы", 0, []),
+    ("elf", "Эльфы", "Ночное зрение, +скорость", 0, [("night_vision", 0), ("speed", 0)]),
+    ("dwarf", "Гномы", "Ночное зрение, сопротивление", 1, [("night_vision", 0), ("resistance", 0)]),
+    ("halfling", "Полурослики", "+скорость, удача", 0, [("speed", 1)]),
+    ("dragonborn", "Драконорождённые", "Огнестойкость, сила", 0, [("fire_resistance", 0), ("strength", 0)]),
+    ("gnome", "Гномы-иллюзионисты", "Ночное зрение, регенерация", 0, [("night_vision", 0), ("regeneration", 0)]),
+    ("half_elf", "Полуэльфы", "Ночное зрение, скорость", 0, [("night_vision", 0), ("speed", 0)]),
+    ("half_orc", "Полуорки", "Сила, стойкость", 1, [("strength", 0)]),
+    ("tiefling", "Тифлинги", "Огнестойкость, ночное зрение", 0, [("fire_resistance", 0), ("night_vision", 0)]),
+    ("aasimar", "Аасимары", "Регенерация, +2 здоровья", 1, [("regeneration", 0)]),
+    ("goliath", "Голиафы", "Сила, +4 здоровья", 2, [("strength", 1)]),
+    ("firbolg", "Фирболги", "Сила, ночное зрение", 1, [("strength", 0), ("night_vision", 0)]),
+    ("genasi_fire", "Джиннази огня", "Огнестойкость", 0, [("fire_resistance", 0)]),
+    ("genasi_water", "Джиннази воды", "Дыхание под водой", 0, [("water_breathing", 0)]),
+    ("genasi_earth", "Джиннази земли", "Сопротивление", 1, [("resistance", 1)]),
+    ("genasi_air", "Джиннази воздуха", "Скорость, прыгучесть", 0, [("speed", 1), ("jump_boost", 1)]),
+    ("gith", "Гит", "Прыгучесть, ночное зрение", 0, [("jump_boost", 0), ("night_vision", 0)]),
+    ("kenku", "Кенку", "Скорость, ночное зрение", 0, [("speed", 0), ("night_vision", 0)]),
+    ("tabaxi", "Табакси", "Скорость", 0, [("speed", 1)]),
+    ("triton", "Тритоны", "Дыхание под водой, сопротивление", 0, [("water_breathing", 0), ("resistance", 0)]),
+    ("tortle", "Тортлы", "Сопротивление, +2 здоровья", 1, [("resistance", 1)]),
+    ("aarakocra", "Ааракокра", "Медленное падение, скорость", 0, [("slow_falling", 0), ("speed", 0)]),
+    ("bugbear", "Багбиры", "Сила, скрытность", 1, [("strength", 0)]),
+    ("goblin", "Гоблины", "Скорость, ночное зрение", 0, [("speed", 1), ("night_vision", 0)]),
+    ("hobgoblin", "Хобгоблины", "Сила, сопротивление", 0, [("strength", 0), ("resistance", 0)]),
+    ("kobold", "Кобольды", "Скорость", 0, [("speed", 1)]),
+    ("lizardfolk", "Ящеролюды", "Сопротивление, дыхание под водой", 0, [("resistance", 0), ("water_breathing", 0)]),
+    ("orc", "Орки", "Сила", 1, [("strength", 1)]),
+    ("satyr", "Сатиры", "Прыгучесть, скорость", 0, [("jump_boost", 1), ("speed", 0)]),
+    ("changeling", "Перевёртыши", "Ночное зрение, скорость", 0, [("night_vision", 0), ("speed", 0)]),
+    ("warforged", "Кованые", "Сопротивление, +4 здоровья", 2, [("resistance", 1)]),
+    ("shifter", "Шифтеры", "Сила, скорость", 0, [("strength", 0), ("speed", 0)]),
+    ("minotaur", "Минатавры", "Сила, +2 здоровья", 1, [("strength", 1)]),
+    ("centaur", "Кентавры", "Скорость 2", 0, [("speed", 2)]),
+    ("yuan_ti", "Юань-ти", "Сопротивление, ночное зрение", 0, [("resistance", 0), ("night_vision", 0)]),
+]
+
+CLASSES = [
+    ("warrior", "Воин", "Стойкость и сила", [
+        ("Второе дыхание", 15, "свет", "heal", 0),
+        ("Натиск", 20, "аркана", "speed", 0),
+        ("Стойка", 25, "свет", "resist", 0)]),
+    ("barbarian", "Варвар", "Ярость и живучесть", [
+        ("Ярость", 20, "огонь", "strength", 0),
+        ("Неутомимость", 15, "природа", "heal", 0),
+        ("Рёв", 25, "тьма", "weakness", 0)]),
+    ("paladin", "Паладин", "Свет и защита", [
+        ("Кара", 25, "свет", "damage", 14),
+        ("Щит веры", 20, "свет", "resist", 0),
+        ("Возложение рук", 30, "свет", "heal", 0)]),
+    ("mage", "Маг", "Аркана", [
+        ("Щит", 20, "аркана", "resist", 0),
+        ("Ускорение", 20, "аркана", "speed", 0),
+        ("Взрыв", 30, "аркана", "damage", 16)]),
+    ("rogue", "Разбойник", "Скрытность", [
+        ("Скрытность", 20, "тьма", "invisible", 0),
+        ("Рывок", 15, "аркана", "speed", 0),
+        ("Удар в спину", 25, "тьма", "damage", 18)]),
+    ("necromancer", "Некромант", "Смерть", [
+        ("Проклятие", 25, "некромантия", "weakness", 0),
+        ("Тёмное зрение", 10, "некромантия", "night", 0),
+        ("Похищение жизни", 30, "некромантия", "damage", 12)]),
+    ("druid", "Друид", "Природа", [
+        ("Облик зверя", 20, "природа", "speed", 0),
+        ("Рост", 20, "природа", "heal", 0),
+        ("Гнев природы", 30, "природа", "damage", 12)]),
+    ("cleric", "Жрец", "Молитвы", [
+        ("Молитва", 20, "свет", "heal", 0),
+        ("Свет", 15, "свет", "night", 0),
+        ("Благословение", 25, "свет", "resist", 0)]),
+    ("bard", "Бард", "Вдохновение", [
+        ("Вдохновение", 20, "аркана", "resist", 0),
+        ("Насмешка", 20, "тьма", "weakness", 0),
+        ("Песня силы", 25, "аркана", "strength", 0)]),
+    ("monk", "Монах", "Тело", [
+        ("Порыв", 15, "природа", "speed", 0),
+        ("Медитация", 20, "свет", "heal", 0),
+        ("Удар", 25, "аркана", "damage", 12)]),
+    ("ranger", "Следопыт", "Охота", [
+        ("Метка", 15, "природа", "damage", 8),
+        ("Скрытность", 20, "природа", "invisible", 0),
+        ("Залп", 30, "природа", "damage", 16)]),
+    ("sorcerer", "Чародей", "Стихии", [
+        ("Всплеск", 25, "огонь", "damage", 14),
+        ("Поток", 15, "аркана", "speed", 0),
+        ("Оболочка", 25, "аркана", "resist", 0)]),
+    ("warlock", "Колдун", "Пакт", [
+        ("Проклятие", 25, "тьма", "weakness", 0),
+        ("Взор", 10, "тьма", "night", 0),
+        ("Похищение", 30, "тьма", "damage", 14)]),
+    ("artificer", "Изобретатель", "Механизмы", [
+        ("Ремонт", 20, "аркана", "heal", 0),
+        ("Искра", 25, "молния", "damage", 12),
+        ("Броня", 20, "аркана", "resist", 0)]),
+]
+
+STAFF_SPELLS = {
+    "quarterstaff": "shillelagh", "staff_fire": "fireball2", "staff_of_frost": "cone_of_cold",
+    "staff_lightning": "lightning_bolt2", "staff_holy": "guiding_bolt",
+    "staff_shadow": "witch_bolt", "staff_arcane": "magic_missile2",
+    "wand_fireballs2": "fireball2", "wand_lightning2": "lightning_bolt2",
+    "wand_magic_missiles2": "magic_missile2", "wand_fear": "fear", "wand_web": "web",
+    "wand_paralysis": "hold_person", "wand_secrets": "detect_magic",
+    "wand_wonder": "polymorph", "wand_binding": "entangle",
+    "rod_absorption": "shield_spell", "rod_rulership": "command",
+    "rod_lordly_might": "strength", "rod_security": "alarm",
+    "rod_alertness": "detect_magic", "rod_enemy_detection": "detect_magic",
+    "rod_immovable": "hold_monster", "immovable_rod2": "hold_monster",
+    "archmage_staff": "meteor_swarm", "staff_power": "chain_lightning",
+    "staff_healing": "cure_wounds", 
+}
+
+
+def data_js():
+    spells = {}
+    spell_list = []
+    for sid, ru, school, level, kind in srd_full.SPELLS:
+        item_id = spec.SPELL_ITEM_IDS.get(sid)
+        if not item_id:
+            continue
+        name = ru[0].upper() + ru[1:]
+        spells[f"ln:{item_id}"] = {"key": sid, "name": name, "level": level,
+                                   "school": school, "kind": kind}
+        spell_list.append({"key": sid, "name": name, "level": level,
+                           "school": school, "kind": kind})
+    races = [{"id": r[0], "name": r[1], "bonus": r[2], "health": r[3],
+              "effects": [[e, a] for e, a in r[4]]} for r in RACES]
+    classes = [{"id": c[0], "name": c[1], "hint": c[2],
+                "abilities": [{"name": a[0], "cost": a[1], "school": a[2],
+                               "effect": a[3], "power": a[4]} for a in c[3]]}
+               for c in CLASSES]
+    items = {i[0] for i in spec.ITEMS}
+    staffs = {f"ln:{k}": v for k, v in STAFF_SPELLS.items() if k in items}
+    body = [
+        "// Сгенерировано tools/generate_scripts.py - не править вручную.",
+        "export const SPELLS = " + json.dumps(spells, ensure_ascii=False) + ";",
+        "export const SPELL_LIST = " + json.dumps(spell_list, ensure_ascii=False) + ";",
+        "export const RACES = " + json.dumps(races, ensure_ascii=False) + ";",
+        "export const CLASSES = " + json.dumps(classes, ensure_ascii=False) + ";",
+        "export const STAFFS = " + json.dumps(staffs, ensure_ascii=False) + ";",
+    ]
+    with open(os.path.join(SCRIPTS, "scripts", "data.js"), "w", encoding="utf-8") as f:
+        f.write("\n".join(body) + "\n")
+    return len(spells), len(races), len(classes), len(staffs)
+
+
 MAIN_JS = r'''
 // LEGENDS & NIGHTMARES - Alpha 0.6 script core
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import "./settlement.js";
+import { openBook, useScroll, useStaff, ensureRace, magicTick } from "./magic.js";
 import { charterMenu, dungeonRun, factionsText, addRep, factionOfNpc, caravanTick } from "./factions.js";
 
 const MOB_XP = {
@@ -415,7 +563,9 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (!player || !id.startsWith("ln:")) return;
   try {
     if (id === "ln:codex") {
-      system.run(() => menu(player));
+      system.run(() => {
+        try { openBook(player); } catch (err) { player.sendMessage("§cОшибка книги: " + err); }
+      });
       return;
     }
     if (id === "ln:horror_talisman") {
@@ -440,12 +590,15 @@ world.afterEvents.itemUse.subscribe((ev) => {
       return;
     }
     if (SPELL_SCROLLS[id]) {
-      castSpell(player, id);
-      system.run(() => {
-        try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
-      });
+      const consumed = useScroll(player, id);
+      if (consumed) {
+        system.run(() => {
+          try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
+        });
+      }
       return;
     }
+    if (useStaff(player, id)) return;
     const srd = SRD_USE[id];
     if (srd) {
       if (WANDS[id]) {
@@ -522,6 +675,18 @@ system.runInterval(() => {
   if (!world.getAllPlayers().length) return;
   try { caravanTick(); } catch (err) { }
 }, 200);
+
+system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
+  try { magicTick(); } catch (err) { }
+}, 20);
+
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  if (!ev.initialSpawn) return;
+  system.runTimeout(() => {
+    try { ensureRace(ev.player); } catch (err) { }
+  }, 60);
+});
 
 world.afterEvents.entityHitEntity.subscribe((ev) => {
   try {
@@ -622,9 +787,11 @@ def main():
         f"§6{r[1]}§r — {r[2]}; {r[3]}" for r in srd_full.RACES)
     races_js = "const RACES_TEXT = " + json.dumps("Расы и их дары\n\n" + races, ensure_ascii=False) + ";"
     js = MAIN_JS.lstrip().replace("/*__SPELL_TABLE__*/", table + "\n" + races_js)
+    counts = data_js()
+    print("data: spells=%d races=%d classes=%d staffs=%d" % counts)
     with open(os.path.join(SCRIPTS, "scripts", "main.js"), "w", encoding="utf-8") as f:
         f.write(js)
-    for name in ("settlement.js", "factions.js"):
+    for name in ("settlement.js", "factions.js", "magic.js"):
         extra = os.path.join(HERE, "js", name)
         if os.path.exists(extra):
             shutil.copy(extra, os.path.join(SCRIPTS, "scripts", name))

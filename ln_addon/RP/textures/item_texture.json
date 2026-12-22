@@ -2027,6 +2027,24 @@
     "ln_winged_boots": {
       "textures": "textures/items/winged_boots"
     },
+    "ln_staff_fire": {
+      "textures": "textures/items/staff_fire"
+    },
+    "ln_staff_of_frost": {
+      "textures": "textures/items/staff_of_frost"
+    },
+    "ln_staff_lightning": {
+      "textures": "textures/items/staff_lightning"
+    },
+    "ln_staff_holy": {
+      "textures": "textures/items/staff_holy"
+    },
+    "ln_staff_shadow": {
+      "textures": "textures/items/staff_shadow"
+    },
+    "ln_staff_arcane": {
+      "textures": "textures/items/staff_arcane"
+    },
     "ln_trader_spawn_egg": {
       "textures": "textures/items/trader_spawn_egg"
     },

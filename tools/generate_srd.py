@@ -26,7 +26,7 @@ BEAST_DIMS = {
 def style_for(eid, palette):
     base, mid, dark, light = PALETTES.get(palette) or ITEM_PALETTES[palette]
     return dict(skin=base, hair=dark, top=mid, trim=light, pants=dark,
-                boots=dark, eyes=light)
+                boots=dark, eyes=shade(base, 0.28))
 
 
 def blob_geometry(eid, palette, size=(10, 10, 10), detail=None):
@@ -195,7 +195,7 @@ def main():
         if kind in HUMANOID:
             SKIN_STYLES[mid] = dict(skin=pal4[0], hair=pal4[2], top=pal4[1],
                                     trim=pal4[3], pants=pal4[2], boots=pal4[2],
-                                    eyes=pal4[3])
+                                    eyes=shade(pal4[0], 0.3))
             skin(mid).save(f"{RP}/textures/entity/ln_{mid}.png")
             client_humanoid(mid)
         elif kind in ("beast", "winged"):

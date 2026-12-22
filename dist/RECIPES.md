@@ -1,6 +1,6 @@
 # Рецепты LEGENDS & NIGHTMARES (Alpha 0.5)
 
-Всего рецептов: **1015**. Все рецепты доступны на верстаке.
+Всего рецептов: **1021**. Все рецепты доступны на верстаке.
 
 ### silver_ingot → 2 шт.
 Бесформенный: iron_ingot + iron_ingot + quartz
@@ -3106,4 +3106,22 @@ adamantine_ingot . adamantine_ingot
 
 ### sprite_spawn_egg → 1 шт.
 Бесформенный: monster_bone + monster_bone + coin + coin + coin + coin
+
+### staff_fire → 1 шт.
+Бесформенный: enchanted_wood + ember_essence + arcane_dust + rune_shard
+
+### staff_of_frost → 1 шт.
+Бесформенный: enchanted_wood + frost_crystal + arcane_dust + rune_shard
+
+### staff_lightning → 1 шт.
+Бесформенный: enchanted_wood + arcane_crystal + arcane_dust + rune_shard
+
+### staff_holy → 1 шт.
+Бесформенный: enchanted_wood + holy_essence + arcane_dust + rune_shard
+
+### staff_shadow → 1 шт.
+Бесформенный: enchanted_wood + shadow_essence + arcane_dust + rune_shard
+
+### staff_arcane → 1 шт.
+Бесформенный: enchanted_wood + arcane_crystal + arcane_dust + rune_shard
 

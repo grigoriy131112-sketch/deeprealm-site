@@ -694,3 +694,20 @@ for _mid, _mru, _kind, _mpal, _tier in _full.MONSTERS:
                        f"Spawn Egg: {_mid}", (_p[2], _p[3])))
     RECIPES.append((f"{_mid}_spawn_egg", "shapeless",
                     ["monster_bone", "monster_bone", "coin", "coin", "coin", "coin"], 1))
+
+
+for _sid, _sru, _spal, _smat in [
+        ("staff_fire", "посох огня", "ember", "ember_essence"),
+        ("staff_of_frost", "посох льда", "frost", "frost_crystal"),
+        ("staff_lightning", "посох молний", "arcane", "arcane_crystal"),
+        ("staff_holy", "посох света", "holy", "holy_essence"),
+        ("staff_shadow", "посох тьмы", "shadow", "shadow_essence"),
+        ("staff_arcane", "посох арканы", "purple", "arcane_crystal")]:
+    ITEMS.append((_sid, _sru, _sid.replace("_", " ").title(), "staff", _spal))
+    EXTRA_COMPONENTS[_sid] = {
+        "minecraft:max_stack_size": 1, "minecraft:hand_equipped": True,
+        "minecraft:durability": {"max_durability": 600},
+        "minecraft:glint": True,
+    }
+    RECIPES.append((_sid, "shapeless",
+                    ["enchanted_wood", _smat, "arcane_dust", "rune_shard"], 1))

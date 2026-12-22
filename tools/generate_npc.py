@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 6, 0]
+VERSION = [1, 7, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -1172,7 +1172,9 @@ def skin(style):
     box(13, 12, 14, 13, cfg["eyes"])
     box(9, 11, 10, 11, hair)
     box(13, 11, 14, 11, hair)
-    box(10, 14, 13, 14, shade(skin_tone, 0.88))
+    box(10, 14, 12, 14, shade(skin_tone, 0.8))
+    box(8, 9, 15, 9, shade(skin_tone, 1.06))
+    box(8, 15, 15, 15, shade(skin_tone, 0.86))
     if cfg.get("beard"):
         box(8, 13, 15, 15, hair)
         box(9, 12, 14, 12, shade(hair, 0.85))

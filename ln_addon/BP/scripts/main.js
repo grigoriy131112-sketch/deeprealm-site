@@ -2,6 +2,7 @@
 import { world, system, ItemStack } from "@minecraft/server";
 import { ActionFormData } from "@minecraft/server-ui";
 import "./settlement.js";
+import { openBook, useScroll, useStaff, ensureRace, magicTick } from "./magic.js";
 import { charterMenu, dungeonRun, factionsText, addRep, factionOfNpc, caravanTick } from "./factions.js";
 
 const MOB_XP = {
@@ -365,7 +366,9 @@ world.afterEvents.itemUse.subscribe((ev) => {
   if (!player || !id.startsWith("ln:")) return;
   try {
     if (id === "ln:codex") {
-      system.run(() => menu(player));
+      system.run(() => {
+        try { openBook(player); } catch (err) { player.sendMessage("§cОшибка книги: " + err); }
+      });
       return;
     }
     if (id === "ln:horror_talisman") {
@@ -390,12 +393,15 @@ world.afterEvents.itemUse.subscribe((ev) => {
       return;
     }
     if (SPELL_SCROLLS[id]) {
-      castSpell(player, id);
-      system.run(() => {
-        try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
-      });
+      const consumed = useScroll(player, id);
+      if (consumed) {
+        system.run(() => {
+          try { player.runCommand("clear @s " + id + " 1"); } catch (err) { }
+        });
+      }
       return;
     }
+    if (useStaff(player, id)) return;
     const srd = SRD_USE[id];
     if (srd) {
       if (WANDS[id]) {
@@ -472,6 +478,18 @@ system.runInterval(() => {
   if (!world.getAllPlayers().length) return;
   try { caravanTick(); } catch (err) { }
 }, 200);
+
+system.runInterval(() => {
+  if (!world.getAllPlayers().length) return;
+  try { magicTick(); } catch (err) { }
+}, 20);
+
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  if (!ev.initialSpawn) return;
+  system.runTimeout(() => {
+    try { ensureRace(ev.player); } catch (err) { }
+  }, 60);
+});
 
 world.afterEvents.entityHitEntity.subscribe((ev) => {
   try {
