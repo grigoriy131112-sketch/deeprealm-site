@@ -263,7 +263,7 @@
       document.querySelectorAll(".format-card.is-picked").forEach((card) => card.classList.remove("is-picked"));
       const card = btn.closest(".format-card");
       if (card) card.classList.add("is-picked");
-      if (pickNote) pickNote.textContent = "Скопировано: " + text + " Вставь это сообщение Регистратору или ГМу.";
+      if (pickNote) pickNote.textContent = "Скопировано: " + text + " Вставь это сообщение Анкетологу, совладельцу или владельцу.";
 
       const label = btn.textContent;
       btn.textContent = "Скопировано";

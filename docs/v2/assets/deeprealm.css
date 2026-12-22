@@ -1186,3 +1186,16 @@ h2 { font-weight: 600; }
   .formats { grid-template-columns: 1fr; }
   .format-terms { grid-template-columns: 1fr; }
 }
+
+.format-card__events {
+  margin: 0 0 14px !important;
+  padding: 10px 12px;
+  border-left: 2px solid var(--lilac);
+  border-radius: 0 10px 10px 0;
+  background: rgba(201, 86, 58, .06);
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.format-card__events b { color: var(--peach); font-weight: 600; }
