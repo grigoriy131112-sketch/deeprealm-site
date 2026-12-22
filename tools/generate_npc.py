@@ -11,7 +11,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BP = os.path.join(ROOT, "ln_addon", "BP")
 RP = os.path.join(ROOT, "ln_addon", "RP")
 
-VERSION = [1, 7, 0]
+VERSION = [1, 8, 0]
 BP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1101"
 BP_MODULE = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1102"
 RP_UUID = "7c1f3a40-6b2e-4c8e-9a51-2f4d0c7b1201"
@@ -685,7 +685,7 @@ def humanoid_geometry():
                 {"name": "head", "parent": "body", "pivot": [0, 24, 0], "cubes": [
                     {"origin": [-4, 24, -4], "size": [8, 8, 8], "uv": [0, 0]}]},
                 {"name": "hair", "parent": "head", "pivot": [0, 30, -3], "cubes": [
-                    {"origin": [-2, 22, -6], "size": [4, 8, 2], "uv": [32, 32]}]},
+                    {"origin": [-4.2, 22, 4.0], "size": [8.4, 8, 1.2], "uv": [44, 0]}]},
                 {"name": "eyes", "parent": "head", "pivot": [0, 28, -4], "cubes": [
                     {"origin": [-3, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]},
                     {"origin": [1, 26.5, -4.6], "size": [2, 1, 1], "uv": [56, 16]}]},
@@ -735,8 +735,8 @@ class Atlas:
 
 
 def add_box(atlas, size, origin, palette, detail=None):
-    wd, hg, dp = size
-    u, v = atlas.alloc(2 * (wd + dp), dp + hg)
+    wd, hg, dp = (float(v) for v in size)
+    u, v = atlas.alloc(int(2 * (wd + dp) + 0.9), int(dp + hg + 0.9))
     base, light, dark = palette
     faces = {
         "top": (u + dp, v, wd, dp),
@@ -750,10 +750,12 @@ def add_box(atlas, size, origin, palette, detail=None):
         tone = {"top": light, "bottom": dark, "front": base,
                 "back": shade(base, 0.85), "left": shade(base, 0.9),
                 "right": shade(base, 0.95)}[name]
-        atlas.draw.rectangle([fx, fy, fx + fw - 1, fy + fh - 1], fill=hx(tone))
+        x0, y0 = int(fx), int(fy)
+        x1, y1 = int(fx + fw - 1), int(fy + fh - 1)
+        atlas.draw.rectangle([x0, y0, max(x0, x1), max(y0, y1)], fill=hx(tone))
         if detail:
-            detail(atlas.draw, name, fx, fy, fw, fh, base)
-    return {"origin": list(origin), "size": [wd, hg, dp], "uv": [u, v]}
+            detail(atlas.draw, name, x0, y0, max(1, x1 - x0 + 1), max(1, y1 - y0 + 1), base)
+    return {"origin": list(origin), "size": list(size), "uv": [u, v]}
 
 
 def mimic_assets():
@@ -1202,7 +1204,8 @@ def skin(style):
     box(45, 33, 60, 34, trim)
     box(45, 46, 60, 50, shade(cfg["top"], 0.8))
     box(44, 48, 61, 49, cfg["trim"])
-    box(32, 32, 43, 41, hair)
+    box(44, 0, 63, 9, hair)
+    box(44, 7, 63, 9, shade(hair, 0.82))
     box(33, 33, 42, 34, shade(hair, 1.2))
     box(33, 38, 42, 40, shade(hair, 0.8))
 

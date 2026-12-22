@@ -1,5 +1,5 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.8.0",
   "minecraft:attachable": {
     "description": {
       "identifier": "ln:adamantine_boots",
@@ -8,7 +8,7 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/ln_boots_adamantine",
+        "default": "textures/models/armor/ln_armor_boots_adamantine",
         "enchanted": "textures/misc/enchanted_armor_glint"
       },
       "geometry": {

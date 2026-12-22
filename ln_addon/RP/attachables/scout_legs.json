@@ -1,5 +1,5 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.8.0",
   "minecraft:attachable": {
     "description": {
       "identifier": "ln:scout_legs",
@@ -8,7 +8,7 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/ln_legs_leather",
+        "default": "textures/models/armor/ln_armor_legs_leather",
         "enchanted": "textures/misc/enchanted_armor_glint"
       },
       "geometry": {

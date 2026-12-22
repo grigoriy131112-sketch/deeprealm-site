@@ -1,0 +1,147 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ln_item_crossbow",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1,
+                2,
+                -1
+              ],
+              "size": [
+                2,
+                13,
+                2
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -5,
+                12,
+                -0.6
+              ],
+              "size": [
+                4,
+                1.2,
+                1.2
+              ],
+              "uv": [
+                9,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                8
+              ],
+              "pivot": [
+                -3.0,
+                12.6,
+                0.0
+              ]
+            },
+            {
+              "origin": [
+                1,
+                12,
+                -0.6
+              ],
+              "size": [
+                4,
+                1.2,
+                1.2
+              ],
+              "uv": [
+                21,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                -8
+              ],
+              "pivot": [
+                3.0,
+                12.6,
+                0.0
+              ]
+            },
+            {
+              "origin": [
+                -0.1,
+                13.2,
+                -4.5
+              ],
+              "size": [
+                0.2,
+                0.2,
+                9
+              ],
+              "uv": [
+                33,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.4,
+                1.4,
+                -1.2
+              ],
+              "size": [
+                0.8,
+                2,
+                0.8
+              ],
+              "uv": [
+                53,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.4,
+                12.4,
+                -4
+              ],
+              "size": [
+                0.8,
+                1,
+                8
+              ],
+              "uv": [
+                58,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

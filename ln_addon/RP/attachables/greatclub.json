@@ -8,11 +8,11 @@
         "enchanted": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/ln_item_hammer_leather",
+        "default": "textures/entity/ln_item_club_leather",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.ln_item_hammer"
+        "default": "geometry.ln_item_club"
       },
       "animations": {
         "wield": "animation.ln_item.wield"

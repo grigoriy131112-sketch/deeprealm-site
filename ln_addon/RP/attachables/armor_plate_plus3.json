@@ -1,5 +1,5 @@
 {
-  "format_version": "1.10.0",
+  "format_version": "1.8.0",
   "minecraft:attachable": {
     "description": {
       "identifier": "ln:armor_plate_plus3",
@@ -8,7 +8,7 @@
         "enchanted": "armor_enchanted"
       },
       "textures": {
-        "default": "textures/models/armor/ln_chest_mithril",
+        "default": "textures/models/armor/ln_armor_chest_mithril",
         "enchanted": "textures/misc/enchanted_armor_glint"
       },
       "geometry": {

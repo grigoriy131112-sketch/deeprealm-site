@@ -1,0 +1,111 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.ln_item_dagger",
+        "texture_width": 256,
+        "texture_height": 256,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [
+          0,
+          1,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -0.6,
+                0.8,
+                -0.4
+              ],
+              "size": [
+                1.2,
+                2.6,
+                0.8
+              ],
+              "uv": [
+                0,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.7,
+                0.2,
+                -0.4
+              ],
+              "size": [
+                1.4,
+                0.7,
+                0.8
+              ],
+              "uv": [
+                5,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -1.7,
+                3.4,
+                -0.4
+              ],
+              "size": [
+                3.4,
+                0.5,
+                0.8
+              ],
+              "uv": [
+                11,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.7,
+                3.9,
+                -0.3
+              ],
+              "size": [
+                1.4,
+                4,
+                0.6
+              ],
+              "uv": [
+                21,
+                0
+              ]
+            },
+            {
+              "origin": [
+                -0.45,
+                7.9,
+                -0.25
+              ],
+              "size": [
+                0.9,
+                1.2,
+                0.5
+              ],
+              "uv": [
+                26,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

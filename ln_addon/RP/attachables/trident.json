@@ -8,11 +8,11 @@
         "enchanted": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/ln_item_staff_teal",
+        "default": "textures/entity/ln_item_trident_teal",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.ln_item_staff"
+        "default": "geometry.ln_item_trident"
       },
       "animations": {
         "wield": "animation.ln_item.wield"

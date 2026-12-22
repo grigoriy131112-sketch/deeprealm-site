@@ -8,11 +8,11 @@
         "enchanted": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/ln_item_sword_steel",
+        "default": "textures/entity/ln_item_longsword_steel",
         "enchanted": "textures/misc/enchanted_item_glint"
       },
       "geometry": {
-        "default": "geometry.ln_item_sword"
+        "default": "geometry.ln_item_longsword"
       },
       "animations": {
         "wield": "animation.ln_item.wield"
