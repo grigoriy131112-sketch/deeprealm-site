@@ -17,9 +17,12 @@ import {
   parseDiceExpr,
   rollDiceExpr,
   formatDiceResult,
+  rollCritDamage,
+  formatCritDamage,
   parseExtraCommand,
   parseStatArgs,
   parseDcArgs,
+  parseAttackArgs,
   rollCheck,
   formatStatRoll,
   rollInitiative,
@@ -987,6 +990,8 @@ test('/dice posts the full-dice menu and its buttons edit it in place', async ()
   const datas = c.sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
   assert.ok(datas.includes('dice:check'));
   assert.ok(datas.includes('dice:init'));
+  assert.ok(datas.includes('dice:attack'));
+  assert.ok(datas.includes('dice:crit'));
 
   await bot.handleUpdate({
     callback_query: { id: 'cb-dice', from: { id: 5 }, data: 'dice:check', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
@@ -1014,9 +1019,12 @@ test('/menu full section explains both dice sets and links to /dice', async () =
   assert.equal(c.edited.length, 1);
   const text = c.edited[0].text;
   assert.match(text, /🎲 Все кубики/);
-  assert.match(text, /Боевой набор/);
-  assert.match(text, /Полный набор/);
+  assert.match(text, /Неполные кубики/);
+  assert.match(text, /Классика/);
+  assert.match(text, /Классика \(полный набор\)/);
   assert.match(text, /\/roll1/);
+  assert.match(text, /\/attack/);
+  assert.match(text, /\/crit/);
   assert.match(text, /\/check/);
   assert.match(text, /\/save/);
   assert.match(text, /\/block/);
@@ -1055,9 +1063,135 @@ test('/start explains the non-combat dice and the full menu', async () => {
   const bot = createBot({ store, send });
   await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/start' } });
   const text = sent[0].text;
+  assert.match(text, /Неполные кубики \(формат ГМа\)/);
+  assert.match(text, /Классика: \/attack/);
+  assert.match(text, /\/crit/);
   assert.match(text, /Вне боя: \/check/);
   assert.match(text, /\/save/);
   assert.match(text, /\/init/);
   assert.match(text, /Все кубики: \/dice/);
-  assert.match(text, /боевой кубик и все кубики/);
+});
+
+test('parseAttackArgs reads stat, defence and optional damage', () => {
+  assert.deepEqual(parseAttackArgs('Сила 15 d8+3'), { slot: null, statKey: 'strength', dc: 15, damageExpr: 'd8+3' });
+  assert.deepEqual(parseAttackArgs('2 Ловкость 12 2d6+1'), { slot: 2, statKey: 'agility', dc: 12, damageExpr: '2d6+1' });
+  assert.deepEqual(parseAttackArgs('Сила 15'), { slot: null, statKey: 'strength', dc: 15, damageExpr: null });
+  assert.deepEqual(parseAttackArgs('Сила'), { slot: null, statKey: 'strength', dc: null, damageExpr: null });
+  assert.match(parseAttackArgs('Сила d8+3').error, /Сначала напиши защиту/);
+  assert.match(parseAttackArgs('Сила 15 d8+').error, /кубик урона/);
+  assert.match(parseAttackArgs('Сила 0 d8').error, /от 1 до 100/);
+});
+
+test('parseExtraCommand reads attack and crit aliases', () => {
+  assert.deepEqual(parseExtraCommand('/attack2 Сила 15 d8+3'), { base: 'attack', slot: 2, args: 'Сила 15 d8+3' });
+  assert.deepEqual(parseExtraCommand('/hit Ловкость 15'), { base: 'attack', slot: null, args: 'Ловкость 15' });
+  assert.deepEqual(parseExtraCommand('/атака Сила 15'), { base: 'attack', slot: null, args: 'Сила 15' });
+  assert.deepEqual(parseExtraCommand('/crit d8+3'), { base: 'crit', slot: null, args: 'd8+3' });
+  assert.deepEqual(parseExtraCommand('/крит 2d6+2'), { base: 'crit', slot: null, args: '2d6+2' });
+});
+
+test('rollCritDamage doubles the dice and adds the modifier once', () => {
+  const parsed = parseDiceExpr('d8+3');
+  const result = rollCritDamage(parsed, seqRng([0, 0.5]));
+  assert.deepEqual(result.rolls, [1, 5]);
+  assert.equal(result.total, 9);
+  const text = formatCritDamage(parsed, result);
+  assert.match(text, /💥 Крит-урон d8 \+ 3/);
+  assert.match(text, /Кубики ×2: 1 \+ 5/);
+  assert.match(text, /Модификатор: \+3/);
+  assert.match(text, /Итог: 9/);
+});
+
+test('/attack rolls the hit and the damage, and crits on a natural 20', async () => {
+  const store = tempStore();
+  const c = collector();
+  let bot = createBot({ store, send: c.send, rng: seqRng([0.55, 0.25]) });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(groupMsg(5, 100, '/attack Сила 15 d8+3'));
+  let text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /⚔️ Атака/);
+  assert.match(text, /Аттар #1/);
+  assert.match(text, /d20: 12/);
+  assert.match(text, /Сила 8 → \+4/);
+  assert.match(text, /12 \+ 4 = 16 против 15/);
+  assert.match(text, /✅ Попадание/);
+  assert.match(text, /Урон d8 \+ 3: 3 \+ 3 = 6/);
+
+  bot = createBot({ store, send: c.send, rng: seqRng([0.99, 0, 0.5]) });
+  await bot.handleUpdate(groupMsg(5, 100, '/attack Сила 15 d8+3'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /d20: 20/);
+  assert.match(text, /💥 Критическое попадание/);
+  assert.match(text, /Крит-урон d8 \+ 3: 1 \+ 5 \+ 3 = 9/);
+
+  bot = createBot({ store, send: c.send, rng: () => 0.1 });
+  await bot.handleUpdate(groupMsg(5, 100, '/attack Сила 15 d8+3'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /❌ Промах\. Не хватило 8/);
+  assert.doesNotMatch(text, /Урон d8/);
+});
+
+test('/attack without damage only reports the hit', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.55 });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(groupMsg(5, 100, '/attack Сила 15'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /✅ Попадание/);
+  assert.match(text, /Урон не указан: \/damage d8\+3/);
+});
+
+test('/attack without a defence shows the total and rolls no damage', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.55 });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(groupMsg(5, 100, '/attack Сила'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /12 \+ 4 = 16/);
+  assert.match(text, /Сложность не указана/);
+  assert.doesNotMatch(text, /Урон d8/);
+});
+
+test('/attack2 uses the second character', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: seqRng([0.55, 0.25]) });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(reg(5, '/reg Бо\nСила 4, Скорость 4, Ловкость 5, Выносливость 5, Здоровье 5, Реакция 5, Хитрость 5, Интеллект 5, Сообразительность 5, Изворотливость 5, Агрессивность 5, Доброта 5, Харизма 5, Эмпатия 5'));
+  await bot.handleUpdate(groupMsg(5, 100, '/attack2 Сила 10 d6+1'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /Бо #2/);
+  assert.match(text, /Сила 4 → \+2/);
+  assert.match(text, /12 \+ 2 = 14 против 10/);
+});
+
+test('/crit rolls doubled damage without a character sheet', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: seqRng([0, 0.5]) });
+  await bot.handleUpdate(groupMsg(9, 100, '/crit d8+3'));
+  const text = c.sent[0].text;
+  assert.match(text, /💥 Крит-урон d8 \+ 3/);
+  assert.match(text, /Кубики ×2: 1 \+ 5/);
+  assert.match(text, /Итог: 9/);
+});
+
+test('/dice attack and crit sections explain the classic combat dice', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, editMessage: c.editMessage, answerCallback: c.answerCallback });
+  await bot.handleUpdate({
+    callback_query: { id: 'cb-atk', from: { id: 5 }, data: 'dice:attack', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
+  });
+  assert.match(c.edited[0].text, /⚔️ Атака/);
+  assert.match(c.edited[0].text, /\/attack Сила 15 d8\+3/);
+  assert.match(c.edited[0].text, /крит-урон/);
+  await bot.handleUpdate({
+    callback_query: { id: 'cb-crit', from: { id: 5 }, data: 'dice:crit', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
+  });
+  assert.match(c.edited[1].text, /💥 Крит-урон/);
+  assert.match(c.edited[1].text, /\/crit d8\+3/);
+  assert.match(c.edited[1].text, /модификатор добавляется один раз/);
 });

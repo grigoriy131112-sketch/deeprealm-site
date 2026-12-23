@@ -4,9 +4,11 @@
 // menu that only explains the new rolls and shows their command examples.
 
 export const DICE_MENU = [
-  { key: 'combat', ru: '🎲 Бой: 3 кубика' },
+  { key: 'combat', ru: '🎲 Неполные кубики' },
   { key: 'check', ru: '🎯 Проверка' },
-  { key: 'damage', ru: '💥 Урон' },
+  { key: 'attack', ru: '⚔️ Атака' },
+  { key: 'crit', ru: '💥 Крит-урон' },
+  { key: 'damage', ru: '🔥 Урон' },
   { key: 'init', ru: '🏃 Инициатива' },
   { key: 'block', ru: '🛡️ Блок' },
   { key: 'dodge', ru: '💨 Уклонение' },
@@ -23,8 +25,9 @@ export function diceHomeText() {
   return [
     '🎲 Кубики Deeprealm',
     '',
-    'Бой — 3 кубика, как сейчас.',
-    'Остальное — для полного режима.',
+    'Неполные кубики — /roll1, /roll2, /rollall: 3 d21.',
+    'Классика — /attack, /crit, /damage, /save, /block, /dodge, /init.',
+    'Вне боя — /check и /r.',
     '',
     'Выбери раздел:'
   ].join('\n');
@@ -33,13 +36,14 @@ export function diceHomeText() {
 export function diceSectionText(key) {
   if (key === 'combat') {
     return [
-      '🎲 Бой: 3 кубика',
+      '🎲 Неполные кубики (формат ГМа)',
       '',
       '/roll1 — за первого персонажа.',
       '/roll2 — за второго.',
       '/rollall — за обоих сразу.',
       '',
-      'Это текущие крит, блок и уклонение. Они не менялись.'
+      'Три d21: крит-урон, блок и уклонение.',
+      'Это старый боевой набор. Он не менялся.'
     ].join('\n');
   }
   if (key === 'check') {
@@ -52,6 +56,31 @@ export function diceSectionText(key) {
       '',
       'd20 + половина характеристики против сложности.',
       'Сложность ставит ГМ.'
+    ].join('\n');
+  }
+  if (key === 'attack') {
+    return [
+      '⚔️ Атака (классика)',
+      '',
+      '/attack Сила 15 d8+3',
+      '/attack Ловкость 15 2d6+1',
+      '/attack2 Сила 15 d8+3',
+      '',
+      'd20 + половина характеристики против защиты.',
+      'При попадании бот кинет урон.',
+      'Натуральная 20 — крит-урон: кубики ×2.',
+      'Защиту ставит ГМ.'
+    ].join('\n');
+  }
+  if (key === 'crit') {
+    return [
+      '💥 Крит-урон',
+      '',
+      '/crit d8+3',
+      '/crit 2d6+2',
+      '',
+      'Кубики удваиваются, модификатор добавляется один раз.',
+      'Пример: d8+3 → 2d8+3.'
     ].join('\n');
   }
   if (key === 'damage') {

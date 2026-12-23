@@ -23,11 +23,15 @@ import {
   parseDiceExpr,
   rollDiceExpr,
   formatDiceResult,
+  rollCritDamage,
+  formatCritDamage,
   parseExtraCommand,
   parseStatArgs,
   parseDcArgs,
+  parseAttackArgs,
   rollCheck,
   formatStatRoll,
+  formatAttack,
   rollInitiative,
   formatInitiative
 } from './rolls.js';
@@ -335,10 +339,11 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       'Я кидаю кубик для Deeprealm.',
       '',
       'В личке: /reg Имя @юзер и статы — записать персонажа (можно двух).',
-      'В общем чате: закончи пост на /roll1 или /roll2 — и я выдам крит, блок и уклонение.',
+      'Неполные кубики (формат ГМа): закончи пост на /roll1 или /roll2 — крит, блок и уклонение.',
       'За обоих сразу — /rollall. Голый /roll не кидает: укажи, за кого бросок.',
+      'Классика: /attack Сила 15 d8+3 — атака и урон, /crit d8+3 — крит-урон.',
       'Вне боя: /check Ловкость 15 — проверка, /save Выносливость 15 — спасбросок, /init — инициатива.',
-      'Все кубики: /dice — проверки, урон, блок, уклонение и свободные броски.',
+      'Все кубики: /dice — атака, крит, проверки, урон, блок, уклонение и свободные броски.',
       '',
       'Меню: /menu — правила боя, пост в бою, фишки, боевой кубик и все кубики.',
       'Ещё: /my — мои листы, /del 1|2|delall — удалить персонажа.'
@@ -432,6 +437,35 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return handleDefence(msg, slot, 'dodge', args);
   }
 
+  async function handleAttack(msg, slot = null, args = null) {
+    const chatId = msg.chat.id;
+    const userId = msg.from && msg.from.id;
+    const parsed = parseAttackArgs(args != null ? args : commandArgs(msg.text));
+    if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
+    const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
+    if (!character) return undefined;
+    const statValue = character.stats ? character.stats[parsed.statKey] : 0;
+    const check = rollCheck({ statValue, dc: parsed.dc, mode: 'normal', rng });
+    let damage = null;
+    if (parsed.damageExpr && check.dc != null && check.success) {
+      const dmg = parseDiceExpr(parsed.damageExpr);
+      damage = check.crit
+        ? { parsed: dmg, ...rollCritDamage(dmg, rng) }
+        : { parsed: dmg, ...rollDiceExpr(dmg, rng) };
+    }
+    const text = formatAttack({ character, statKey: parsed.statKey, check, damage });
+    return reply(chatId, text, msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleCrit(msg, args = null) {
+    const chatId = msg.chat.id;
+    const parsed = parseDiceExpr(args != null ? args : commandArgs(msg.text));
+    if (parsed.error) {
+      return reply(chatId, `${parsed.error}\nПример: /crit d8+3`, msg.message_id, msg.message_thread_id);
+    }
+    return reply(chatId, formatCritDamage(parsed, rollCritDamage(parsed, rng)), msg.message_id, msg.message_thread_id);
+  }
+
   async function handleInit(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
@@ -503,6 +537,8 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       if (extra.base === 'block') return handleBlock(msg, extra.slot, extra.args);
       if (extra.base === 'dodge') return handleDodge(msg, extra.slot, extra.args);
       if (extra.base === 'init') return handleInit(msg, extra.slot, extra.args);
+      if (extra.base === 'attack') return handleAttack(msg, extra.slot, extra.args);
+      if (extra.base === 'crit') return handleCrit(msg, extra.args);
     }
 
     const cmd = commandOf(msg.text);
