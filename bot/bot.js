@@ -360,10 +360,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return character;
   }
 
-  async function handleCheck(msg, slot = null) {
+  async function handleCheck(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
-    const parsed = parseStatArgs(commandArgs(msg.text), { requireDc: true });
+    const parsed = parseStatArgs(args != null ? args : commandArgs(msg.text), { requireDc: true });
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
     const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
     if (!character) return undefined;
@@ -379,10 +379,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
-  async function handleSave(msg, slot = null) {
+  async function handleSave(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
-    const parsed = parseStatArgs(commandArgs(msg.text), { requireDc: true });
+    const parsed = parseStatArgs(args != null ? args : commandArgs(msg.text), { requireDc: true });
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
     const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
     if (!character) return undefined;
@@ -400,10 +400,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
-  async function handleDefence(msg, slot, kind) {
+  async function handleDefence(msg, slot, kind, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
-    const parsed = parseDcArgs(commandArgs(msg.text));
+    const parsed = parseDcArgs(args != null ? args : commandArgs(msg.text));
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
     const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
     if (!character) return undefined;
@@ -422,15 +422,15 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
-  function handleBlock(msg, slot = null) {
-    return handleDefence(msg, slot, 'block');
+  function handleBlock(msg, slot = null, args = null) {
+    return handleDefence(msg, slot, 'block', args);
   }
 
-  function handleDodge(msg, slot = null) {
-    return handleDefence(msg, slot, 'dodge');
+  function handleDodge(msg, slot = null, args = null) {
+    return handleDefence(msg, slot, 'dodge', args);
   }
 
-  async function handleInit(msg, slot = null) {
+  async function handleInit(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
     const record = await store.get(userId);
@@ -438,8 +438,8 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     if (!chars.length) {
       return reply(chatId, 'Тебя ещё нет в списке. Напиши мне в ЛС /reg Имя и статы — и я начну кидать.', msg.message_id, msg.message_thread_id);
     }
-    const args = commandArgs(msg.text);
-    const argSlot = /^[12]$/.test(args) ? Number(args) : null;
+    const rawArgs = args != null ? args : commandArgs(msg.text);
+    const argSlot = /^[12]$/.test(rawArgs) ? Number(rawArgs) : null;
     const useSlot = slot || argSlot;
     const selected = useSlot ? chars.filter((c) => c.slot === useSlot) : chars;
     if (!selected.length) {
@@ -496,11 +496,11 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     // The new full-dice commands, with an optional glued slot (/check2).
     const extra = parseExtraCommand(msg.text);
     if (extra) {
-      if (extra.base === 'check') return handleCheck(msg, extra.slot);
-      if (extra.base === 'save') return handleSave(msg, extra.slot);
-      if (extra.base === 'block') return handleBlock(msg, extra.slot);
-      if (extra.base === 'dodge') return handleDodge(msg, extra.slot);
-      if (extra.base === 'init') return handleInit(msg, extra.slot);
+      if (extra.base === 'check') return handleCheck(msg, extra.slot, extra.args);
+      if (extra.base === 'save') return handleSave(msg, extra.slot, extra.args);
+      if (extra.base === 'block') return handleBlock(msg, extra.slot, extra.args);
+      if (extra.base === 'dodge') return handleDodge(msg, extra.slot, extra.args);
+      if (extra.base === 'init') return handleInit(msg, extra.slot, extra.args);
     }
 
     const cmd = commandOf(msg.text);

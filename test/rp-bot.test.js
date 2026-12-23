@@ -916,7 +916,7 @@ test('/check2 rolls for the second character', async () => {
   const bot = createBot({ store, send: c.send, rng: () => 0.25 });
   await bot.handleUpdate(reg(5, '/reg ' + SHEET));
   await bot.handleUpdate(reg(5, '/reg Бо\nСила 4, Скорость 4, Ловкость 5, Выносливость 5, Здоровье 5, Реакция 5, Хитрость 5, Интеллект 5, Сообразительность 5, Изворотливость 5, Агрессивность 5, Доброта 5, Харизма 5, Эмпатия 5'));
-  await bot.handleUpdate(groupMsg(5, 100, '/check2 Ловкость 15'));
+  await bot.handleUpdate(groupMsg(5, 100, '/check2@koobboobbot Ловкость 15'));
   const text = c.sent[c.sent.length - 1].text;
   assert.match(text, /Бо #2/);
   assert.match(text, /Ловкость 5 → \+2/);
