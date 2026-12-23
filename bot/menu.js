@@ -3,7 +3,8 @@
 //   1. Боевые правила            - the turn economy, resolution, mana
 //   2. Правила написания поста в бою - who rolls, /roll1|2, /rollall, the post shape
 //   3. Фишки статистик           - what each characteristic unlocks at 10
-//   4. Кубик и команды           - how the d20 works and the commands that call it
+//   4. Кубик и команды           - how the combat d21 works and its commands
+//   5. Все кубики                - the full-dice set and when to use it
 //
 // The section text is built from the same COMBAT and FEATS data the engine uses,
 // so the menu cannot describe rules the dice do not follow. Telegram inline
@@ -18,7 +19,8 @@ export const MENU = [
   { key: 'rules', ru: '⚔️ Боевые правила' },
   { key: 'post', ru: '📝 Пост в бою' },
   { key: 'feats', ru: '✨ Фишки статистик' },
-  { key: 'dice', ru: '🎲 Кубик и команды' }
+  { key: 'dice', ru: '🎲 Кубик и команды' },
+  { key: 'full', ru: '🎲 Все кубики' }
 ];
 
 const SECTION_KEYS = new Set(MENU.map((m) => m.key));
@@ -129,7 +131,39 @@ export function diceText() {
     '• /my — мои листы, /feats — мои фишки.',
     '• /menu — это меню, /rules — правила боя, /post — правила поста в бою.',
     '',
-    'В посте можно дописать: «атакую; если выпал крит. Урон, использую ваше заклинание» — бот применит это только при крите.'
+    'В посте можно дописать: «атакую; если выпал крит. Урон, использую ваше заклинание» — бот применит это только при крите.',
+    '',
+    'Это боевой набор. Проверки, спасброски, инициатива, отдельные блок и уклонение, урон и свободные броски — в разделе «Все кубики» и по команде /dice.'
+  ].join('\n');
+}
+
+// The second dice set: non-combat checks and the classic d20 mode. The combat
+// d21 set above stays untouched; this section only explains when to choose each.
+export function fullText() {
+  return [
+    '🎲 Все кубики',
+    '',
+    'В боте два набора кубиков. Они не заменяют друг друга.',
+    '',
+    '1. Боевой набор — /roll1, /roll2, /rollall.',
+    '   Три броска d21: крит-урон, блок, уклонение.',
+    '   Только для боя. Работает как раньше.',
+    '',
+    '2. Полный набор — /check, /save, /init, /block, /dodge, /damage, /r.',
+    '   Для действий вне боя и для формата «Классика».',
+    '   Проверка: d20 + половина характеристики против сложности.',
+    '',
+    'Когда что:',
+    '• «Гибрид»: в бою — /roll1/2/all, вне боя кубик не нужен.',
+    '• «Классика»: важное действие — /check, опасность — /save, начало боя — /init, отдельная защита — /block или /dodge, урон — /damage.',
+    '• «Мирная с кубиками»: /check без боя.',
+    '• «Без кубиков»: бот не нужен.',
+    '',
+    'Важно: блок и уклонение уже входят в /roll1. Отдельные /block и /dodge нужны только в полном режиме, когда ГМ просит проверить защиту отдельно.',
+    '',
+    'Сложность ставит ГМ. Бот только кидает, что случилось — описывает ГМ.',
+    '',
+    'Меню с кнопками: /dice.'
   ].join('\n');
 }
 
@@ -139,6 +173,7 @@ export function sectionText(key, record) {
   if (key === 'post') return postText();
   if (key === 'feats') return featsText(record);
   if (key === 'dice') return diceText();
+  if (key === 'full') return fullText();
   return homeText();
 }
 
@@ -148,6 +183,9 @@ export function menuKeyboard(active = null) {
     text: (active === m.key ? '• ' : '') + m.ru,
     callback_data: 'menu:' + m.key
   }]);
+  if (active === 'dice' || active === 'full') {
+    rows.push([{ text: '🎲 Открыть меню кубиков', callback_data: 'dice:home' }]);
+  }
   if (active) rows.push([{ text: '⬅️ Назад', callback_data: 'menu:home' }]);
   return { inline_keyboard: rows };
 }

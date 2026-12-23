@@ -463,7 +463,7 @@ test('/menu posts the home screen with the section keyboard', async () => {
   const kb = c.sent[0].keyboard;
   assert.ok(kb && kb.inline_keyboard, 'menu must carry an inline keyboard');
   const datas = kb.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:post', 'menu:feats', 'menu:dice']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:post', 'menu:feats', 'menu:dice', 'menu:full']);
 });
 
 test('/rules mentions mana and that skipping a turn restores 5', async () => {
@@ -996,4 +996,68 @@ test('/dice posts the full-dice menu and its buttons edit it in place', async ()
   assert.equal(c.edited[0].messageId, 42);
   assert.match(c.edited[0].text, /\/check Ловкость 15/);
   assert.ok(c.edited[0].keyboard.inline_keyboard.flat().some((b) => b.callback_data === 'dice:home'));
+});
+
+test('/menu full section explains both dice sets and links to /dice', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, editMessage: c.editMessage, answerCallback: c.answerCallback });
+  await bot.handleUpdate({
+    callback_query: {
+      id: 'cb-full',
+      from: { id: 5 },
+      data: 'menu:full',
+      message: { message_id: 42, chat: { id: 5, type: 'private' } }
+    }
+  });
+  assert.deepEqual(c.answered, ['cb-full']);
+  assert.equal(c.edited.length, 1);
+  const text = c.edited[0].text;
+  assert.match(text, /🎲 Все кубики/);
+  assert.match(text, /Боевой набор/);
+  assert.match(text, /Полный набор/);
+  assert.match(text, /\/roll1/);
+  assert.match(text, /\/check/);
+  assert.match(text, /\/save/);
+  assert.match(text, /\/block/);
+  assert.match(text, /\/dodge/);
+  assert.match(text, /\/damage/);
+  assert.match(text, /\/r/);
+  assert.match(text, /\/dice/);
+  const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('dice:home'), 'the full section opens the interactive dice menu');
+  assert.ok(datas.includes('menu:home'), 'the full section has a back button');
+});
+
+test('the combat dice section points to the full dice menu', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, editMessage: c.editMessage, answerCallback: c.answerCallback });
+  await bot.handleUpdate({
+    callback_query: {
+      id: 'cb-dice',
+      from: { id: 5 },
+      data: 'menu:dice',
+      message: { message_id: 42, chat: { id: 5, type: 'private' } }
+    }
+  });
+  const text = c.edited[0].text;
+  assert.match(text, /Это боевой набор/);
+  assert.match(text, /Все кубики/);
+  assert.match(text, /\/dice/);
+  const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('dice:home'));
+});
+
+test('/start explains the non-combat dice and the full menu', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send });
+  await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/start' } });
+  const text = sent[0].text;
+  assert.match(text, /Вне боя: \/check/);
+  assert.match(text, /\/save/);
+  assert.match(text, /\/init/);
+  assert.match(text, /Все кубики: \/dice/);
+  assert.match(text, /боевой кубик и все кубики/);
 });
