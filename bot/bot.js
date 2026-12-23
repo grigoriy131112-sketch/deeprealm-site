@@ -19,6 +19,19 @@ import { rollSet, formatRoll } from './dice.js';
 import { parseSheet, extractConditional, wantsRoll, commandOf, rollCommand, commandArgs } from './parse.js';
 import { charactersOf, characterAt, canAdd, nextSlot, addCharacter, removeCharacter, MAX_CHARACTERS } from './characters.js';
 import { isMenuSection, sectionText, menuKeyboard } from './menu.js';
+import {
+  parseDiceExpr,
+  rollDiceExpr,
+  formatDiceResult,
+  parseExtraCommand,
+  parseStatArgs,
+  parseDcArgs,
+  rollCheck,
+  formatStatRoll,
+  rollInitiative,
+  formatInitiative
+} from './rolls.js';
+import { diceHomeText, diceSectionText, diceKeyboard, isDiceSection } from './dice-menu.js';
 
 const NAME = 'Куб';
 const MAX_MSG = 3800;
@@ -78,7 +91,7 @@ function characterList(record) {
   return chars.map((c) => `• ${c.slot}. ${c.name}${c.user ? ` (@${c.user})` : ''}`).join('\n');
 }
 
-export function createBot({ store, send, editMessage, answerCallback, deleteMessage }) {
+export function createBot({ store, send, editMessage, answerCallback, deleteMessage, rng = Math.random }) {
   // The menu is one message - except for the feats, which are too long and go
   // out as several. So the bot remembers the ids it posted per chat and clears
   // the whole set when the next section replaces them, or the tail of a long
@@ -330,10 +343,166 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     ].join('\n'), msg.message_id, msg.message_thread_id, menuKeyboard());
   }
 
+  // The full-dice commands use the same sheets as /roll. A slot may be glued to
+  // the command (/check2) or typed before the stat (/check 2 Ловкость 15).
+  async function characterFor(chatId, userId, slot, msg) {
+    const record = await store.get(userId);
+    if (!record || !charactersOf(record).length) {
+      await reply(chatId, 'Тебя ещё нет в списке. Напиши мне в ЛС /reg Имя и статы — и я начну кидать.', msg.message_id, msg.message_thread_id);
+      return null;
+    }
+    const character = characterAt(record, slot || 1);
+    if (!character) {
+      const have = charactersOf(record).map((c) => c.slot).join(' или ');
+      await reply(chatId, `У тебя нет персонажа ${slot || 1}. Доступны слоты: ${have}.`, msg.message_id, msg.message_thread_id);
+      return null;
+    }
+    return character;
+  }
+
+  async function handleCheck(msg, slot = null) {
+    const chatId = msg.chat.id;
+    const userId = msg.from && msg.from.id;
+    const parsed = parseStatArgs(commandArgs(msg.text), { requireDc: true });
+    if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
+    const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
+    if (!character) return undefined;
+    const statValue = character.stats ? character.stats[parsed.statKey] : 0;
+    const result = rollCheck({ statValue, dc: parsed.dc, mode: parsed.mode, rng });
+    const text = formatStatRoll({
+      header: `🎯 Проверка: ${STAT_BY_KEY[parsed.statKey].ru}`,
+      character,
+      statKey: parsed.statKey,
+      mode: parsed.mode,
+      result
+    });
+    return reply(chatId, text, msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleSave(msg, slot = null) {
+    const chatId = msg.chat.id;
+    const userId = msg.from && msg.from.id;
+    const parsed = parseStatArgs(commandArgs(msg.text), { requireDc: true });
+    if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
+    const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
+    if (!character) return undefined;
+    const statValue = character.stats ? character.stats[parsed.statKey] : 0;
+    const result = rollCheck({ statValue, dc: parsed.dc, mode: parsed.mode, rng });
+    const text = formatStatRoll({
+      header: `🛡️ Спасбросок: ${STAT_BY_KEY[parsed.statKey].ru}`,
+      character,
+      statKey: parsed.statKey,
+      mode: parsed.mode,
+      result,
+      successText: '✅ Спасбросок удался.',
+      failText: '❌ Спасбросок провален.'
+    });
+    return reply(chatId, text, msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleDefence(msg, slot, kind) {
+    const chatId = msg.chat.id;
+    const userId = msg.from && msg.from.id;
+    const parsed = parseDcArgs(commandArgs(msg.text));
+    if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
+    const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
+    if (!character) return undefined;
+    const statKey = kind === 'block' ? 'strength' : 'reaction';
+    const statValue = character.stats ? character.stats[statKey] : 0;
+    const result = rollCheck({ statValue, dc: parsed.dc, mode: 'normal', rng });
+    const text = formatStatRoll({
+      header: kind === 'block' ? '🛡️ Блок' : '💨 Уклонение',
+      character,
+      statKey,
+      mode: 'normal',
+      result,
+      successText: kind === 'block' ? '✅ Блок удался.' : '✅ Уклонение удалось.',
+      failText: kind === 'block' ? '❌ Блок не удался.' : '❌ Уклонение не удалось.'
+    });
+    return reply(chatId, text, msg.message_id, msg.message_thread_id);
+  }
+
+  function handleBlock(msg, slot = null) {
+    return handleDefence(msg, slot, 'block');
+  }
+
+  function handleDodge(msg, slot = null) {
+    return handleDefence(msg, slot, 'dodge');
+  }
+
+  async function handleInit(msg, slot = null) {
+    const chatId = msg.chat.id;
+    const userId = msg.from && msg.from.id;
+    const record = await store.get(userId);
+    const chars = charactersOf(record);
+    if (!chars.length) {
+      return reply(chatId, 'Тебя ещё нет в списке. Напиши мне в ЛС /reg Имя и статы — и я начну кидать.', msg.message_id, msg.message_thread_id);
+    }
+    const args = commandArgs(msg.text);
+    const argSlot = /^[12]$/.test(args) ? Number(args) : null;
+    const useSlot = slot || argSlot;
+    const selected = useSlot ? chars.filter((c) => c.slot === useSlot) : chars;
+    if (!selected.length) {
+      const have = chars.map((c) => c.slot).join(' или ');
+      return reply(chatId, `У тебя нет персонажа ${useSlot}. Доступны слоты: ${have}.`, msg.message_id, msg.message_thread_id);
+    }
+    return reply(chatId, formatInitiative(rollInitiative(selected, rng)), msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleDamage(msg) {
+    const chatId = msg.chat.id;
+    const parsed = parseDiceExpr(commandArgs(msg.text));
+    if (parsed.error) {
+      return reply(chatId, `${parsed.error}\nПример: /damage d8+3`, msg.message_id, msg.message_thread_id);
+    }
+    return reply(chatId, formatDiceResult('💥 Урон', parsed, rollDiceExpr(parsed, rng)), msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleFree(msg) {
+    const chatId = msg.chat.id;
+    const parsed = parseDiceExpr(commandArgs(msg.text));
+    if (parsed.error) {
+      return reply(chatId, `${parsed.error}\nПример: /r 2d6+3`, msg.message_id, msg.message_thread_id);
+    }
+    return reply(chatId, formatDiceResult('🎲 Свободный бросок', parsed, rollDiceExpr(parsed, rng)), msg.message_id, msg.message_thread_id);
+  }
+
+  async function handleDice(msg) {
+    return reply(msg.chat.id, diceHomeText(), msg.message_id, msg.message_thread_id, diceKeyboard());
+  }
+
+  async function handleDiceCallback(query) {
+    const data = String(query.data || '');
+    const key = data.startsWith('dice:') ? data.slice(5) : 'home';
+    const active = isDiceSection(key) ? key : null;
+    const chatId = query.message && query.message.chat && query.message.chat.id;
+    const messageId = query.message && query.message.message_id;
+    if (answerCallback) await answerCallback(query.id);
+    if (editMessage && chatId && messageId) {
+      await editMessage(chatId, messageId, diceSectionText(active), diceKeyboard(active));
+    }
+    return undefined;
+  }
+
   function handleUpdate(update) {
-    if (update && update.callback_query) return handleMenuCallback(update.callback_query);
+    if (update && update.callback_query) {
+      const data = String(update.callback_query.data || '');
+      if (data.startsWith('dice:')) return handleDiceCallback(update.callback_query);
+      return handleMenuCallback(update.callback_query);
+    }
     const msg = update && (update.message || update.edited_message);
     if (!msg || !msg.text) return undefined;
+
+    // The new full-dice commands, with an optional glued slot (/check2).
+    const extra = parseExtraCommand(msg.text);
+    if (extra) {
+      if (extra.base === 'check') return handleCheck(msg, extra.slot);
+      if (extra.base === 'save') return handleSave(msg, extra.slot);
+      if (extra.base === 'block') return handleBlock(msg, extra.slot);
+      if (extra.base === 'dodge') return handleDodge(msg, extra.slot);
+      if (extra.base === 'init') return handleInit(msg, extra.slot);
+    }
+
     const cmd = commandOf(msg.text);
     if (cmd) {
       if (cmd === 'start' || cmd === 'help') return handleStart(msg);
@@ -345,6 +514,9 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       if (cmd === 'post') return handlePost(msg);
       if (cmd === 'feats') return handleFeats(msg);
       if (cmd === 'my') return handleMy(msg);
+      if (cmd === 'damage' || cmd === 'урон') return handleDamage(msg);
+      if (cmd === 'r') return handleFree(msg);
+      if (cmd === 'dice' || cmd === 'кубик' || cmd === 'кубики') return handleDice(msg);
       return undefined;
     }
     // A plain post that ends with /roll: roll for the author.

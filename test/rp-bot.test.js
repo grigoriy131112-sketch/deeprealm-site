@@ -13,10 +13,29 @@ import { parseSheet, extractConditional, wantsRoll, commandOf, rollCommand, comm
 import { createStore } from '../bot/store.js';
 import { createBot } from '../bot/bot.js';
 import { charactersOf, characterAt, addCharacter, removeCharacter, normalizeRecord, MAX_CHARACTERS } from '../bot/characters.js';
+import {
+  parseDiceExpr,
+  rollDiceExpr,
+  formatDiceResult,
+  parseExtraCommand,
+  parseStatArgs,
+  parseDcArgs,
+  rollCheck,
+  formatStatRoll,
+  rollInitiative,
+  formatInitiative
+} from '../bot/rolls.js';
 
 function tempStore() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rp-bot-'));
   return createStore(path.join(dir, 'players.json'));
+}
+
+// A deterministic RNG for the full-dice tests: each call returns the next
+// fraction, then zero. `d20(12)` is 11/20, so rollDie(20) gives 12.
+function seqRng(values) {
+  let i = 0;
+  return () => (i < values.length ? values[i++] : 0);
 }
 
 function collector() {
@@ -785,4 +804,196 @@ test('/rules says only the player rolls', async () => {
   await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/rules' } });
   assert.match(sent[0].text, /Кубик кидает только игрок/);
   assert.match(sent[0].text, /пост в бою/);
+});
+
+test('parseDiceExpr reads standard dice expressions', () => {
+  assert.deepEqual(parseDiceExpr('d20'), { count: 1, sides: 20, modifier: 0 });
+  assert.deepEqual(parseDiceExpr('2d6 + 3'), { count: 2, sides: 6, modifier: 3 });
+  assert.deepEqual(parseDiceExpr('4d6-1'), { count: 4, sides: 6, modifier: -1 });
+  assert.deepEqual(parseDiceExpr('d100'), { count: 1, sides: 100, modifier: 0 });
+  assert.match(parseDiceExpr('2d').error, /Не понял/);
+  assert.match(parseDiceExpr('21d6').error, /от 1 до 20/);
+  assert.match(parseDiceExpr('d1').error, /от 2 до 1000/);
+});
+
+test('rollDiceExpr rolls every die and adds the modifier', () => {
+  const parsed = parseDiceExpr('2d6+3');
+  const result = rollDiceExpr(parsed, seqRng([0, 0.999]));
+  assert.deepEqual(result.rolls, [1, 6]);
+  assert.equal(result.total, 10);
+  const text = formatDiceResult('💥 Урон', parsed, result);
+  assert.match(text, /1 \+ 6 \+ 3 = 10/);
+  assert.match(text, /Итог: 10/);
+});
+
+test('parseExtraCommand reads the new commands and glued slots', () => {
+  assert.deepEqual(parseExtraCommand('/check2@koobboobbot Ловкость 15'), { base: 'check', slot: 2, args: 'Ловкость 15' });
+  assert.deepEqual(parseExtraCommand('/проверка Ловкость 15 adv'), { base: 'check', slot: null, args: 'Ловкость 15 adv' });
+  assert.deepEqual(parseExtraCommand('/блок 15'), { base: 'block', slot: null, args: '15' });
+  assert.equal(parseExtraCommand('/roll1'), null);
+});
+
+test('parseStatArgs reads stat, difficulty, slot and advantage', () => {
+  assert.deepEqual(parseStatArgs('Ловкость 15'), { slot: null, statKey: 'agility', dc: 15, mode: 'normal' });
+  assert.deepEqual(parseStatArgs('2 Ловкость 15 adv'), { slot: 2, statKey: 'agility', dc: 15, mode: 'adv' });
+  assert.match(parseStatArgs('Ловкость').error, /сложность/i);
+  assert.match(parseStatArgs('Ловксть 15').error, /характеристику/);
+  assert.equal(parseStatArgs('Ловкость 15 dis').error, undefined);
+});
+
+test('parseDcArgs reads an optional difficulty and slot', () => {
+  assert.deepEqual(parseDcArgs('15'), { slot: null, dc: 15 });
+  assert.deepEqual(parseDcArgs('2 15'), { slot: 2, dc: 15 });
+  assert.deepEqual(parseDcArgs(''), { slot: null, dc: null });
+  assert.match(parseDcArgs('15 2').error, /одним числом/);
+});
+
+test('rollCheck adds half the stat and reads the d20 bands', () => {
+  const sheet = { slot: 1, name: 'Аттар', stats: { agility: 7, speed: 6, strength: 8, reaction: 6 } };
+  const hit = rollCheck({ statValue: 7, dc: 15, mode: 'normal', rng: () => 0.55 });
+  assert.equal(hit.natural, 12);
+  assert.equal(hit.plus, 3);
+  assert.equal(hit.total, 15);
+  assert.equal(hit.success, true);
+
+  const miss = rollCheck({ statValue: 7, dc: 15, mode: 'normal', rng: () => 0.25 });
+  assert.equal(miss.natural, 6);
+  assert.equal(miss.total, 9);
+  assert.equal(miss.success, false);
+
+  const crit = rollCheck({ statValue: 7, dc: 99, mode: 'normal', rng: () => 0.99 });
+  assert.equal(crit.natural, 20);
+  assert.equal(crit.crit, true);
+  assert.equal(crit.success, true);
+
+  const fumble = rollCheck({ statValue: 7, dc: 1, mode: 'normal', rng: () => 0 });
+  assert.equal(fumble.natural, 1);
+  assert.equal(fumble.fumble, true);
+  assert.equal(fumble.success, false);
+
+  const adv = rollCheck({ statValue: 7, dc: 15, mode: 'adv', rng: seqRng([0.55, 0.25]) });
+  assert.deepEqual(adv.dice, [12, 6]);
+  assert.equal(adv.natural, 12);
+
+  const text = formatStatRoll({ header: '🎯 Проверка: Ловкость', character: sheet, statKey: 'agility', mode: 'normal', result: hit });
+  assert.match(text, /d20: 12/);
+  assert.match(text, /Ловкость 7 → \+3/);
+  assert.match(text, /12 \+ 3 = 15 против 15/);
+  assert.match(text, /Ровно хватило/);
+});
+
+test('rollInitiative adds half Speed and sorts high to low', () => {
+  const chars = [
+    { slot: 1, name: 'Аттар', stats: { speed: 6 } },
+    { slot: 2, name: 'Бо', stats: { speed: 4 } }
+  ];
+  const rows = rollInitiative(chars, seqRng([0.7, 0.1]));
+  assert.equal(rows[0].character.name, 'Аттар');
+  assert.equal(rows[0].total, 18);
+  assert.equal(rows[1].character.name, 'Бо');
+  assert.equal(rows[1].total, 5);
+  const text = formatInitiative(rows);
+  assert.match(text, /1\. Аттар — 18 \(d20 15 \+ 3\)/);
+  assert.match(text, /2\. Бо — 5 \(d20 3 \+ 2\)/);
+});
+
+test('/check rolls a d20 against the GM difficulty', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.55 });
+  await bot.handleUpdate(reg(5, '/reg Аттар\nСила 8, Скорость 6, Ловкость 7, Выносливость 6, Здоровье 5, Реакция 6, Хитрость 5, Интеллект 7, Сообразительность 6, Изворотливость 4, Агрессивность 3, Доброта 6, Харизма 5, Эмпатия 4'));
+  await bot.handleUpdate(groupMsg(5, 100, '/check Ловкость 15'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /🎯 Проверка: Ловкость/);
+  assert.match(text, /d20: 12/);
+  assert.match(text, /12 \+ 3 = 15 против 15/);
+  assert.match(text, /Успех/);
+});
+
+test('/check2 rolls for the second character', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.25 });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(reg(5, '/reg Бо\nСила 4, Скорость 4, Ловкость 5, Выносливость 5, Здоровье 5, Реакция 5, Хитрость 5, Интеллект 5, Сообразительность 5, Изворотливость 5, Агрессивность 5, Доброта 5, Харизма 5, Эмпатия 5'));
+  await bot.handleUpdate(groupMsg(5, 100, '/check2 Ловкость 15'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /Бо #2/);
+  assert.match(text, /Ловкость 5 → \+2/);
+  assert.match(text, /6 \+ 2 = 8 против 15/);
+});
+
+test('/save rolls a saving throw', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.25 });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(groupMsg(5, 100, '/save Выносливость 15'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /🛡️ Спасбросок: Выносливость/);
+  assert.match(text, /6 \+ 3 = 9 против 15/);
+  assert.match(text, /Спасбросок провален/);
+});
+
+test('/block and /dodge roll d20 plus Strength or Reaction', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: () => 0.55 });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(groupMsg(5, 100, '/block 15'));
+  assert.match(c.sent[c.sent.length - 1].text, /🛡️ Блок/);
+  assert.match(c.sent[c.sent.length - 1].text, /Сила 8 → \+4/);
+  assert.match(c.sent[c.sent.length - 1].text, /12 \+ 4 = 16 против 15/);
+  assert.match(c.sent[c.sent.length - 1].text, /Блок удался/);
+
+  await bot.handleUpdate(groupMsg(5, 100, '/dodge 15'));
+  assert.match(c.sent[c.sent.length - 1].text, /💨 Уклонение/);
+  assert.match(c.sent[c.sent.length - 1].text, /Реакция 6 → \+3/);
+  assert.match(c.sent[c.sent.length - 1].text, /12 \+ 3 = 15 против 15/);
+  assert.match(c.sent[c.sent.length - 1].text, /Уклонение удалось/);
+});
+
+test('/init rolls initiative for every character', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: seqRng([0.7, 0.1]) });
+  await bot.handleUpdate(reg(5, '/reg ' + SHEET));
+  await bot.handleUpdate(reg(5, '/reg Бо\nСила 4, Скорость 4, Ловкость 5, Выносливость 5, Здоровье 5, Реакция 5, Хитрость 5, Интеллект 5, Сообразительность 5, Изворотливость 5, Агрессивность 5, Доброта 5, Харизма 5, Эмпатия 5'));
+  await bot.handleUpdate(groupMsg(5, 100, '/init'));
+  const text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /1\. Аттар — 18 \(d20 15 \+ 3\)/);
+  assert.match(text, /2\. Бо — 5 \(d20 3 \+ 2\)/);
+});
+
+test('/damage and /r roll free dice without a sheet', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, rng: seqRng([0, 0.999, 0.72]) });
+  await bot.handleUpdate(groupMsg(9, 100, '/damage 2d6+3'));
+  assert.match(c.sent[0].text, /💥 Урон: 2d6 \+ 3/);
+  assert.match(c.sent[0].text, /1 \+ 6 \+ 3 = 10/);
+  await bot.handleUpdate(groupMsg(9, 100, '/r d100'));
+  assert.match(c.sent[1].text, /🎲 Свободный бросок: d100/);
+  assert.match(c.sent[1].text, /Итог: 73/);
+});
+
+test('/dice posts the full-dice menu and its buttons edit it in place', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, editMessage: c.editMessage, answerCallback: c.answerCallback });
+  await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/dice' } });
+  assert.equal(c.sent.length, 1);
+  assert.match(c.sent[0].text, /Кубики Deeprealm/);
+  const datas = c.sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('dice:check'));
+  assert.ok(datas.includes('dice:init'));
+
+  await bot.handleUpdate({
+    callback_query: { id: 'cb-dice', from: { id: 5 }, data: 'dice:check', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
+  });
+  assert.deepEqual(c.answered, ['cb-dice']);
+  assert.equal(c.edited.length, 1);
+  assert.equal(c.edited[0].messageId, 42);
+  assert.match(c.edited[0].text, /\/check Ловкость 15/);
+  assert.ok(c.edited[0].keyboard.inline_keyboard.flat().some((b) => b.callback_data === 'dice:home'));
 });
