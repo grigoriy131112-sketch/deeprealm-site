@@ -313,6 +313,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(msg.chat.id, sectionText('rules'), msg.message_id, msg.message_thread_id, menuKeyboard('rules'));
   }
 
+  async function handleClassicRules(msg) {
+    return reply(msg.chat.id, sectionText('classicRules'), msg.message_id, msg.message_thread_id, menuKeyboard('classicRules'));
+  }
+
   async function handlePost(msg) {
     return reply(msg.chat.id, sectionText('post'), msg.message_id, msg.message_thread_id, menuKeyboard('post'));
   }
@@ -338,9 +342,12 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(msg.chat.id, [
       'Я кидаю кубик для Deeprealm.',
       '',
-      'Сначала выбери формат в меню:',
-      '• «🎲 Гибрид: команды» — старый бой: /roll1, /roll2, /rollall.',
-      '• «🎲 Классика: команды» — полный набор: /attack, /damage, /crit, /save, /block, /dodge, /init, /check.',
+      'В /menu две части:',
+      '• «Гибрид» — старый бой: /roll1, /roll2, /rollall.',
+      '• «Классика» — полный набор: /attack, /damage, /crit, /save, /block, /dodge, /init, /check.',
+      '',
+      'В каждой части есть «Правила» и «Команды».',
+      'Начни с «Правила» — там написано, какая характеристика какая команда.',
       '',
       'В личке: /reg Имя и 14 характеристик — записать персонажа (можно двух).',
       'Ещё: /my — мои листы, /del 1|2|delall — удалить.',
@@ -544,7 +551,8 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       if (cmd === 'reg' || cmd === 'register') return handleReg(msg);
       if (cmd === 'roll' || cmd === 'rollall') return handleRoll(msg);
       if (cmd === 'del' || cmd === 'delete' || cmd === 'delall') return handleDel(msg);
-      if (cmd === 'rules') return handleRules(msg);
+      if (cmd === 'rules' || cmd === 'hybrid' || cmd === 'гибрид') return handleRules(msg);
+      if (cmd === 'classic' || cmd === 'классика') return handleClassicRules(msg);
       if (cmd === 'post') return handlePost(msg);
       if (cmd === 'feats') return handleFeats(msg);
       if (cmd === 'my') return handleMy(msg);

@@ -1,22 +1,28 @@
-// The /dice screen is a fork: the two long summaries live in the main menu.
+// The /dice screen is a fork: rules and commands for both formats.
 
 export function diceHomeText() {
   return [
     '🎲 Кубики Deeprealm',
     '',
-    'Выбери формат:',
-    '• Гибрид — старый бой на трёх кубиках.',
-    '• Классика — полный набор команд.',
+    'Два формата:',
+    '• Гибрид — старый бой.',
+    '• Классика — полный набор.',
     '',
-    'Эти же сводки есть в /menu.'
+    'У каждого есть правила и команды:'
   ].join('\n');
 }
 
 export function diceKeyboard() {
   return {
     inline_keyboard: [
-      [{ text: '🎲 Гибрид: команды', callback_data: 'menu:dice' }],
-      [{ text: '🎲 Классика: команды', callback_data: 'menu:full' }]
+      [
+        { text: '⚔️ Гибрид: правила', callback_data: 'menu:rules' },
+        { text: '🎲 Гибрид: команды', callback_data: 'menu:dice' }
+      ],
+      [
+        { text: '⚔️ Классика: правила', callback_data: 'menu:classicRules' },
+        { text: '🎲 Классика: команды', callback_data: 'menu:full' }
+      ]
     ]
   };
 }

@@ -467,7 +467,7 @@ test('/menu posts the home screen with the section keyboard', async () => {
   const kb = c.sent[0].keyboard;
   assert.ok(kb && kb.inline_keyboard, 'menu must carry an inline keyboard');
   const datas = kb.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:post', 'menu:feats', 'menu:dice', 'menu:full']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:post', 'menu:classicRules', 'menu:full', 'menu:feats']);
 });
 
 test('/rules mentions mana and that skipping a turn restores 5', async () => {
@@ -791,7 +791,8 @@ test('/post prints the battle-post rules and who rolls', async () => {
   const bot = createBot({ store, send });
   await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/post' } });
   const text = sent[0].text;
-  assert.match(text, /Правила написания поста в бою/);
+  assert.match(text, /Гибрид: пост в бою/);
+  assert.match(text, /Это для старого формата/);
   assert.match(text, /Кубик кидает только игрок/);
   assert.match(text, /\/roll1/);
   assert.match(text, /\/roll2/);
@@ -799,6 +800,47 @@ test('/post prints the battle-post rules and who rolls', async () => {
   // A roll is for an action; a quiet post needs none.
   assert.match(text, /бросок не нужен/);
   assert.doesNotMatch(text, /укрытии \/roll/);
+});
+
+test('/menu classic rules explain the d20 flow and which stat feeds each command', async () => {
+  const store = tempStore();
+  const c = collector();
+  const bot = createBot({ store, send: c.send, editMessage: c.editMessage, answerCallback: c.answerCallback });
+  await bot.handleUpdate({
+    callback_query: { id: 'cb-classic', from: { id: 5 }, data: 'menu:classicRules', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
+  });
+  const text = c.edited[0].text;
+  assert.match(text, /⚔️ Классика: правила/);
+  assert.match(text, /d20 — кубик на 20/);
+  assert.match(text, /Бонус = половина характеристики/);
+  assert.match(text, /\/attack — обычно Сила для ближнего боя, Ловкость для дальнего/);
+  assert.match(text, /\/block — Сила \(половина\)/);
+  assert.match(text, /\/dodge — Реакция \(половина\)/);
+  assert.match(text, /\/init — Скорость \(половина\)/);
+  assert.match(text, /\/save — та, от чего спасаешься/);
+  assert.match(text, /\/check — та, что подходит к действию/);
+  assert.match(text, /кубики ×2, модификатор один раз/);
+  assert.match(text, /Инициатива — это очередь хода, не скрытность/);
+  const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('dice:home'));
+});
+
+test('/classic posts the classic rules with the stat map', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send });
+  await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/classic' } });
+  const text = sent[0].text;
+  assert.match(text, /⚔️ Классика: правила/);
+  assert.match(text, /\/attack — обычно Сила для ближнего боя, Ловкость для дальнего/);
+  assert.match(text, /\/block — Сила/);
+  assert.match(text, /\/dodge — Реакция/);
+  assert.match(text, /\/init — Скорость/);
+  assert.match(text, /\/save — та, от чего спасаешься/);
+  assert.match(text, /\/check — та, что подходит к действию/);
+  assert.match(text, /Инициатива — это очередь хода, не скрытность/);
+  const datas = sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('menu:classicRules'));
 });
 
 test('/rules says only the player rolls', async () => {
@@ -991,7 +1033,7 @@ test('/dice offers the two format summaries', async () => {
   assert.match(c.sent[0].text, /Гибрид/);
   assert.match(c.sent[0].text, /Классика/);
   const datas = c.sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:dice', 'menu:full']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:classicRules', 'menu:full']);
 
   await bot.handleUpdate({
     callback_query: { id: 'cb-full', from: { id: 5 }, data: 'menu:full', message: { message_id: 42, chat: { id: 5, type: 'private' } } }
@@ -1031,6 +1073,9 @@ test('/menu full section explains both dice sets and links to /dice', async () =
   assert.match(text, /НЕ скрытность/);
   assert.match(text, /Запомни/);
   assert.match(text, /попал ли я/);
+  assert.match(text, /блок: Сила \(половина\)/);
+  assert.match(text, /уклонение: Реакция \(половина\)/);
+  assert.match(text, /Считается от Скорости \(половина\)/);
   const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
   assert.ok(datas.includes('dice:home'), 'the full section opens the interactive dice menu');
   assert.ok(datas.includes('menu:home'), 'the full section has a back button');
@@ -1064,8 +1109,10 @@ test('/start explains the non-combat dice and the full menu', async () => {
   const bot = createBot({ store, send });
   await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/start' } });
   const text = sent[0].text;
-  assert.match(text, /Гибрид: команды/);
-  assert.match(text, /Классика: команды/);
+  assert.match(text, /Гибрид/);
+  assert.match(text, /Классика/);
+  assert.match(text, /Правила/);
+  assert.match(text, /Команды/);
   assert.match(text, /\/roll1/);
   assert.match(text, /\/attack/);
   assert.match(text, /\/crit/);
