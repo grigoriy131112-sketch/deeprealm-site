@@ -54,13 +54,6 @@ export function rollDiceExpr(parsed, rng = Math.random) {
   return { rolls, total };
 }
 
-// Critical damage doubles the dice, not the modifier: 1d8+3 -> 2d8+3.
-export function rollCritDamage(parsed, rng = Math.random) {
-  const rolls = Array.from({ length: parsed.count * 2 }, () => rollDie(parsed.sides, rng));
-  const total = rolls.reduce((sum, value) => sum + value, 0) + parsed.modifier;
-  return { rolls, total };
-}
-
 // The free-roll and damage message. A single die without a modifier shows just
 // its result; anything larger shows the arithmetic so the player can check it.
 export function formatDiceResult(label, parsed, result) {
@@ -73,20 +66,6 @@ export function formatDiceResult(label, parsed, result) {
     lines.push(`${parts.join(' ')} = ${result.total}`);
   }
   lines.push('', `Итог: ${result.total}`);
-  return lines.join('\n');
-}
-
-// The standalone /crit message: shows the doubled dice and the modifier once.
-export function formatCritDamage(parsed, result) {
-  const lines = [
-    `💥 Крит-урон ${diceLabel(parsed)}`,
-    '',
-    `Кубики ×2: ${result.rolls.join(' + ')}`
-  ];
-  if (parsed.modifier) {
-    lines.push(`Модификатор: ${parsed.modifier > 0 ? '+' : '-'}${Math.abs(parsed.modifier)}`);
-  }
-  lines.push('', `Итог: ${result.total}`, '', 'Кубики удвоены, модификатор добавлен один раз.');
   return lines.join('\n');
 }
 
@@ -168,37 +147,17 @@ export function parseDcArgs(text) {
   return { slot, dc };
 }
 
-// "<stat> [dc] [damage]" for /attack. The DC is optional for a raw attack
-// roll; a damage expression requires it so the bot knows whether the hit
-// landed. "/attack 2 Сила 15 d8+3" means the second character.
+// "[dc]" for /attack. No stat and no damage: the bot only checks the hit.
+// Without a DC it still rolls a d20 and lets the GM decide.
 export function parseAttackArgs(text) {
   const parts = String(text || '').trim().split(/\s+/).filter(Boolean);
-  let slot = null;
-  if (parts.length && /^[12]$/.test(parts[0])) slot = Number(parts.shift());
-  if (!parts.length) {
-    return { error: 'Напиши характеристику и защиту. Пример: /attack Сила 15 d8+3.' };
+  if (!parts.length) return { dc: null };
+  if (parts.length > 1 || !/^\d+$/.test(parts[0])) {
+    return { error: 'Напиши защиту одним числом. Пример: /attack 15.' };
   }
-  const statKey = resolveStat(parts.shift());
-  if (!statKey) {
-    return { error: 'Не знаю такую характеристику. Пример: /attack Сила 15 d8+3.' };
-  }
-  let dc = null;
-  if (parts.length && /^\d+$/.test(parts[0])) {
-    dc = Number(parts.shift());
-    if (dc < 1 || dc > 100) return { error: 'Защита должна быть от 1 до 100.' };
-  }
-  let damageExpr = null;
-  if (parts.length) {
-    damageExpr = parts.join(' ');
-    const parsed = parseDiceExpr(damageExpr);
-    if (parsed.error) {
-      return { error: 'Не понял кубик урона. Пример: /attack Сила 15 d8+3.' };
-    }
-    if (dc == null) {
-      return { error: 'Сначала напиши защиту, потом урон. Пример: /attack Сила 15 d8+3.' };
-    }
-  }
-  return { slot, statKey, dc, damageExpr };
+  const dc = Number(parts[0]);
+  if (dc < 1 || dc > 100) return { error: 'Защита должна быть от 1 до 100.' };
+  return { dc };
 }
 
 // d20 + half a characteristic, with optional advantage or disadvantage.
@@ -251,45 +210,65 @@ export function formatStatRoll({ header, character, statKey, mode, result, succe
   return lines.join('\n');
 }
 
-// The /attack message: the d20 check, then normal or critical damage on a hit.
-function damageLine(label, damage) {
-  const parts = [damage.rolls.join(' + ')];
-  if (damage.parsed.modifier > 0) parts.push(`+ ${damage.parsed.modifier}`);
-  if (damage.parsed.modifier < 0) parts.push(`- ${Math.abs(damage.parsed.modifier)}`);
-  return `${label} ${diceLabel(damage.parsed)}: ${parts.join(' ')} = ${damage.total}`;
-}
-
-export function formatAttack({ character, statKey, check, damage = null }) {
-  const stat = STAT_BY_KEY[statKey];
+// The /attack message: a d20 against defence. Damage lives on the sheet, not
+// in this command; a natural 20 only asks for the separate crit d20.
+export function formatAttack({ character, check }) {
   const name = character && character.name ? character.name : 'Безымянный';
   const slot = character && character.slot ? ` #${character.slot}` : '';
-  const value = character && character.stats ? Number(character.stats[statKey]) || 0 : 0;
-  const lines = [
-    '⚔️ Атака',
-    '',
-    `${name}${slot}`,
-    `d20: ${check.natural}`,
-    `${stat.ru} ${value} → +${check.plus}`
-  ];
+  const lines = ['⚔️ Атака', '', `${name}${slot}`, `d20: ${check.natural}`];
 
   if (check.dc != null) {
-    lines.push(`${check.natural} + ${check.plus} = ${check.total} против ${check.dc}`, '');
+    lines.push(`${check.natural} против ${check.dc}`, '');
     if (check.fumble) {
       lines.push('⚠️ Критический промах.');
     } else if (check.crit) {
       lines.push('💥 Критическое попадание!');
-      lines.push(damage ? damageLine('Крит-урон', damage) : 'Урон не указан: /crit d8+3.');
+      lines.push('Кинь крит-кубик: /crit <урон>.');
     } else if (check.success) {
       lines.push('✅ Попадание.');
-      lines.push(damage ? damageLine('Урон', damage) : 'Урон не указан: /damage d8+3.');
     } else {
       lines.push(`❌ Промах. Не хватило ${check.dc - check.total}.`);
     }
   } else {
-    lines.push(`${check.natural} + ${check.plus} = ${check.total}`, '');
-    if (check.crit) lines.push('💥 Натуральная 20.');
-    else if (check.fumble) lines.push('⚠️ Натуральная 1.');
+    lines.push('');
+    if (check.crit) {
+      lines.push('💥 Натуральная 20. Кинь крит-кубик: /crit <урон>.');
+    } else if (check.fumble) {
+      lines.push('⚠️ Натуральная 1.');
+    }
     lines.push('Сложность не указана. ГМ решает.');
+  }
+  return lines.join('\n');
+}
+
+// The second d20 after a natural 20. 1-10 = half the base damage again,
+// 11-15 = the base damage again, 16-20 = the base damage twice again.
+export function critBand(roll) {
+  const n = Number(roll);
+  if (n <= 10) return { from: 1, to: 10, multiplier: 0.5, label: '×0.5' };
+  if (n <= 15) return { from: 11, to: 15, multiplier: 1, label: '×1' };
+  return { from: 16, to: 20, multiplier: 2, label: '×2' };
+}
+
+export function rollCritDie(rng = Math.random) {
+  const natural = rollDie(D20, rng);
+  return { natural, ...critBand(natural) };
+}
+
+export function formatCritRoll({ natural, from, to, multiplier, label, baseDamage = null }) {
+  const lines = [
+    '💥 Крит-кубик',
+    '',
+    `d20: ${natural}`,
+    `Полоса: ${from}–${to}`,
+    `Множитель: ${label}`
+  ];
+  if (baseDamage != null) {
+    const bonus = multiplier === 0.5 ? Math.floor(baseDamage * 0.5) : baseDamage * multiplier;
+    const rounded = multiplier === 0.5 && baseDamage % 2 !== 0 ? ' (округление вниз)' : '';
+    lines.push('', `Базовый урон: ${baseDamage}`, `Бонус: ${bonus}${rounded}`, `Итог: ${baseDamage + bonus}`);
+  } else {
+    lines.push('', 'Базовый урон не указан.', 'Прибавь к урону тот же урон с этим множителем.');
   }
   return lines.join('\n');
 }

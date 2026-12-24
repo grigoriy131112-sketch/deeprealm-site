@@ -23,8 +23,8 @@ import {
   parseDiceExpr,
   rollDiceExpr,
   formatDiceResult,
-  rollCritDamage,
-  formatCritDamage,
+  rollCritDie,
+  formatCritRoll,
   parseExtraCommand,
   parseStatArgs,
   parseDcArgs,
@@ -348,13 +348,15 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       '',
       'В /menu две части:',
       '• «Гибрид» — старый бой: /roll1, /roll2, /rollall.',
-      '• «Классика» — полный набор: /attack, /damage, /crit, /save, /block, /dodge, /init, /check.',
+      '• «Классика» — полный набор: /attack, /crit, /save, /block, /dodge, /init, /check.',
       '',
       'В каждой части есть «Правила» и «Команды».',
       'Начни с «Правила» — там написано, какая характеристика какая команда.',
       '',
       'В личке: /reg Имя и 14 характеристик — записать персонажа (можно двух).',
       'Ещё: /my — мои листы, /del 1|2|delall — удалить.',
+      '',
+      'Порядок боя: /flow.',
       '',
       'Меню: /menu. Кубики: /dice.'
     ].join('\n'), msg.message_id, msg.message_thread_id, menuKeyboard());
@@ -456,28 +458,28 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     const userId = msg.from && msg.from.id;
     const parsed = parseAttackArgs(args != null ? args : commandArgs(msg.text));
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
-    const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
+    const character = await characterFor(chatId, userId, slot || 1, msg);
     if (!character) return undefined;
-    const statValue = character.stats ? character.stats[parsed.statKey] : 0;
-    const check = rollCheck({ statValue, dc: parsed.dc, mode: 'normal', rng });
-    let damage = null;
-    if (parsed.damageExpr && check.dc != null && check.success) {
-      const dmg = parseDiceExpr(parsed.damageExpr);
-      damage = check.crit
-        ? { parsed: dmg, ...rollCritDamage(dmg, rng) }
-        : { parsed: dmg, ...rollDiceExpr(dmg, rng) };
-    }
-    const text = formatAttack({ character, statKey: parsed.statKey, check, damage });
+    const check = rollCheck({ statValue: 0, dc: parsed.dc, mode: 'normal', rng });
+    const text = formatAttack({ character, check });
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
   async function handleCrit(msg, args = null) {
     const chatId = msg.chat.id;
-    const parsed = parseDiceExpr(args != null ? args : commandArgs(msg.text));
-    if (parsed.error) {
-      return reply(chatId, `${parsed.error}\nПример: /crit d8+3`, msg.message_id, msg.message_thread_id);
+    const raw = String(args != null ? args : commandArgs(msg.text)).trim();
+    let baseDamage = null;
+    if (raw) {
+      if (!/^\d+$/.test(raw)) {
+        return reply(chatId, 'Напиши урон числом. Пример: /crit 8.', msg.message_id, msg.message_thread_id);
+      }
+      baseDamage = Number(raw);
+      if (baseDamage < 1 || baseDamage > 100000) {
+        return reply(chatId, 'Урон должен быть от 1 до 100000. Пример: /crit 8.', msg.message_id, msg.message_thread_id);
+      }
     }
-    return reply(chatId, formatCritDamage(parsed, rollCritDamage(parsed, rng)), msg.message_id, msg.message_thread_id);
+    const text = formatCritRoll({ ...rollCritDie(rng), baseDamage });
+    return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
   async function handleInit(msg, slot = null, args = null) {
