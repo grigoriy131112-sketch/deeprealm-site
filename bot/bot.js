@@ -35,7 +35,7 @@ import {
   rollInitiative,
   formatInitiative
 } from './rolls.js';
-import { diceHomeText, diceSectionText, diceKeyboard, isDiceSection } from './dice-menu.js';
+import { diceHomeText, diceKeyboard } from './dice-menu.js';
 
 const NAME = 'Куб';
 const MAX_MSG = 3800;
@@ -338,15 +338,14 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(msg.chat.id, [
       'Я кидаю кубик для Deeprealm.',
       '',
-      'В личке: /reg Имя @юзер и статы — записать персонажа (можно двух).',
-      'Неполные кубики (формат ГМа): закончи пост на /roll1 или /roll2 — крит, блок и уклонение.',
-      'За обоих сразу — /rollall. Голый /roll не кидает: укажи, за кого бросок.',
-      'Классика: /attack Сила 15 d8+3 — атака и урон, /crit d8+3 — крит-урон.',
-      'Вне боя: /check Ловкость 15 — проверка, /save Выносливость 15 — спасбросок, /init — инициатива.',
-      'Все кубики: /dice — атака, крит, проверки, урон, блок, уклонение и свободные броски.',
+      'Сначала выбери формат в меню:',
+      '• «🎲 Гибрид: команды» — старый бой: /roll1, /roll2, /rollall.',
+      '• «🎲 Классика: команды» — полный набор: /attack, /damage, /crit, /save, /block, /dodge, /init, /check.',
       '',
-      'Меню: /menu — правила боя, пост в бою, фишки, боевой кубик и все кубики.',
-      'Ещё: /my — мои листы, /del 1|2|delall — удалить персонажа.'
+      'В личке: /reg Имя и 14 характеристик — записать персонажа (можно двух).',
+      'Ещё: /my — мои листы, /del 1|2|delall — удалить.',
+      '',
+      'Меню: /menu. Кубики: /dice.'
     ].join('\n'), msg.message_id, msg.message_thread_id, menuKeyboard());
   }
 
@@ -508,14 +507,11 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
   }
 
   async function handleDiceCallback(query) {
-    const data = String(query.data || '');
-    const key = data.startsWith('dice:') ? data.slice(5) : 'home';
-    const active = isDiceSection(key) ? key : null;
     const chatId = query.message && query.message.chat && query.message.chat.id;
     const messageId = query.message && query.message.message_id;
     if (answerCallback) await answerCallback(query.id);
     if (editMessage && chatId && messageId) {
-      await editMessage(chatId, messageId, diceSectionText(active), diceKeyboard(active));
+      await editMessage(chatId, messageId, diceHomeText(), diceKeyboard());
     }
     return undefined;
   }
