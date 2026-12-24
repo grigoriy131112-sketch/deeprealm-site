@@ -467,7 +467,7 @@ test('/menu posts the home screen with the section keyboard', async () => {
   const kb = c.sent[0].keyboard;
   assert.ok(kb && kb.inline_keyboard, 'menu must carry an inline keyboard');
   const datas = kb.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:post', 'menu:classicRules', 'menu:full', 'menu:checkHelp', 'menu:feats']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:post', 'menu:classicRules', 'menu:classicFlow', 'menu:full', 'menu:checkHelp', 'menu:feats']);
 });
 
 test('/rules mentions mana and that skipping a turn restores 5', async () => {
@@ -825,6 +825,25 @@ test('/menu classic rules explain the d20 flow and which stat feeds each command
   assert.ok(datas.includes('dice:home'));
 });
 
+test('/flow explains the classic round order for the GM', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send });
+  await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/flow' } });
+  const text = sent[0].text;
+  assert.match(text, /🎲 Классика: порядок боя/);
+  assert.match(text, /Каждый игрок кидает \/init за себя/);
+  assert.match(text, /Бот сортирует только его персонажей/);
+  assert.match(text, /ГМ записывает итоги и строит общий порядок/);
+  assert.match(text, /\/block <итог атаки>/);
+  assert.match(text, /\/dodge <итог атаки>/);
+  assert.match(text, /Одна защита на атаку/);
+  assert.match(text, /Бот не считает HP и не ведёт общий порядок/);
+  assert.match(text, /Для врагов:/);
+  const datas = sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('menu:classicFlow'));
+});
+
 test('/classic posts the classic rules with the stat map', async () => {
   const store = tempStore();
   const { sent, send } = collector();
@@ -1049,7 +1068,7 @@ test('/dice offers the two format summaries', async () => {
   assert.match(c.sent[0].text, /Гибрид/);
   assert.match(c.sent[0].text, /Классика/);
   const datas = c.sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:classicRules', 'menu:full', 'menu:checkHelp']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:classicRules', 'menu:classicFlow', 'menu:full', 'menu:checkHelp']);
 
   await bot.handleUpdate({
     callback_query: { id: 'cb-full', from: { id: 5 }, data: 'menu:full', message: { message_id: 42, chat: { id: 5, type: 'private' } } }

@@ -1,4 +1,4 @@
-// The /dice screen is a fork: rules and commands for both formats.
+// The /dice screen is a fork: rules, order and commands for both formats.
 
 export function diceHomeText() {
   return [
@@ -21,10 +21,11 @@ export function diceKeyboard() {
       ],
       [
         { text: '⚔️ Классика: правила', callback_data: 'menu:classicRules' },
-        { text: '🎲 Классика: команды', callback_data: 'menu:full' }
+        { text: '🎲 Порядок боя', callback_data: 'menu:classicFlow' }
       ],
       [
-        { text: '🎯 /check: проверка', callback_data: 'menu:checkHelp' }
+        { text: '🎲 Классика: команды', callback_data: 'menu:full' },
+        { text: '🎯 Проверка: /check', callback_data: 'menu:checkHelp' }
       ]
     ]
   };

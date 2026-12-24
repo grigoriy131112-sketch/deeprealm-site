@@ -317,6 +317,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(msg.chat.id, sectionText('classicRules'), msg.message_id, msg.message_thread_id, menuKeyboard('classicRules'));
   }
 
+  async function handleClassicFlow(msg) {
+    return reply(msg.chat.id, sectionText('classicFlow'), msg.message_id, msg.message_thread_id, menuKeyboard('classicFlow'));
+  }
+
   async function handlePost(msg) {
     return reply(msg.chat.id, sectionText('post'), msg.message_id, msg.message_thread_id, menuKeyboard('post'));
   }
@@ -557,6 +561,7 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       if (cmd === 'del' || cmd === 'delete' || cmd === 'delall') return handleDel(msg);
       if (cmd === 'rules' || cmd === 'hybrid' || cmd === 'гибрид') return handleRules(msg);
       if (cmd === 'classic' || cmd === 'классика') return handleClassicRules(msg);
+      if (cmd === 'flow' || cmd === 'бой') return handleClassicFlow(msg);
       if (cmd === 'post') return handlePost(msg);
       if (cmd === 'feats') return handleFeats(msg);
       if (cmd === 'my') return handleMy(msg);
