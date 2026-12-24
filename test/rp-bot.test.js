@@ -820,9 +820,9 @@ test('/menu classic rules explain the d20 flow and which stat feeds each command
   assert.match(text, /\/init — Скорость \(половина\)/);
   assert.match(text, /\/save — та, от чего спасаешься/);
   assert.match(text, /\/check — та, что подходит к действию/);
-  assert.match(text, /1–10 — к урону \+ половина базового/);
-  assert.match(text, /11–15 — к урону \+ базовый урон/);
-  assert.match(text, /16–20 — к урону \+ двойной базовый урон/);
+  assert.match(text, /1–10 — прибавить половину базового урона/);
+  assert.match(text, /11–15 — прибавить весь базовый урон/);
+  assert.match(text, /16–20 — прибавить двойной базовый урон/);
   assert.match(text, /Инициатива — это очередь хода, не скрытность/);
   const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
   assert.ok(datas.includes('dice:home'));
@@ -1173,28 +1173,26 @@ test('parseExtraCommand reads attack and crit aliases', () => {
   assert.deepEqual(parseExtraCommand('/крит 8'), { base: 'crit', slot: null, args: '8' });
 });
 
-test('crit bands add half, base or double damage', () => {
-  assert.deepEqual(critBand(10), { from: 1, to: 10, multiplier: 0.5, label: '×0.5' });
-  assert.deepEqual(critBand(11), { from: 11, to: 15, multiplier: 1, label: '×1' });
-  assert.deepEqual(critBand(16), { from: 16, to: 20, multiplier: 2, label: '×2' });
+test('crit bands show the multiplier and the hint', () => {
+  assert.deepEqual(critBand(10), { from: 1, to: 10, multiplier: 0.5, label: '×0.5', hint: 'Прибавь к урону половину базового урона.' });
+  assert.deepEqual(critBand(11), { from: 11, to: 15, multiplier: 1, label: '×1', hint: 'Прибавь к урону весь базовый урон.' });
+  assert.deepEqual(critBand(16), { from: 16, to: 20, multiplier: 2, label: '×2', hint: 'Прибавь к урону двойной базовый урон.' });
 
-  const half = formatCritRoll({ natural: 7, ...critBand(7), baseDamage: 7 });
+  const half = formatCritRoll({ natural: 7, ...critBand(7) });
   assert.match(half, /d20: 7/);
   assert.match(half, /Полоса: 1–10/);
   assert.match(half, /Множитель: ×0.5/);
-  assert.match(half, /Базовый урон: 7/);
-  assert.match(half, /Бонус: 3 \(округление вниз\)/);
-  assert.match(half, /Итог: 10/);
+  assert.match(half, /Прибавь к урону половину базового урона/);
+  assert.match(half, /Итог считает игрок или ГМ/);
+  assert.doesNotMatch(half, /Базовый урон:/);
 
-  const full = formatCritRoll({ natural: 14, ...critBand(14), baseDamage: 8 });
+  const full = formatCritRoll({ natural: 14, ...critBand(14) });
   assert.match(full, /Множитель: ×1/);
-  assert.match(full, /Бонус: 8/);
-  assert.match(full, /Итог: 16/);
+  assert.match(full, /Прибавь к урону весь базовый урон/);
 
-  const double = formatCritRoll({ natural: 20, ...critBand(20), baseDamage: 8 });
+  const double = formatCritRoll({ natural: 20, ...critBand(20) });
   assert.match(double, /Множитель: ×2/);
-  assert.match(double, /Бонус: 16/);
-  assert.match(double, /Итог: 24/);
+  assert.match(double, /Прибавь к урону двойной базовый урон/);
 });
 
 test('rollCritDie maps the second d20 to a band', () => {
@@ -1223,7 +1221,7 @@ test('/attack checks the hit only and prompts the crit die on a natural 20', asy
   text = c.sent[c.sent.length - 1].text;
   assert.match(text, /d20: 20/);
   assert.match(text, /💥 Критическое попадание/);
-  assert.match(text, /\/crit <урон>/);
+  assert.match(text, /Кинь крит-кубик: \/crit/);
   assert.doesNotMatch(text, /Урон d8/);
 
   bot = createBot({ store, send: c.send, rng: () => 0.1 });
@@ -1259,42 +1257,37 @@ test('/attack2 uses the second character', async () => {
   assert.match(text, /✅ Попадание/);
 });
 
-test('/crit rolls the crit d20 and applies the band to a base damage', async () => {
+test('/crit rolls a bare d20 and shows the band', async () => {
   const store = tempStore();
   const c = collector();
 
   let bot = createBot({ store, send: c.send, rng: seqRng([0.5]) });
-  await bot.handleUpdate(groupMsg(9, 100, '/crit 8'));
+  await bot.handleUpdate(groupMsg(9, 100, '/crit'));
   let text = c.sent[0].text;
   assert.match(text, /💥 Крит-кубик/);
   assert.match(text, /d20: 11/);
   assert.match(text, /Полоса: 11–15/);
   assert.match(text, /Множитель: ×1/);
-  assert.match(text, /Базовый урон: 8/);
-  assert.match(text, /Бонус: 8/);
-  assert.match(text, /Итог: 16/);
+  assert.match(text, /Прибавь к урону весь базовый урон/);
+  assert.match(text, /Итог считает игрок или ГМ/);
+  assert.doesNotMatch(text, /Базовый урон:/);
 
   bot = createBot({ store, send: c.send, rng: seqRng([0.25]) });
-  await bot.handleUpdate(groupMsg(9, 100, '/crit 7'));
-  text = c.sent[c.sent.length - 1].text;
-  assert.match(text, /d20: 6/);
-  assert.match(text, /Полоса: 1–10/);
-  assert.match(text, /Множитель: ×0.5/);
-  assert.match(text, /Бонус: 3 \(округление вниз\)/);
-  assert.match(text, /Итог: 10/);
-
-  bot = createBot({ store, send: c.send, rng: seqRng([0.99]) });
-  await bot.handleUpdate(groupMsg(9, 100, '/crit 8'));
-  text = c.sent[c.sent.length - 1].text;
-  assert.match(text, /d20: 20/);
-  assert.match(text, /Полоса: 16–20/);
-  assert.match(text, /Множитель: ×2/);
-  assert.match(text, /Бонус: 16/);
-  assert.match(text, /Итог: 24/);
-
-  bot = createBot({ store, send: c.send, rng: seqRng([0.05]) });
   await bot.handleUpdate(groupMsg(9, 100, '/crit'));
   text = c.sent[c.sent.length - 1].text;
-  assert.match(text, /Базовый урон не указан/);
-  assert.match(text, /Прибавь к урону/);
+  assert.match(text, /d20: 6/);
+  assert.match(text, /Множитель: ×0.5/);
+  assert.match(text, /Прибавь к урону половину базового урона/);
+
+  bot = createBot({ store, send: c.send, rng: seqRng([0.99]) });
+  await bot.handleUpdate(groupMsg(9, 100, '/crit'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /d20: 20/);
+  assert.match(text, /Множитель: ×2/);
+  assert.match(text, /Прибавь к урону двойной базовый урон/);
+
+  bot = createBot({ store, send: c.send, rng: seqRng([0.05]) });
+  await bot.handleUpdate(groupMsg(9, 100, '/crit 8'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /Просто \/crit, без чисел/);
 });

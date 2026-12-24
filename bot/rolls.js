@@ -223,7 +223,7 @@ export function formatAttack({ character, check }) {
       lines.push('⚠️ Критический промах.');
     } else if (check.crit) {
       lines.push('💥 Критическое попадание!');
-      lines.push('Кинь крит-кубик: /crit <урон>.');
+      lines.push('Кинь крит-кубик: /crit.');
     } else if (check.success) {
       lines.push('✅ Попадание.');
     } else {
@@ -232,7 +232,7 @@ export function formatAttack({ character, check }) {
   } else {
     lines.push('');
     if (check.crit) {
-      lines.push('💥 Натуральная 20. Кинь крит-кубик: /crit <урон>.');
+      lines.push('💥 Натуральная 20. Кинь крит-кубик: /crit.');
     } else if (check.fumble) {
       lines.push('⚠️ Натуральная 1.');
     }
@@ -245,9 +245,13 @@ export function formatAttack({ character, check }) {
 // 11-15 = the base damage again, 16-20 = the base damage twice again.
 export function critBand(roll) {
   const n = Number(roll);
-  if (n <= 10) return { from: 1, to: 10, multiplier: 0.5, label: '×0.5' };
-  if (n <= 15) return { from: 11, to: 15, multiplier: 1, label: '×1' };
-  return { from: 16, to: 20, multiplier: 2, label: '×2' };
+  if (n <= 10) {
+    return { from: 1, to: 10, multiplier: 0.5, label: '×0.5', hint: 'Прибавь к урону половину базового урона.' };
+  }
+  if (n <= 15) {
+    return { from: 11, to: 15, multiplier: 1, label: '×1', hint: 'Прибавь к урону весь базовый урон.' };
+  }
+  return { from: 16, to: 20, multiplier: 2, label: '×2', hint: 'Прибавь к урону двойной базовый урон.' };
 }
 
 export function rollCritDie(rng = Math.random) {
@@ -255,22 +259,17 @@ export function rollCritDie(rng = Math.random) {
   return { natural, ...critBand(natural) };
 }
 
-export function formatCritRoll({ natural, from, to, multiplier, label, baseDamage = null }) {
-  const lines = [
+export function formatCritRoll({ natural, from, to, label, hint }) {
+  return [
     '💥 Крит-кубик',
     '',
     `d20: ${natural}`,
     `Полоса: ${from}–${to}`,
-    `Множитель: ${label}`
-  ];
-  if (baseDamage != null) {
-    const bonus = multiplier === 0.5 ? Math.floor(baseDamage * 0.5) : baseDamage * multiplier;
-    const rounded = multiplier === 0.5 && baseDamage % 2 !== 0 ? ' (округление вниз)' : '';
-    lines.push('', `Базовый урон: ${baseDamage}`, `Бонус: ${bonus}${rounded}`, `Итог: ${baseDamage + bonus}`);
-  } else {
-    lines.push('', 'Базовый урон не указан.', 'Прибавь к урону тот же урон с этим множителем.');
-  }
-  return lines.join('\n');
+    `Множитель: ${label}`,
+    '',
+    hint,
+    'Итог считает игрок или ГМ.'
+  ].join('\n');
 }
 
 // One roll per character, ordered from highest to lowest for the GM.

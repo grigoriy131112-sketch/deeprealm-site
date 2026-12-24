@@ -468,18 +468,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
   async function handleCrit(msg, args = null) {
     const chatId = msg.chat.id;
     const raw = String(args != null ? args : commandArgs(msg.text)).trim();
-    let baseDamage = null;
     if (raw) {
-      if (!/^\d+$/.test(raw)) {
-        return reply(chatId, 'Напиши урон числом. Пример: /crit 8.', msg.message_id, msg.message_thread_id);
-      }
-      baseDamage = Number(raw);
-      if (baseDamage < 1 || baseDamage > 100000) {
-        return reply(chatId, 'Урон должен быть от 1 до 100000. Пример: /crit 8.', msg.message_id, msg.message_thread_id);
-      }
+      return reply(chatId, 'Просто /crit, без чисел. Бот сам кинет d20.', msg.message_id, msg.message_thread_id);
     }
-    const text = formatCritRoll({ ...rollCritDie(rng), baseDamage });
-    return reply(chatId, text, msg.message_id, msg.message_thread_id);
+    return reply(chatId, formatCritRoll(rollCritDie(rng)), msg.message_id, msg.message_thread_id);
   }
 
   async function handleInit(msg, slot = null, args = null) {
