@@ -22,6 +22,9 @@ export function diceKeyboard() {
       [
         { text: '⚔️ Классика: правила', callback_data: 'menu:classicRules' },
         { text: '🎲 Классика: команды', callback_data: 'menu:full' }
+      ],
+      [
+        { text: '🎯 /check: проверка', callback_data: 'menu:checkHelp' }
       ]
     ]
   };

@@ -467,7 +467,7 @@ test('/menu posts the home screen with the section keyboard', async () => {
   const kb = c.sent[0].keyboard;
   assert.ok(kb && kb.inline_keyboard, 'menu must carry an inline keyboard');
   const datas = kb.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:post', 'menu:classicRules', 'menu:full', 'menu:feats']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:post', 'menu:classicRules', 'menu:full', 'menu:checkHelp', 'menu:feats']);
 });
 
 test('/rules mentions mana and that skipping a turn restores 5', async () => {
@@ -943,6 +943,22 @@ test('rollInitiative adds half Speed and sorts high to low', () => {
   assert.match(text, /2\. Бо — 5 \(d20 3 \+ 2\)/);
 });
 
+test('/check without arguments shows the check help', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send });
+  await bot.handleUpdate({ message: { message_id: 1, chat: { id: 5, type: 'private' }, from: { id: 5 }, text: '/check' } });
+  const text = sent[0].text;
+  assert.match(text, /🎯 \/check: проверка/);
+  assert.match(text, /d20 \+ половина характеристики против сложности/);
+  assert.match(text, /Ловкость — прокрасться/);
+  assert.match(text, /Чем \/check отличается/);
+  assert.match(text, /\/attack — атака в бою/);
+  assert.match(text, /В гибриде \/check не нужен/);
+  const datas = sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
+  assert.ok(datas.includes('menu:checkHelp'));
+});
+
 test('/check rolls a d20 against the GM difficulty', async () => {
   const store = tempStore();
   const c = collector();
@@ -1033,7 +1049,7 @@ test('/dice offers the two format summaries', async () => {
   assert.match(c.sent[0].text, /Гибрид/);
   assert.match(c.sent[0].text, /Классика/);
   const datas = c.sent[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
-  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:classicRules', 'menu:full']);
+  assert.deepEqual(datas, ['menu:rules', 'menu:dice', 'menu:classicRules', 'menu:full', 'menu:checkHelp']);
 
   await bot.handleUpdate({
     callback_query: { id: 'cb-full', from: { id: 5 }, data: 'menu:full', message: { message_id: 42, chat: { id: 5, type: 'private' } } }

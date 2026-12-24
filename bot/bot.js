@@ -376,7 +376,11 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
   async function handleCheck(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
-    const parsed = parseStatArgs(args != null ? args : commandArgs(msg.text), { requireDc: true });
+    const raw = args != null ? args : commandArgs(msg.text);
+    if (!String(raw || '').trim()) {
+      return reply(chatId, sectionText('checkHelp'), msg.message_id, msg.message_thread_id, menuKeyboard('checkHelp'));
+    }
+    const parsed = parseStatArgs(raw, { requireDc: true });
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
     const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
     if (!character) return undefined;
