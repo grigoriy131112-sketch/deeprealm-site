@@ -458,8 +458,10 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     const userId = msg.from && msg.from.id;
     const parsed = parseAttackArgs(args != null ? args : commandArgs(msg.text));
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
-    const character = await characterFor(chatId, userId, slot || 1, msg);
-    if (!character) return undefined;
+    const record = await store.get(userId);
+    const wanted = slot || 1;
+    const character = charactersOf(record).find((c) => c.slot === wanted)
+      || { name: (msg.from && (msg.from.first_name || msg.from.username)) || 'Игрок', slot: null };
     const check = rollCheck({ statValue: 0, dc: parsed.dc, mode: 'normal', rng });
     const text = formatAttack({ character, check });
     return reply(chatId, text, msg.message_id, msg.message_thread_id);

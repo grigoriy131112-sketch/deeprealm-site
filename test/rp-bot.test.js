@@ -1243,6 +1243,21 @@ test('/attack without a defence shows the d20 and leaves it to the GM', async ()
   assert.doesNotMatch(text, /Урон/);
 });
 
+test('/attack works without a registered sheet', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send, rng: () => 0.55 });
+  await bot.handleUpdate({
+    message: { message_id: 1, chat: { id: 9, type: 'private' }, from: { id: 9, first_name: 'ГМ' }, text: '/attack 10' }
+  });
+  const text = sent[0].text;
+  assert.match(text, /ГМ/);
+  assert.match(text, /d20: 12/);
+  assert.match(text, /12 против 10/);
+  assert.match(text, /✅ Попадание/);
+  assert.doesNotMatch(text, /Тебя ещё нет в списке/);
+});
+
 test('/attack2 uses the second character', async () => {
   const store = tempStore();
   const c = collector();
