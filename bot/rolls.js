@@ -13,6 +13,24 @@ export const D20 = 20;
 export const MAX_DICE = 20;
 export const MAX_SIDES = 1000;
 
+// The three classic defence styles. The player names one in /defend; the GM
+// decides whether it is allowed in the fiction.
+export const DEFEND_STYLES = {
+  block: { ru: 'Блок', statKey: 'strength', icon: '🛡️', successText: '✅ Блок удался.', failText: '❌ Блок не удался.' },
+  dodge: { ru: 'Уклонение', statKey: 'agility', icon: '💨', successText: '✅ Уклонение удалось.', failText: '❌ Уклонение не удалось.' },
+  ward: { ru: 'Барьер', statKey: 'intellect', icon: '🔮', successText: '✅ Барьер удался.', failText: '❌ Барьер не удался.' }
+};
+
+const DEFEND_ALIASES = {
+  block: 'block',
+  'блок': 'block',
+  dodge: 'dodge',
+  'уклонение': 'dodge',
+  'уворот': 'dodge',
+  ward: 'ward',
+  'барьер': 'ward'
+};
+
 // A random integer in [1, sides]. `rng` is injectable so tests can pin a roll.
 export function rollDie(sides, rng = Math.random) {
   const n = Math.floor(Number(sides));
@@ -70,10 +88,10 @@ export function formatDiceResult(label, parsed, result) {
 }
 
 // The new commands, including a slot glued to the command: /check2, /save1,
-// /block2, /dodge1, /init2, /attack2. The combat /roll1 and /roll2 stay in parse.js.
+// /defend2, /init2, /attack2. The combat /roll1 and /roll2 stay in parse.js.
 export function parseExtraCommand(text) {
   const m = String(text || '').match(
-    /^\/(attack|hit|атака|crit|крит|check|save|block|dodge|init|проверка|спас|спасбросок|блок|уклонение|инициатива)([12])?(?:@\w+)?(?:\s+([\s\S]*))?$/i
+    /^\/(attack|hit|атака|crit|крит|check|save|defend|защита|init|проверка|спас|спасбросок|инициатива)([12])?(?:@\w+)?(?:\s+([\s\S]*))?$/i
   );
   if (!m) return null;
   const raw = m[1].toLowerCase();
@@ -83,10 +101,8 @@ export function parseExtraCommand(text) {
     save: 'save',
     спас: 'save',
     спасбросок: 'save',
-    block: 'block',
-    блок: 'block',
-    dodge: 'dodge',
-    уклонение: 'dodge',
+    defend: 'defend',
+    защита: 'defend',
     init: 'init',
     инициатива: 'init',
     attack: 'attack',
@@ -132,19 +148,35 @@ export function parseStatArgs(text, { requireDc = true } = {}) {
   return { slot, statKey, dc, mode };
 }
 
-// "[slot] [dc]" for /block and /dodge. The DC is optional: without it the bot
-// still rolls and shows the total, and the GM decides what it means.
+// "[slot] [dc]" for /defend. The DC is optional: without it the bot still
+// rolls and shows the total, and the GM decides what it means.
 export function parseDcArgs(text) {
   const parts = String(text || '').trim().split(/\s+/).filter(Boolean);
   let slot = null;
   if (parts.length && /^[12]$/.test(parts[0])) slot = Number(parts.shift());
   if (!parts.length) return { slot, dc: null };
   if (parts.length > 1 || !/^\d+$/.test(parts[0])) {
-    return { error: 'Сложность должна быть одним числом. Пример: /block 15.' };
+    return { error: 'Сложность должна быть одним числом. Пример: /defend block 15.' };
   }
   const dc = Number(parts[0]);
   if (dc < 1 || dc > 100) return { error: 'Сложность должна быть от 1 до 100.' };
   return { slot, dc };
+}
+
+// "<style> [dc]" for /defend. The GM decides whether the style fits the attack;
+// the bot only checks that the word is one of the three known styles.
+export function parseDefendArgs(text) {
+  const parts = String(text || '').trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) {
+    return { error: 'Напиши стиль и защиту. Пример: /defend block 15.' };
+  }
+  const style = DEFEND_ALIASES[parts.shift().toLowerCase()];
+  if (!style) {
+    return { error: 'Не знаю стиль. Пример: /defend block 15.' };
+  }
+  const rest = parseDcArgs(parts.join(' '));
+  if (rest.error) return { error: rest.error };
+  return { slot: rest.slot, style, dc: rest.dc };
 }
 
 // "[dc]" for /attack. No stat and no damage: the bot only checks the hit.
@@ -179,7 +211,7 @@ export function rollCheck({ statValue, dc, mode = 'normal', rng = Math.random })
   return { dice, natural, plus, total, crit, fumble, success, dc, margin: hasDc ? total - dc : null };
 }
 
-// The shared message for /check, /save, /block and /dodge.
+// The shared message for /check, /save and /defend.
 export function formatStatRoll({ header, character, statKey, mode, result, successText = '✅ Успех.', failText = '❌ Провал.' }) {
   const stat = STAT_BY_KEY[statKey];
   const name = character && character.name ? character.name : 'Безымянный';

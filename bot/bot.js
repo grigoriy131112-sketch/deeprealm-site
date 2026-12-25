@@ -27,11 +27,12 @@ import {
   formatCritRoll,
   parseExtraCommand,
   parseStatArgs,
-  parseDcArgs,
+  parseDefendArgs,
   parseAttackArgs,
   rollCheck,
   formatStatRoll,
   formatAttack,
+  DEFEND_STYLES,
   rollInitiative,
   formatInitiative
 } from './rolls.js';
@@ -348,7 +349,7 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       '',
       'В /menu две части:',
       '• «Гибрид» — старый бой: /roll1, /roll2, /rollall.',
-      '• «Классика» — полный набор: /attack, /crit, /save, /block, /dodge, /init, /check.',
+      '• «Классика» — полный набор: /attack, /crit, /save, /defend, /init, /check.',
       '',
       'В каждой части есть «Правила» и «Команды».',
       'Начни с «Правила» — там написано, какая характеристика какая команда.',
@@ -423,34 +424,26 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
   }
 
-  async function handleDefence(msg, slot, kind, args = null) {
+  async function handleDefend(msg, slot = null, args = null) {
     const chatId = msg.chat.id;
     const userId = msg.from && msg.from.id;
-    const parsed = parseDcArgs(args != null ? args : commandArgs(msg.text));
+    const parsed = parseDefendArgs(args != null ? args : commandArgs(msg.text));
     if (parsed.error) return reply(chatId, parsed.error, msg.message_id, msg.message_thread_id);
     const character = await characterFor(chatId, userId, slot || parsed.slot || 1, msg);
     if (!character) return undefined;
-    const statKey = kind === 'block' ? 'strength' : 'reaction';
-    const statValue = character.stats ? character.stats[statKey] : 0;
+    const style = DEFEND_STYLES[parsed.style];
+    const statValue = character.stats ? character.stats[style.statKey] : 0;
     const result = rollCheck({ statValue, dc: parsed.dc, mode: 'normal', rng });
     const text = formatStatRoll({
-      header: kind === 'block' ? '🛡️ Блок' : '💨 Уклонение',
+      header: `${style.icon} Защита: ${style.ru}`,
       character,
-      statKey,
+      statKey: style.statKey,
       mode: 'normal',
       result,
-      successText: kind === 'block' ? '✅ Блок удался.' : '✅ Уклонение удалось.',
-      failText: kind === 'block' ? '❌ Блок не удался.' : '❌ Уклонение не удалось.'
+      successText: style.successText,
+      failText: style.failText
     });
     return reply(chatId, text, msg.message_id, msg.message_thread_id);
-  }
-
-  function handleBlock(msg, slot = null, args = null) {
-    return handleDefence(msg, slot, 'block', args);
-  }
-
-  function handleDodge(msg, slot = null, args = null) {
-    return handleDefence(msg, slot, 'dodge', args);
   }
 
   async function handleAttack(msg, slot = null, args = null) {
@@ -541,8 +534,7 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
     if (extra) {
       if (extra.base === 'check') return handleCheck(msg, extra.slot, extra.args);
       if (extra.base === 'save') return handleSave(msg, extra.slot, extra.args);
-      if (extra.base === 'block') return handleBlock(msg, extra.slot, extra.args);
-      if (extra.base === 'dodge') return handleDodge(msg, extra.slot, extra.args);
+      if (extra.base === 'defend') return handleDefend(msg, extra.slot, extra.args);
       if (extra.base === 'init') return handleInit(msg, extra.slot, extra.args);
       if (extra.base === 'attack') return handleAttack(msg, extra.slot, extra.args);
       if (extra.base === 'crit') return handleCrit(msg, extra.args);
@@ -557,6 +549,9 @@ export function createBot({ store, send, editMessage, answerCallback, deleteMess
       if (cmd === 'del' || cmd === 'delete' || cmd === 'delall') return handleDel(msg);
       if (cmd === 'rules' || cmd === 'hybrid' || cmd === 'гибрид') return handleRules(msg);
       if (cmd === 'classic' || cmd === 'классика') return handleClassicRules(msg);
+      if (cmd === 'block' || cmd === 'dodge') {
+        return reply(msg.chat.id, 'Команды /block и /dodge убраны. Пиши /defend block 15 или /defend dodge 15.', msg.message_id, msg.message_thread_id);
+      }
       if (cmd === 'flow' || cmd === 'бой') return handleClassicFlow(msg);
       if (cmd === 'post') return handlePost(msg);
       if (cmd === 'feats') return handleFeats(msg);

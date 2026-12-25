@@ -23,6 +23,7 @@ import {
   parseExtraCommand,
   parseStatArgs,
   parseDcArgs,
+  parseDefendArgs,
   parseAttackArgs,
   rollCheck,
   formatStatRoll,
@@ -815,8 +816,9 @@ test('/menu classic rules explain the d20 flow and which stat feeds each command
   assert.match(text, /d20 — кубик на 20/);
   assert.match(text, /d20 \+ половина характеристики/);
   assert.match(text, /\/attack — без характеристики/);
-  assert.match(text, /\/block — Сила \(половина\)/);
-  assert.match(text, /\/dodge — Реакция \(половина\)/);
+  assert.match(text, /\/defend block — Сила \(половина\)/);
+  assert.match(text, /\/defend dodge — Ловкость \(половина\)/);
+  assert.match(text, /\/defend ward — Интеллект \(половина\)/);
   assert.match(text, /\/init — Скорость \(половина\)/);
   assert.match(text, /\/save — та, от чего спасаешься/);
   assert.match(text, /\/check — та, что подходит к действию/);
@@ -838,8 +840,9 @@ test('/flow explains the classic round order for the GM', async () => {
   assert.match(text, /Каждый игрок кидает \/init за себя/);
   assert.match(text, /Бот сортирует только его персонажей/);
   assert.match(text, /ГМ записывает итоги и строит общий порядок/);
-  assert.match(text, /\/block <итог атаки>/);
-  assert.match(text, /\/dodge <итог атаки>/);
+  assert.match(text, /\/defend block <итог>/);
+  assert.match(text, /\/defend dodge <итог>/);
+  assert.match(text, /\/defend ward <итог>/);
   assert.match(text, /Одна защита на атаку/);
   assert.match(text, /Бот не считает HP и не ведёт общий порядок/);
   assert.match(text, /Для врагов:/);
@@ -855,8 +858,9 @@ test('/classic posts the classic rules with the stat map', async () => {
   const text = sent[0].text;
   assert.match(text, /⚔️ Классика: правила/);
   assert.match(text, /\/attack — без характеристики/);
-  assert.match(text, /\/block — Сила/);
-  assert.match(text, /\/dodge — Реакция/);
+  assert.match(text, /\/defend block — Сила/);
+  assert.match(text, /\/defend dodge — Ловкость/);
+  assert.match(text, /\/defend ward — Интеллект/);
   assert.match(text, /\/init — Скорость/);
   assert.match(text, /\/save — та, от чего спасаешься/);
   assert.match(text, /\/check — та, что подходит к действию/);
@@ -897,7 +901,8 @@ test('rollDiceExpr rolls every die and adds the modifier', () => {
 test('parseExtraCommand reads the new commands and glued slots', () => {
   assert.deepEqual(parseExtraCommand('/check2@koobboobbot Ловкость 15'), { base: 'check', slot: 2, args: 'Ловкость 15' });
   assert.deepEqual(parseExtraCommand('/проверка Ловкость 15 adv'), { base: 'check', slot: null, args: 'Ловкость 15 adv' });
-  assert.deepEqual(parseExtraCommand('/блок 15'), { base: 'block', slot: null, args: '15' });
+  assert.deepEqual(parseExtraCommand('/defend block 15'), { base: 'defend', slot: null, args: 'block 15' });
+  assert.deepEqual(parseExtraCommand('/защита dodge 15'), { base: 'defend', slot: null, args: 'dodge 15' });
   assert.equal(parseExtraCommand('/roll1'), null);
 });
 
@@ -907,6 +912,16 @@ test('parseStatArgs reads stat, difficulty, slot and advantage', () => {
   assert.match(parseStatArgs('Ловкость').error, /сложность/i);
   assert.match(parseStatArgs('Ловксть 15').error, /характеристику/);
   assert.equal(parseStatArgs('Ловкость 15 dis').error, undefined);
+});
+
+test('parseDefendArgs reads style, optional dc and aliases', () => {
+  assert.deepEqual(parseDefendArgs('block 15'), { slot: null, style: 'block', dc: 15 });
+  assert.deepEqual(parseDefendArgs('dodge'), { slot: null, style: 'dodge', dc: null });
+  assert.deepEqual(parseDefendArgs('уклонение 15'), { slot: null, style: 'dodge', dc: 15 });
+  assert.deepEqual(parseDefendArgs('барьер 20'), { slot: null, style: 'ward', dc: 20 });
+  assert.match(parseDefendArgs('').error, /стиль/);
+  assert.match(parseDefendArgs('shield 15').error, /Не знаю стиль/);
+  assert.match(parseDefendArgs('block 0').error, /от 1 до 100/);
 });
 
 test('parseDcArgs reads an optional difficulty and slot', () => {
@@ -1019,22 +1034,43 @@ test('/save rolls a saving throw', async () => {
   assert.match(text, /Спасбросок провален/);
 });
 
-test('/block and /dodge roll d20 plus Strength or Reaction', async () => {
+test('/defend rolls the chosen style', async () => {
   const store = tempStore();
   const c = collector();
   const bot = createBot({ store, send: c.send, rng: () => 0.55 });
   await bot.handleUpdate(reg(5, '/reg ' + SHEET));
-  await bot.handleUpdate(groupMsg(5, 100, '/block 15'));
-  assert.match(c.sent[c.sent.length - 1].text, /🛡️ Блок/);
-  assert.match(c.sent[c.sent.length - 1].text, /Сила 8 → \+4/);
-  assert.match(c.sent[c.sent.length - 1].text, /12 \+ 4 = 16 против 15/);
-  assert.match(c.sent[c.sent.length - 1].text, /Блок удался/);
 
+  await bot.handleUpdate(groupMsg(5, 100, '/defend block 15'));
+  let text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /🛡️ Защита: Блок/);
+  assert.match(text, /Сила 8 → \+4/);
+  assert.match(text, /12 \+ 4 = 16 против 15/);
+  assert.match(text, /Блок удался/);
+
+  await bot.handleUpdate(groupMsg(5, 100, '/defend dodge 14'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /💨 Защита: Уклонение/);
+  assert.match(text, /Ловкость 5 → \+2/);
+  assert.match(text, /12 \+ 2 = 14 против 14/);
+  assert.match(text, /Уклонение удалось/);
+
+  await bot.handleUpdate(groupMsg(5, 100, '/defend ward 15'));
+  text = c.sent[c.sent.length - 1].text;
+  assert.match(text, /🔮 Защита: Барьер/);
+  assert.match(text, /Интеллект 7 → \+3/);
+  assert.match(text, /12 \+ 3 = 15 против 15/);
+  assert.match(text, /Барьер удался/);
+});
+
+test('/block and /dodge point to /defend and do not roll', async () => {
+  const store = tempStore();
+  const { sent, send } = collector();
+  const bot = createBot({ store, send, rng: () => 0.55 });
+  await bot.handleUpdate(groupMsg(5, 100, '/block 15'));
+  assert.match(sent[0].text, /Команды \/block и \/dodge убраны/);
+  assert.match(sent[0].text, /\/defend block 15/);
   await bot.handleUpdate(groupMsg(5, 100, '/dodge 15'));
-  assert.match(c.sent[c.sent.length - 1].text, /💨 Уклонение/);
-  assert.match(c.sent[c.sent.length - 1].text, /Реакция 6 → \+3/);
-  assert.match(c.sent[c.sent.length - 1].text, /12 \+ 3 = 15 против 15/);
-  assert.match(c.sent[c.sent.length - 1].text, /Уклонение удалось/);
+  assert.match(sent[1].text, /\/defend dodge 15/);
 });
 
 test('/init rolls initiative for every character', async () => {
@@ -1104,15 +1140,15 @@ test('/menu full section explains both dice sets and links to /dice', async () =
   assert.match(text, /\/damage/);
   assert.match(text, /\/crit/);
   assert.match(text, /\/save/);
-  assert.match(text, /\/block/);
-  assert.match(text, /\/dodge/);
+  assert.match(text, /\/defend block/);
+  assert.match(text, /\/defend dodge/);
   assert.match(text, /\/init/);
   assert.match(text, /\/check/);
   assert.match(text, /НЕ скрытность/);
   assert.match(text, /Запомни/);
   assert.match(text, /попал ли я/);
   assert.match(text, /блок: Сила \(половина\)/);
-  assert.match(text, /уклонение: Реакция \(половина\)/);
+  assert.match(text, /уклонение: Ловкость \(половина\)/);
   assert.match(text, /Считается от Скорости \(половина\)/);
   const datas = c.edited[0].keyboard.inline_keyboard.flat().map((b) => b.callback_data);
   assert.ok(datas.includes('dice:home'), 'the full section opens the interactive dice menu');
